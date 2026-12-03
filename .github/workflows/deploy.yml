@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAGES: "true"
-      NEXT_PUBLIC_BASE_PATH: "/i-fast-sistemas-construtivos"
+      NEXT_PUBLIC_BASE_PATH: "/hml-fast-institucional"
       NEXT_PUBLIC_GITHUB_DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
       NEXT_PUBLIC_GITHUB_REPO: ${{ secrets.REPO_FULL_NAME }}
     steps:
