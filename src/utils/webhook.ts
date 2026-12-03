@@ -1,0 +1,301 @@
+/**
+ * Utilitário centralizado para envio de formulários ao webhook do n8n.
+ *
+ * Webhook: https://n8n.unitycompany.com.br/webhook/fastsistemas/formularios-dos-sites
+ *
+ * Todos os formulários do site passam por aqui para garantir
+ * padronização do payload, inclusão automática de UTMs e timestamps.
+ */
+
+import { getAttribution, getAttributionContext } from "./attribution";
+import { trackLead } from "./cta";
+
+const WEBHOOK_URL =
+  "https://n8n.unitycompany.com.br/webhook/fastsistemas/formularios-dos-sites";
+
+const SITE_DOMAIN = "fastsistemasconstrutivos.com.br";
+
+// ────────────────────────────────────────────────────────
+// Tipos
+// ────────────────────────────────────────────────────────
+
+export interface WebhookFormPayload {
+  /** Identificador único do envio (ex: "FORMULARIO - SITE - CONTATO - João") */
+  id: string;
+  /** Nome do formulário (ex: "Contato", "Produto", "Newsletter") */
+  form_name: string;
+  /** Domínio de origem */
+  site: string;
+  /** Nome do lead */
+  name: string;
+  /** E-mail do lead */
+  email: string;
+  /** Telefone somente dígitos (ex: "21987654321") */
+  phone_raw: string;
+  /** Telefone em formato E.164 (ex: "+5521987654321") */
+  phone_e164: string;
+  /** URL completa da página no momento do envio */
+  page_url: string;
+  /** Timestamp ISO 8601 */
+  submitted_at_iso: string;
+  /** Timestamp formatado pt-BR (dd/mm/yyyy - hh:mm:ss) */
+  submitted_at_br: string;
+  /** UTMs e click IDs */
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  utm_term: string;
+  utm_id: string;
+  gclid: string;
+  gbraid: string;
+  wbraid: string;
+  fbclid: string;
+  msclkid: string;
+  ttclid: string;
+  igshid: string;
+  /** URL da página no momento do envio (duplicado para compatibilidade) */
+  currentPageUrl: string;
+  /** Campos extras específicos de cada formulário */
+  [key: string]: unknown;
+}
+
+// ────────────────────────────────────────────────────────
+// Helpers internos
+// ────────────────────────────────────────────────────────
+
+function readUtmFromSession(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  // Fonte única: localStorage (com consentimento) ou sessionStorage, com TTL + last-paid-click.
+  return getAttribution();
+}
+
+function nowBrazil(): { iso: string; br: string } {
+  const now = new Date();
+  const iso = now.toISOString();
+
+  // Formato brasileiro: dd/mm/yyyy - hh:mm:ss  (fuso America/Sao_Paulo)
+  const options: Intl.DateTimeFormatOptions = {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  };
+  const parts = new Intl.DateTimeFormat("pt-BR", options).formatToParts(now);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const br = `${get("day")}/${get("month")}/${get("year")} - ${get("hour")}:${get("minute")}:${get("second")}`;
+
+  return { iso, br };
+}
+
+function phoneRaw(digits: string): string {
+  return digits.replace(/\D/g, "").replace(/^55/, "");
+}
+
+function phoneE164(digits: string): string {
+  const raw = phoneRaw(digits);
+  return raw ? `+55${raw}` : "";
+}
+
+function currentPageUrl(): string {
+  if (typeof window === "undefined") return "";
+  return window.location.href;
+}
+
+// Informações técnicas mínimas do dispositivo (categoria, navegador e sistema).
+// Não envia o user agent completo — minimização de dados (LGPD).
+function deviceInfo(): { device_category: string; browser: string; os: string } {
+  if (typeof navigator === "undefined") return { device_category: "", browser: "", os: "" };
+  const ua = navigator.userAgent;
+
+  let device_category = "desktop";
+  if (/iPad|Tablet|PlayBook/i.test(ua) || (ua.includes("Android") && !ua.includes("Mobile"))) device_category = "tablet";
+  else if (/iPhone|iPod|Android.*Mobile|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua)) device_category = "mobile";
+
+  let browser = "Outro";
+  if (ua.includes("Edg/")) browser = "Edge";
+  else if (ua.includes("OPR/") || ua.includes("Opera")) browser = "Opera";
+  else if (ua.includes("SamsungBrowser/")) browser = "Samsung Internet";
+  else if (ua.includes("Firefox/") || ua.includes("FxiOS/")) browser = "Firefox";
+  else if (ua.includes("Chrome/") || ua.includes("CriOS/")) browser = "Chrome";
+  else if (ua.includes("Safari/")) browser = "Safari";
+
+  let os = "Outro";
+  if (/iPhone|iPad|iPod/.test(ua)) os = "iOS";
+  else if (ua.includes("Android")) os = "Android";
+  else if (ua.includes("Windows")) os = "Windows";
+  else if (ua.includes("Mac OS X")) os = "macOS";
+  else if (ua.includes("Linux")) os = "Linux";
+
+  return { device_category, browser, os };
+}
+
+// ────────────────────────────────────────────────────────
+// Builder público
+// ────────────────────────────────────────────────────────
+
+export interface BuildPayloadOptions {
+  /** Categoria que aparece no id (ex: "CONTATO", "PRODUTO", "NEWSLETTER") */
+  formTag: string;
+  /** Nome amigável do formulário (ex: "Contato", "Produto - Placa Drywall") */
+  formName: string;
+  /** Nome do lead */
+  name: string;
+  /** E-mail do lead */
+  email: string;
+  /** Dígitos do telefone (pode conter +55, parênteses, etc — será limpo) */
+  phone: string;
+  /** Campos extras a serem mesclados no payload */
+  extra?: Record<string, unknown>;
+}
+
+export function buildFormPayload(opts: BuildPayloadOptions): WebhookFormPayload {
+  const utms = readUtmFromSession();
+  const { iso, br } = nowBrazil();
+  const pageUrl = currentPageUrl();
+  const raw = phoneRaw(opts.phone);
+
+  return {
+    id: `FORMULARIO - SITE - ${opts.formTag} - ${opts.name.trim()}`,
+    form_name: opts.formName,
+    site: SITE_DOMAIN,
+    name: opts.name.trim(),
+    email: opts.email.trim(),
+    phone_raw: raw,
+    phone_e164: phoneE164(opts.phone),
+    page_url: pageUrl,
+    submitted_at_iso: iso,
+    submitted_at_br: br,
+    utm_source: utms.utm_source ?? "",
+    utm_medium: utms.utm_medium ?? "",
+    utm_campaign: utms.utm_campaign ?? "",
+    utm_content: utms.utm_content ?? "",
+    utm_term: utms.utm_term ?? "",
+    utm_id: utms.utm_id ?? "",
+    gclid: utms.gclid ?? "",
+    gbraid: utms.gbraid ?? "",
+    wbraid: utms.wbraid ?? "",
+    fbclid: utms.fbclid ?? "",
+    msclkid: utms.msclkid ?? "",
+    ttclid: utms.ttclid ?? "",
+    igshid: utms.igshid ?? "",
+    gad_source: utms.gad_source ?? "",
+    gad_campaignid: utms.gad_campaignid ?? "",
+    currentPageUrl: pageUrl,
+    // Entrada da campanha / da sessão e referenciador externo (ver utils/attribution)
+    ...(typeof window !== "undefined" ? getAttributionContext() : {}),
+    ...deviceInfo(),
+    ...opts.extra,
+  };
+}
+
+// ────────────────────────────────────────────────────────
+// Envio ao webhook
+// ────────────────────────────────────────────────────────
+
+export async function submitToWebhook(payload: WebhookFormPayload): Promise<void> {
+  const res = await fetch(WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify([payload]),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Webhook respondeu com status ${res.status}`);
+  }
+
+  // Lead confirmado → dataLayer (GTM/GA4/Google Ads). Disparado aqui, num ponto só,
+  // para cobrir todos os formulários — inclusive os que não redirecionam para /obrigado
+  // (formulário antes do WhatsApp e página de Contato em português).
+  trackLead({
+    form_name: payload.form_name,
+    form_id: String(payload.id ?? "").split(" - ").slice(0, 3).join(" - "),
+    button_id: typeof payload.button_id === "string" ? payload.button_id : "",
+    button_section: typeof payload.button_section === "string" ? payload.button_section : "",
+    product_id: typeof payload.product_id === "string" ? payload.product_id : "",
+  });
+}
+
+// ────────────────────────────────────────────────────────
+// Tracking de cliques em links externos (WhatsApp, tel, etc.)
+// ────────────────────────────────────────────────────────
+
+export interface ClickLinkPayload {
+  id: string;
+  form_name: string;
+  site: string;
+  name: string;
+  email: string;
+  phone_raw: string;
+  phone_e164: string;
+  page_url: string;
+  submitted_at_iso: string;
+  submitted_at_br: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  utm_term: string;
+  gclid: string;
+  fbclid: string;
+  currentPageUrl: string;
+  click_url: string;
+  click_label: string;
+  click_type: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Envia um evento de clique em link para o webhook e para o dataLayer (GTM).
+ * Usado para rastrear cliques em WhatsApp, telefone e outros links externos.
+ *
+ * O dataLayer.push garante que o Google Ads / GTM enxergue o click_url,
+ * click_label e click_type antes do navegador sair da página.
+ *
+ * @param url    URL clicada (ex: "https://wa.me/5521992882282")
+ * @param label  Rótulo descritivo (ex: "WhatsApp - Footer")
+ * @param type   Tipo de clique (ex: "whatsapp", "phone", "external")
+ */
+export function trackClickLink(
+  url: string,
+  label: string = "",
+  type: string = "external",
+): void {
+  if (typeof window === "undefined") return;
+
+  const utms = readUtmFromSession();
+  const { iso, br } = nowBrazil();
+  const pageUrl = currentPageUrl();
+
+  // ── 1) dataLayer.push para GTM / Google Ads ──
+  // Dispara como gtm.click (evento nativo do GTM para "Clique no link")
+  // com todas as variáveis built-in populadas para o trigger funcionar.
+  type DataLayerItem = Record<string, unknown>;
+  const dl = ((window as unknown as { dataLayer?: DataLayerItem[] }).dataLayer ??= []);
+
+  // Tenta encontrar o <a> clicado para extrair atributos reais
+  const activeEl = document.activeElement as HTMLElement | null;
+  const anchor = activeEl?.closest?.("a") as HTMLAnchorElement | null;
+
+  dl.push({
+    event: "gtm.click",
+    // Variáveis built-in do GTM (Click URL, Click Element, Click Classes, Click ID, Click Target)
+    "gtm.element": anchor ?? activeEl ?? undefined,
+    "gtm.elementClasses": anchor?.className ?? activeEl?.className ?? "",
+    "gtm.elementId": anchor?.id ?? activeEl?.id ?? "",
+    "gtm.elementTarget": anchor?.target ?? "_blank",
+    "gtm.elementUrl": url,
+    // Variáveis customizadas de Data Layer
+    click_url: url,
+    click_label: label,
+    click_type: type,
+    page_url: pageUrl,
+  });
+
+  // Webhook removido — conversão só deve ser disparada ao preencher formulário.
+  // O dataLayer.push acima já garante que GTM / Google Ads enxerguem o clique.
+}

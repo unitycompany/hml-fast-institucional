@@ -1,0 +1,33 @@
+import type { Dicionario } from "@/i18n/es";
+
+// Página de contato em espanhol. Chave: a frase exata em português.
+export const CONTATO_ES: Dicionario = {
+  "Endereço": "Dirección",
+  "E-mail": "Correo",
+  "Entre em contato": "Contáctanos",
+  "Ninguém constrói sozinho. Tire dúvidas, mande sugestões ou peça suporte. Nosso time está aqui para dar a clareza que sua obra precisa. Aqui você fala com quem entende de obra e valoriza sua opinião.": "Nadie construye solo. Resuelve tus dudas, envía sugerencias o pide soporte. Nuestro equipo está aquí para darte la claridad que tu obra necesita. Aquí hablas con quien entiende de obra y valora tu opinión.",
+  "Redes Sociais": "Redes sociales",
+  "Encontre a Fast Perto da Sua Obra": "Encuentra Fast cerca de tu obra",
+  "Selecione uma loja e saiba mais": "Selecciona una tienda y conoce más",
+  "Buscar por cidade, estado ou nome": "Buscar por ciudad, estado o nombre",
+  "Buscar loja": "Buscar tienda",
+  "Nenhuma loja encontrada.": "No se encontró ninguna tienda.",
+  "Em breve": "Próximamente",
+  "Abrir no mapa": "Abrir en el mapa",
+  "Ver detalhes": "Ver detalles",
+  "Preencha todos os campos e aceite a política.": "Completa todos los campos y acepta la política.",
+  "Digite seu nome": "Escribe tu nombre",
+  "Seu e-mail": "Tu correo",
+  "Seleciona a empresa": "Selecciona la empresa",
+  "Assunto": "Asunto",
+  "Digite aqui sobre o que deseja falar": "Escribe aquí sobre qué deseas hablar",
+  "Declaro que li e aceito a": "Declaro que leí y acepto la",
+  "Política de Privacidade": "Política de Privacidad",
+  " e": " y los",
+  "Termos de Uso": "Términos de Uso",
+  "Autorizo o uso dos meus dados para atendimento e ações de marketing da Fast.": "Autorizo el uso de mis datos para atención y acciones de marketing de Fast.",
+  "Enviando...": "Enviando...",
+  "Enviar mensagem": "Enviar mensaje",
+  "Mensagem enviada com sucesso!": "¡Mensaje enviado con éxito!",
+  "Em implantação": "En implementación",
+};

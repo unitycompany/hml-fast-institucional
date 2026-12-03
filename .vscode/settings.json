@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^\\$paths = @\\(\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\houses\\\\casa-de-steel-frame-fast-sistemas-construtivos\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\textures\\\\consultoria-acustica\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\others\\\\consultoria-acustica-banner-fast-sistemas-construtivos\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\services\\\\servico-de-acustica-fast-sistemas-construtivos\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\services\\\\servico-de-forros-acusticos-fast-sistemas-construtivos\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\services\\\\servico-de-esquadrias-de-pvc-fast-sistemas-construtivos\\.webp\",\"C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public\\\\products\\\\pisos-vinilicos-fast-sistemas-construtivos\\.webp\"\\); foreach \\(\\$p in \\$paths\\) \\{ Write-Output \"\\$\\(Test-Path \\$p\\) - \\$\\(\\$p\\.Replace\\('C:\\\\Apps\\\\Next\\\\i-fast-sistemas-construtivos\\\\public',''\\)\\)\" \\}$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

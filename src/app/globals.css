@@ -1,0 +1,1202 @@
+@import "../styles/tokens/theme.css";
+@import "../styles/tokens/theme-helpers.css";
+@import "../styles/components/effects.css";
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  width: 100%;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* Bottom header spacing on mobile */
+@media (max-width: 768px) {
+  .app-main {
+    padding-bottom: 64px;
+  }
+}
+
+/* Hide floating buttons when sidebar is open on mobile */
+@media (max-width: 768px) {
+  .app-shell[data-sidebar-open="true"] .fab-hide-on-sidebar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.container {
+  width: min(100% - (var(--container-pad) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== ACESSIBILIDADE ===== */
+
+/* Focus visible melhorado para navegação por teclado */
+:focus-visible {
+  outline: 2px solid var(--color-primary, #2563EB);
+  outline-offset: 2px;
+}
+
+/* Remove outline padrão em favor do focus-visible */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Texto visualmente oculto mas acessível para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+  :root {
+    --color-muted: var(--color-dark);
+  }
+  
+  button:not([disabled]),
+  a:not([disabled]) {
+    border: 2px solid currentColor !important;
+  }
+}
+
+/* ===== SCROLLBAR MINIMALISTA ===== */
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #050505 transparent;
+}
+
+/* Webkit (Chrome, Safari, Edge) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: #050505;
+  border-radius: 99px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background-color: #666;
+}
+
+html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:active {
+  background-color: #050505;
+}
+
+/* Scrollbar corner (onde as barras se encontram) */
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Scrollbar para outros elementos */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #050505;
+  border-radius: 99px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #666;
+}
+
+/* Scrollbar mais fina em elementos internos */
+.sidebar ::-webkit-scrollbar,
+[data-scrollbar="thin"] ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.sidebar,
+[data-scrollbar="thin"] {
+  scrollbar-width: thin;
+}
+
+/* ===== PREVIEW MODE (iframe thumbnail) ===== */
+/* Desabilita todas as animações e força conteúdo visível no preview */
+html[data-preview-mode] *,
+html[data-preview-mode] *::before,
+html[data-preview-mode] *::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Remove scroll suave e lenis no preview */
+html[data-preview-mode] {
+  scroll-behavior: auto !important;
+}
+
+html[data-preview-mode] body {
+  overflow: visible !important;
+}
+
+/* Lazy Section Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Content visibility optimization */
+.lazy-content {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* GPU acceleration for animated elements */
+.will-animate {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Otimização de imagens */
+img {
+  content-visibility: auto;
+}
+
+img[loading="lazy"] {
+  decoding: async;
+}
+
+/* Otimização para seções pesadas */
+section {
+  contain: layout style;
+}
+
+/* Off-screen sections: skip rendering until near viewport */
+.lazy-section-offscreen {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Desabilita animações durante scroll para melhor performance */
+.is-scrolling *,
+.is-scrolling *::before,
+.is-scrolling *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+/* Swiper otimizações */
+.swiper-slide {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ACCESSIBILITY MODES  (controlled by data-a11y-* on <html>)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   1. DARK MODE
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-theme="dark"] {
+  --color-bg: #1a1a1a;
+  --color-surface: #222;
+  --color-dark: #e8e8e8;
+  --color-fg: #ccc;
+  --color-muted: #999;
+  --color-muted-white: #c2c2c2;
+  --color-border: #3a3a3a;
+  --color-gray-surface: #252525;
+  --color-brand: #e83a3f;
+  --color-brand-contrast: #c44;
+  --color-link: #6ea8fe;
+  --color-success: #34d27b;
+  --color-warning: #f5a623;
+  --color-danger: #f87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* Logo inversion for dark backgrounds */
+html[data-a11y-theme="dark"] .header__logo img {
+  /* mesmo logo com o texto branco: um filtro deixaria o vermelho da marca ciano ou rosa */
+  content: url("/logo-fast-sistemas-construtivos-tema-escuro.svg");
+}
+
+/* Scrollbar dark */
+html[data-a11y-theme="dark"] {
+  scrollbar-color: #666 #1a1a1a;
+}
+html[data-a11y-theme="dark"]::-webkit-scrollbar-thumb,
+html[data-a11y-theme="dark"] *::-webkit-scrollbar-thumb {
+  background-color: #555;
+}
+html[data-a11y-theme="dark"]::-webkit-scrollbar-track,
+html[data-a11y-theme="dark"] *::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+/* Hardcoded color overrides — SearchBar, PageTransition, etc. */
+html[data-a11y-theme="dark"] [style*="background-color: var(--color-bg"],
+html[data-a11y-theme="dark"] [style*="backgroundColor"] {
+  background-color: var(--color-bg) !important;
+}
+
+
+
+/* Footer — naturally has dark bg; in dark mode use a slightly different shade */
+html[data-a11y-theme="dark"] footer {
+  border-color: var(--color-border);
+}
+
+/* Borders that use hardcoded #050505xx */
+html[data-a11y-theme="dark"] aside[role="navigation"] {
+  border-top-color: var(--color-border);
+}
+
+/* Images — soften slightly, never invert */
+html[data-a11y-theme="dark"] img:not(.header__logo img) {
+  filter: brightness(0.88) contrast(1.05);
+}
+
+/* Skeleton shimmers */
+html[data-a11y-theme="dark"] [style*="linear-gradient(90deg, #f"] {
+  background: linear-gradient(90deg, #252525 25%, #333 50%, #252525 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   1b. DARK MODE — HARDCODED COLOR OVERRIDES
+   Catches styled-component outputs via known class names
+   and inline styles via [style*] selectors.
+   All rules use !important to beat Emotion's class specificity.
+   ───────────────────────────────────────────────────────────────── */
+
+/* Section background divs (.bg pattern used in RoutesSection, ServicesSection, Blog, etc.) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .bg {
+  background-color: var(--color-gray-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Carousel card backgrounds (#f5f5f5 / #f9f9f9 hover) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .carousel-card {
+  background-color: var(--color-gray-surface) !important;
+}
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .carousel-card:hover {
+  background-color: var(--color-surface) !important;
+}
+
+/* Swiper/carousel prev/next button borders */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__prev"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__next"] {
+  border-color: var(--color-border) !important;
+}
+
+/* Card logos + absolute logos (circle borders) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="card__logo"] {
+  border-color: var(--color-border) !important;
+}
+
+/* Card borders (lojas Card.tsx, Benefits banners) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="card"][style],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="banner__1"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="banner__2"] {
+  border-color: var(--color-border) !important;
+}
+
+/* MVV carousel item header icon */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="carousel-item-header-icon"] {
+  background-color: var(--color-gray-surface) !important;
+}
+
+/* Timeline lines (way.tsx, Process.tsx, lgpd) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__line"] {
+  background-color: var(--color-border) !important;
+}
+
+/* Timeline dots and progress dots */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="-dot"]:not(.is-active):not([class*="dot-spinner"]) {
+  background-color: var(--color-border) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: 0 0 0 4px var(--color-bg) !important;
+}
+
+/* Step icons (Process.tsx, lgpd feedback) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="step__icon"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="feedback__dot"] {
+  border-color: var(--color-border) !important;
+}
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="dot-spinner"] {
+  border-color: var(--color-border) !important;
+  border-top-color: var(--color-muted) !important;
+}
+
+/* Process active step light-blue bg */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="--active"] [class*="step__icon"] {
+  background-color: #1a2a35 !important;
+  border-color: #2F9AC6 !important;
+}
+
+/* Contact form inputs & textareas */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="contactForm__input"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="contactForm__textarea"] {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+}
+
+/* Dropdown selectors triggers and panels */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="Selector__trigger"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="selector__trigger"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="Selector__panel"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="selector__panel"] {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+}
+
+/* Dropdown list hover items */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__option"]:hover,
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="Selector__trigger"]:hover,
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="selector__trigger"]:hover {
+  background: var(--color-gray-surface) !important;
+}
+
+/* Search bar and results (lojas) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="search__bar"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="search__result"] {
+  border-color: var(--color-border) !important;
+}
+
+/* Store/contact details box */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__details"] {
+  border-color: var(--color-border) !important;
+  background-color: var(--color-surface) !important;
+}
+
+/* Action buttons (contact page) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__action"] {
+  border-color: var(--color-border) !important;
+  background-color: var(--color-surface) !important;
+}
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="__action"]:hover {
+  background-color: var(--color-bg) !important;
+}
+
+/* Blockquote background */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) blockquote {
+  background: var(--color-gray-surface) !important;
+}
+
+/* Tag badges */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="tags__item"] {
+  background: var(--color-gray-surface) !important;
+}
+
+/* Ecosystem grid items border */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="ecosystem__container-item"] {
+  border-color: var(--color-border) !important;
+}
+
+/* White shine overlay effects — suppress in dark mode */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="card__image"]::after,
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="ecosystem__container-item"]::after {
+  opacity: 0 !important;
+}
+
+/* Coming-soon cards (shimmer gradient + badge bg) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .is-coming-soon {
+  background: var(--color-gray-surface) !important;
+}
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="coming-soon-badge"] {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Policies modal close button */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="ModalClose"] {
+  border-color: var(--color-border) !important;
+}
+
+/* Image card and product detail borders */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="image-fixed"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="product__image"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="hero__profile"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="benefits__icon"] {
+  border-color: var(--color-border) !important;
+}
+
+/* Product detail image placeholder bg */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="-image"] {
+  background-color: var(--color-gray-surface);
+}
+
+/* SVG circle strokes (HeroDetails chart) */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) circle[stroke="#f5f5f5"] {
+  stroke: var(--color-border) !important;
+}
+
+/* Contact page .bg and horizontal line */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="contact"] .bg,
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="-line"]:not(svg *) {
+  background-color: var(--color-border) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Conic gradient glow border (BenefitsDetailsSection) suppress white portion */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="benefits__content"] [class*="card"]::before {
+  opacity: 0.4 !important;
+}
+
+/* ── Inline style overrides (React style={} props) ── */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fff"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background:#fff"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #fff"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #ffffff"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #FFFFFF"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #ffffff"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #FFFFFF"] {
+  background: var(--color-bg) !important;
+}
+
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f0"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f1"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f5"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f7"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f8"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #f9"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fa"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fb"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fc"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fd"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background: #fe"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #f0"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #f5"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #f9"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="background-color: #fa"] {
+  background: var(--color-gray-surface) !important;
+}
+
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#f5"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#f9"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#F5"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#F9"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#f1"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#e8"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#E8"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#e0"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [style*="border"][style*="#E0"] {
+  border-color: var(--color-border) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   2. HIGH-CONTRAST MODE
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-theme="high-contrast"] {
+  --color-bg: #000;
+  --color-surface: #000;
+  --color-dark: #fff;
+  --color-fg: #fff;
+  --color-muted: #ff0;
+  --color-muted-white: #ff0;
+  --color-border: #ff0;
+  --color-gray-surface: #1a1a00;
+  --color-brand: #ff4444;
+  --color-brand-contrast: #ff6666;
+  --color-link: #00e5ff;
+  --color-success: #00ff7f;
+  --color-warning: #ffd700;
+  --color-danger: #ff4444;
+  --shadow-sm: 0 1px 2px rgba(255, 255, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(255, 255, 0, 0.15);
+  color-scheme: dark;
+}
+
+/* Force all text to be white or yellow */
+html[data-a11y-theme="high-contrast"] body {
+  color: #fff;
+}
+html[data-a11y-theme="high-contrast"] a {
+  color: #00e5ff !important;
+}
+html[data-a11y-theme="high-contrast"] a:hover,
+html[data-a11y-theme="high-contrast"] a:focus {
+  color: #fff !important;
+  text-decoration: underline !important;
+}
+html[data-a11y-theme="high-contrast"] button:not([class*="a11y"]) {
+  border: 1px solid #ff0 !important;
+}
+html[data-a11y-theme="high-contrast"] input,
+html[data-a11y-theme="high-contrast"] select,
+html[data-a11y-theme="high-contrast"] textarea {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1px solid #ff0 !important;
+}
+
+/* Logo */
+html[data-a11y-theme="high-contrast"] .header__logo img {
+  content: url("/logo-fast-sistemas-construtivos-tema-escuro.svg");
+}
+
+/* Images — high contrast boost */
+html[data-a11y-theme="high-contrast"] img:not(.header__logo img) {
+  filter: contrast(1.25) brightness(1.05);
+}
+
+/* Scrollbar */
+html[data-a11y-theme="high-contrast"] {
+  scrollbar-color: #ff0 #000;
+}
+html[data-a11y-theme="high-contrast"]::-webkit-scrollbar-thumb,
+html[data-a11y-theme="high-contrast"] *::-webkit-scrollbar-thumb {
+  background-color: #ff0;
+}
+html[data-a11y-theme="high-contrast"]::-webkit-scrollbar-track,
+html[data-a11y-theme="high-contrast"] *::-webkit-scrollbar-track {
+  background: #000;
+}
+
+/* Borders using hardcoded values */
+html[data-a11y-theme="high-contrast"] aside[role="navigation"] {
+  border-top-color: #ff0;
+}
+
+/* Footer */
+html[data-a11y-theme="high-contrast"] footer .line {
+  background-color: #ff0 !important;
+}
+
+/* Seletor de empresa da página de contato: fundo claro fixo no componente */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="companySelect__trigger"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="companySelect__panel"] {
+  border-color: var(--color-border) !important;
+  background: var(--color-surface) !important;
+}
+
+/* Logos coloridos ou pretos sobre fundo escuro: ficam numa base branca nos dois temas, sem alterar as cores da marca */
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .ecosystem__container-item,
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="card__logo"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="companies__list-overlay-logo"],
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) [class*="company-profile"] {
+  background-color: #fff !important;
+}
+html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) .swiper-slide > img[alt^="Logo"] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+/* Link "pular para o conteúdo": o fundo fica claro neste tema */
+html[data-a11y-theme="high-contrast"] a[href="#main-content"] {
+  color: #000 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   3. FONT SIZE — uses rem multiplication on <html>
+      Normal = 16px, Large = 18px, Extra-large = 20px
+      We also force all px-based font-sizes to scale
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-fontsize="normal"] {
+  font-size: 100%;
+}
+html[data-a11y-fontsize="large"] {
+  font-size: 112.5%;
+}
+html[data-a11y-fontsize="extra-large"] {
+  font-size: 125%;
+}
+
+/* Force px-based fonts in styled components to scale too */
+html[data-a11y-fontsize="large"] body {
+  zoom: 1.08;
+}
+html[data-a11y-fontsize="extra-large"] body {
+  zoom: 1.16;
+}
+
+/* O zoom do body também amplia vh e dvh: quem ocupa a altura da tela divide por este valor para não passar dela */
+html[data-a11y-fontsize="large"] {
+  --a11y-zoom: 1.08;
+}
+html[data-a11y-fontsize="extra-large"] {
+  --a11y-zoom: 1.16;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   4. REDUCED MOTION
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-reduced-motion] *,
+html[data-a11y-reduced-motion] *::before,
+html[data-a11y-reduced-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-a11y-reduced-motion] {
+  scroll-behavior: auto !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   5. HIGHLIGHT LINKS
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-highlight-links] a {
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+}
+html[data-a11y-highlight-links] a:hover,
+html[data-a11y-highlight-links] a:focus {
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px !important;
+  text-decoration-thickness: 3px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   6. LARGE SPACING
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-large-spacing] body {
+  letter-spacing: 0.04em;
+  word-spacing: 0.08em;
+}
+html[data-a11y-large-spacing] p,
+html[data-a11y-large-spacing] li,
+html[data-a11y-large-spacing] dd,
+html[data-a11y-large-spacing] blockquote,
+html[data-a11y-large-spacing] span,
+html[data-a11y-large-spacing] label {
+  line-height: 1.85 !important;
+}
+html[data-a11y-large-spacing] h1,
+html[data-a11y-large-spacing] h2,
+html[data-a11y-large-spacing] h3,
+html[data-a11y-large-spacing] h4 {
+  line-height: 1.4 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   7. READABLE FONT
+   ───────────────────────────────────────────────────────────────── */
+html[data-a11y-readable-font] *:not(svg *):not([class*="icon"]):not([class*="Icon"]) {
+  font-family: Arial, Helvetica, "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   8. GLOBAL DARK / CONTRAST OVERRIDES — Footer inverted section
+   ───────────────────────────────────────────────────────────────── */
+
+/* The footer uses --color-dark as bg (inverted). In dark/contrast mode
+   the variables swap, so the footer naturally becomes light-bg + dark-text.
+   Hardcoded #ffffff refs inside the dark-bg section need to swap too. */
+
+/* Dark mode: footer inversions */
+html[data-a11y-theme="dark"] footer [style*="color-dark"] svg,
+html[data-a11y-theme="dark"] footer .franchising__icon svg {
+  color: var(--color-bg) !important;
+  fill: var(--color-bg) !important;
+}
+
+/* High contrast: footer */
+html[data-a11y-theme="high-contrast"] footer [style*="color-dark"] svg,
+html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
+  color: var(--color-bg) !important;
+  fill: var(--color-bg) !important;
+}
+
+/* Fix: header mask-image uses a warm white (rgba 255, 252, 225) — 
+   works fine visually in dark/contrast because the bg-color is overridden by var */
+
+
+/* ==========================================
+   BOTÕES — PADRÃO "PERFIL DE AÇO"
+   Linguagem de construção: cantos retos com um canto chanfrado (corte de perfil
+   metálico), texto em caixa alta. Fonte única do estilo dos botões do site.
+   - Principal: grafite aço (#2E3338); hover grafite mais escuro (#1F2327).
+   - Secundário: branco com contorno grafite; hover grafite.
+   Sem vermelho nos botões (vermelho só como acento pontual da marca).
+   Para voltar ao padrão anterior: .claude-backup/2026-11-30-botoes-perfil-aco/globals.css
+   ========================================== */
+
+/* Cores dos botões: grafite aço */
+.app-shell {
+    --btn-grafite: #2E3338;
+    --btn-grafite-hover: #1F2327;
+}
+
+.app-shell :is(
+    .ui-button--solid,
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-read,
+    .library-button,
+    .card__acao,
+    .botao,
+    .franquia__perfil-acao,
+    .form__enviar,
+    .ai-acao
+) {
+    --chanfro: 10px;
+    border-radius: 0 !important;
+    clip-path: polygon(0 0, calc(100% - var(--chanfro)) 0, 100% var(--chanfro), 100% 100%, 0 100%);
+    font-family: var(--font-body);
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.07em !important;
+    line-height: 1 !important;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+
+/* Desativa a camada antiga de preenchimento do componente Button */
+.app-shell :is(.ui-button--solid, .ui-button--outline)::before {
+    background: none !important;
+    opacity: 0 !important;
+}
+
+/* ── Principal: preto → vermelho ── */
+.app-shell :is(
+    .ui-button--solid,
+    .library-read,
+    .card__acao,
+    .botao--primario,
+    .franquia__perfil-acao,
+    .form__enviar,
+    .ai-acao
+) {
+    --btn-color: var(--btn-grafite) !important;
+    --btn-on: #FFFFFF !important;
+    background: var(--btn-grafite) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--btn-grafite) !important;
+}
+
+.app-shell :is(
+    .ui-button--solid,
+    .library-read,
+    .card__acao,
+    .botao--primario,
+    .form__enviar,
+    .ai-acao
+):not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell .franquia__perfil:hover .franquia__perfil-acao {
+    background: var(--btn-grafite-hover) !important;
+    border-color: var(--btn-grafite-hover) !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Secundário: branco com contorno → preto ── */
+.app-shell :is(
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-button,
+    .botao:not(.botao--primario)
+) {
+    --btn-color: var(--btn-grafite) !important;
+    --btn-on: #FFFFFF !important;
+    color: var(--btn-grafite) !important;
+    border: 1.5px solid var(--btn-grafite) !important;
+    /* traço diagonal do chanfro (o contorno some no corte) */
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--btn-grafite) calc(50% - 1px), var(--btn-grafite) calc(50% + 0.75px), transparent calc(50% + 0.75px))
+        top right / var(--chanfro) var(--chanfro) no-repeat,
+        #FFFFFF !important;
+}
+
+.app-shell :is(
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-button,
+    .botao:not(.botao--primario)
+):not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--btn-grafite) !important;
+    border-color: var(--btn-grafite) !important;
+    color: #FFFFFF !important;
+}
+
+/* Foco visível (teclado) */
+.app-shell :is(
+    .ui-button--solid,
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-read,
+    .library-button,
+    .card__acao,
+    .botao,
+    .form__enviar,
+    .ai-acao
+):focus-visible {
+    outline: 2px solid var(--btn-grafite) !important;
+    outline-offset: 3px;
+}
+
+/* Botão "Loja online" do cabeçalho: fora deste padrão, com desenho próprio em src/components/layout/Header.tsx */
+
+/* PADRAO DOS BOTOES DAS CTAS */
+
+.app-shell .fast-cta-action {
+    min-height: 44px;
+    padding: 12px 24px !important;
+}
+
+/* REMOVER SETAS DAS CTAS */
+
+.app-shell .fast-cta-action > span[aria-hidden="true"] {
+    display: none !important;
+}
+
+/* ==========================================
+   FAIXA DO GRUPO FAST EM LARGURA TOTAL
+   ========================================== */
+
+.app-shell .fast-cta-fullwidth {
+    position: relative;
+    isolation: isolate;
+    width: 100% !important;
+    max-width: none !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    background: var(--color-gray-surface, #F0F0F0) !important;
+
+    padding: 36px 0 !important;
+    margin: 32px 0 !important;
+    gap: 24px !important;
+}
+
+/* ESTENDER O FUNDO ATE AS BORDAS DA TELA */
+
+.app-shell .fast-cta-fullwidth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: var(--color-gray-surface, #F0F0F0);
+
+    box-shadow: 0 0 0 100vmax
+        var(--color-gray-surface, #F0F0F0);
+
+    clip-path: inset(0 -100vmax);
+
+    pointer-events: none;
+}
+
+/* TIPOGRAFIA DA FAIXA */
+
+.app-shell .fast-cta-fullwidth .fast-cta-title {
+    font-family: var(--font-body);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.3;
+}
+
+.app-shell .fast-cta-fullwidth .fast-cta-description {
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-muted);
+}
+
+.app-shell .fast-cta-fullwidth .fast-cta-actions {
+    gap: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .app-shell .fast-cta-fullwidth {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 28px 0 !important;
+        gap: 20px !important;
+    }
+
+    .app-shell .fast-cta-fullwidth .fast-cta-copy {
+        flex: 0 1 auto;
+    }
+
+    .app-shell .fast-cta-fullwidth .fast-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .app-shell .fast-cta-fullwidth .fast-cta-action {
+        width: 100%;
+        flex: 0 1 auto;
+        font-size: 14px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-shell :is(
+        .ui-button--solid,
+        .ui-button--outline,
+        .fast-cta-action,
+            .library-read,
+        .library-button,
+        .card__acao,
+        .botao,
+        .franquia__perfil-acao,
+        .form__enviar,
+        .ai-acao
+    ) {
+        transition: none !important;
+    }
+}
+
+
+/* FAST_NEWSLETTER_FULLWIDTH_V1 */
+
+.app-shell footer > div:has(> .newsletter__wrapper) {
+    position: relative;
+    isolation: isolate;
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--color-gray-surface, #F0F0F0) !important;
+    padding: 36px 0 !important;
+    margin: 0 0 32px !important;
+    gap: 24px !important;
+}
+
+/* Fundo de ponta a ponta */
+
+.app-shell footer > div:has(> .newsletter__wrapper)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-gray-surface, #F0F0F0);
+    box-shadow: 0 0 0 100vmax
+        var(--color-gray-surface, #F0F0F0);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+    .app-shell footer > div:has(> .newsletter__wrapper) {
+        flex-direction: column;
+        align-items: stretch !important;
+        padding: 28px 0 !important;
+        gap: 20px !important;
+    }
+}
+
+/* ==========================================
+   CARROSSEL NO CELULAR (padrão do site)
+   Listas de cards que ficariam empilhadas no celular viram um carrossel:
+   um card por vez, arrastando para o lado, com setas redondas nas laterais
+   (mesmo visual do carrossel de Soluções da Home).
+   Uso: componente <CarrosselMobile className="..."> (src/components/ui/CarrosselMobile.tsx).
+   No PC as setas somem e o container segue o grid/flex da seção.
+   ========================================== */
+.app-shell .carrossel-mobile-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.app-shell .carrossel-mobile__seta { display: none; }
+
+@media (max-width: 768px) {
+    .app-shell .carrossel-mobile {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 16px !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* respiro para sombra/elevação dos cards não ser cortada */
+        padding-top: 8px !important;
+        padding-bottom: 20px !important;
+        margin-top: -8px;
+        margin-bottom: -20px;
+    }
+
+    .app-shell .carrossel-mobile::-webkit-scrollbar { display: none; }
+
+    .app-shell .carrossel-mobile > * {
+        flex: 0 0 100%;
+        max-width: 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    .app-shell .carrossel-mobile__seta {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 4px solid #F9F9F9;
+        border-radius: 99px;
+        background-color: var(--color-bg);
+        color: var(--color-dark);
+        cursor: pointer;
+
+        & > svg { width: 22px; height: 22px; }
+
+        &:focus-visible { outline: 2px solid var(--color-dark); outline-offset: 2px; }
+    }
+
+    .app-shell .carrossel-mobile__seta--prev { left: -22px; }
+    .app-shell .carrossel-mobile__seta--next { right: -22px; }
+}
+
+/* Carrossel também no PC (<CarrosselMobile tambemNoPc>): vários cards por vez, com setas */
+@media (min-width: 769px) {
+    .app-shell .carrossel-sempre > .carrossel-mobile {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 16px !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding-top: 8px !important;
+        padding-bottom: 20px !important;
+        margin-top: -8px;
+        margin-bottom: -20px;
+    }
+
+    .app-shell .carrossel-sempre > .carrossel-mobile::-webkit-scrollbar { display: none; }
+
+    .app-shell .carrossel-sempre > .carrossel-mobile > * {
+        flex: 0 0 calc((100% - 48px) / 4);
+        min-width: 0;
+        scroll-snap-align: start;
+    }
+
+    .app-shell .carrossel-sempre > .carrossel-mobile__seta {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 4px solid #F9F9F9;
+        border-radius: 99px;
+        background-color: var(--color-bg);
+        color: var(--color-dark);
+        cursor: pointer;
+        transition: background-color 160ms ease, color 160ms ease;
+
+        & > svg { width: 22px; height: 22px; }
+        &:hover { background-color: var(--btn-grafite, #2E3338); color: #fff; }
+        &:focus-visible { outline: 2px solid var(--color-dark); outline-offset: 2px; }
+    }
+
+    .app-shell .carrossel-sempre > .carrossel-mobile__seta--prev { left: -22px; }
+    .app-shell .carrossel-sempre > .carrossel-mobile__seta--next { right: -22px; }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .app-shell .carrossel-sempre > .carrossel-mobile > * { flex-basis: calc((100% - 32px) / 3); }
+}

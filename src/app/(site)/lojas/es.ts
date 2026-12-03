@@ -1,0 +1,61 @@
+import type { Dicionario } from "@/i18n/es";
+
+// Página de lojas em espanhol: só rótulos e mensagens. Nome, endereço, cidade e estado das lojas não se traduzem. Chave: a frase exata em português.
+export const LOJAS_ES: Dicionario = {
+  "Conheça todas as nossas unidades": "Conoce todas nuestras unidades",
+  "Buscar lojas próximas": "Buscar tiendas cercanas",
+  "Campo de busca": "Campo de búsqueda",
+  "Digite sua localização ou CEP": "Escribe tu ubicación o código postal (CEP)",
+  "Pesquisar lojas": "Buscar tiendas",
+  "Campo de busca por localização ou CEP": "Campo de búsqueda por ubicación o código postal (CEP)",
+  "Resultados da busca": "Resultados de la búsqueda",
+  "Carregando lojas próximas...": "Cargando tiendas cercanas...",
+  "Digite pelo menos 2 caracteres ou um CEP válido.": "Escribe al menos 2 caracteres o un CEP válido.",
+  "Não encontramos essa localização. Tente outro CEP ou nome de cidade.": "No encontramos esa ubicación. Prueba con otro CEP o nombre de ciudad.",
+  "Não encontramos essa localização. Tente um CEP ou nome de cidade.": "No encontramos esa ubicación. Prueba con un CEP o nombre de ciudad.",
+  "Geolocalização não está disponível neste navegador.": "La geolocalización no está disponible en este navegador.",
+  "Não foi possível obter sua localização.": "No se pudo obtener tu ubicación.",
+  "Em breve": "Próximamente",
+  "Aberta agora": "Abierta ahora",
+  "Fechada agora": "Cerrada ahora",
+  "de distância": "de distancia",
+  "Selecionar loja": "Seleccionar tienda",
+  "Foto da loja": "Foto de la tienda",
+  "Loja": "Tienda",
+  "Em implantação": "En implementación",
+  "Seg a Sex,": "Lun a Vie,",
+  "Sáb,": "Sáb,",
+  "E-mail": "Correo",
+
+  // Mapa das lojas
+  "A Fast em todo o Brasil": "Fast en todo Brasil",
+  "Cada ponto no mapa é uma loja Fast. Clique em um ponto para ver o endereço, o telefone e o horário da unidade.":
+    "Cada punto del mapa es una tienda Fast. Haz clic en un punto para ver la dirección, el teléfono y el horario de la unidad.",
+  "lojas em operação": "tiendas en operación",
+  "estados atendidos": "estados atendidos",
+  "Loja Fast": "Tienda Fast",
+  "Mapa das lojas Fast no Brasil": "Mapa de las tiendas Fast en Brasil",
+  "Ver loja": "Ver tienda",
+  "Mais próxima": "Más cercana",
+  "Encontre a loja Fast mais próxima": "Encuentra la tienda Fast más cercana",
+  "Digite seu CEP ou o nome da sua cidade e veja as lojas mais perto de você, com a distância.":
+    "Escribe tu código postal (CEP) o el nombre de tu ciudad y mira las tiendas más cercanas, con la distancia.",
+  "Seu CEP ou cidade (ex.: 01310-100 ou Recife)": "Tu CEP o ciudad (ej.: 01310-100 o Recife)",
+  "Buscar": "Buscar",
+  "Usar minha localização": "Usar mi ubicación",
+  "Lojas por estado": "Tiendas por estado",
+  "1 loja": "1 tienda",
+  "2 a 3 lojas": "2 a 3 tiendas",
+  "4 a 9 lojas": "4 a 9 tiendas",
+  "10 ou mais lojas": "10 o más tiendas",
+
+  // Lojas por região (regiões do IBGE)
+  "Norte": "Norte",
+  "Nordeste": "Nordeste",
+  "Centro-Oeste": "Centro-Oeste",
+  "Sudeste": "Sudeste",
+  "Sul": "Sur",
+  "Outras": "Otras",
+  "loja": "tienda",
+  "lojas": "tiendas",
+};

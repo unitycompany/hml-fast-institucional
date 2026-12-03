@@ -1,0 +1,490 @@
+"use client";
+import Button from "@/components/ui/Button";
+import Text from "@/components/ui/Text";
+import styled from "@emotion/styled";
+import { useIdioma } from "@/i18n/useIdioma";
+import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { A11y, Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { motion } from "framer-motion";
+import { useSectionMotion } from "@/utils/motion";
+
+import { useCallback, useRef } from "react";
+import { openWithUtm } from "@/components/utm/UtmPersist";
+import { getAttribution } from "@/utils/attribution";
+import type { Swiper as SwiperClass } from "swiper";
+
+// @ts-ignore – swiper/css has no type declarations
+import "swiper/css";
+
+// UTMs internas só quando o visitante NÃO tem campanha salva — assim não sobrescrevem a origem.
+// Com campanha, openWithUtm aplica a atribuição original completa (UTMs + click IDs).
+function buildFranchiseUrl(baseUrl: string) {
+  const url = new URL(baseUrl);
+  if (!Object.keys(getAttribution()).length) {
+    url.searchParams.set('utm_source', 'fast_institucional');
+    url.searchParams.set('utm_medium', 'organic');
+    url.searchParams.set('utm_campaign', 'banner_franquia');
+  }
+  return url.toString();
+}
+
+const FranchiseModal = styled.dialog`
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  & .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+    padding: 6px;
+    border: 4px solid var(--color-gray-surface);
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  & .modal__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: min(420px, calc(100vw - 48px));
+    max-width: 420px;
+    padding: 40px 24px 32px;
+    border-radius: 32px;
+    background-color: var(--color-bg);
+    border: 6px solid var(--color-gray-surface);
+
+    @media (max-width: 768px) {
+      padding: 36px 22px 28px;
+      gap: 24px;
+    }
+  }
+
+  & .modal__title {
+    font-size: 22px;
+    line-height: 120%;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    color: var(--color-dark);
+    font-family: var(--font-display);
+    text-align: center;
+
+    @media (max-width: 768px) {
+      font-size: 20px;
+    }
+  }
+
+  & .modal__options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+
+    & > button {
+      width: 100%;
+      justify-content: center;
+      font-size: 16px;
+
+      @media (max-width: 768px) {
+        font-size: 14px;
+      }
+    }
+  }
+`;
+
+const RoutesContainer = styled(motion.section)`
+  width: 100%;
+  padding: 48px 0 48px 0;
+  position: relative;
+  isolation: isolate;
+
+  & .bg {
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-color: #F5f5f5;
+    z-index: -1;
+  }
+
+   & .controls {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0 12px;
+    transform: translate(-50%, 50%);
+    z-index: 10;
+    display: none;
+
+    /* No celular as setas ficam abaixo dos cards (antes cobriam o texto do card) */
+    @media (max-width: 768px) {
+      display: flex;
+      position: static;
+      transform: none;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 0;
+
+      & .controls__prev,
+      & .controls__next {
+        position: static;
+      }
+    }
+
+    &__prev {
+      left: -16px;
+    }
+
+    &__next {
+      right: -16px;
+    }
+
+    &__prev, &__next {
+      background-color: var(--color-bg);
+      border-radius:99px;
+      border: 4px solid #F9F9F9;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: absolute;
+
+      & > svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  & .swiper {
+    width: 100%;
+
+    /* cards da mesma altura */
+    & .swiper-wrapper { align-items: stretch; }
+
+    /* Card estático, no mesmo padrão dos cards da Biblioteca: logo solto, nome da empresa,
+       frase e botão preto compacto (mesmo padrão do "Loja online" do cabeçalho). */
+    & .swiper-slide {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 28px;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background-color: var(--color-bg);
+
+      @media (max-width: 768px) {
+        padding: 24px;
+        gap: 16px;
+      }
+
+      & .card__logo {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        margin: 0;
+
+        & > img {
+          width: auto;
+          height: 36px;
+          max-width: 160px;
+          object-fit: contain;
+          object-position: left center;
+        }
+      }
+
+      & .card__container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        flex: 1;
+        width: 100%;
+      }
+
+      & .card__marca {
+        font-family: var(--font-body);
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--color-muted);
+      }
+
+      & .card__text {
+        font-family: var(--font-display);
+        font-size: 20px;
+        line-height: 1.3;
+        font-weight: 500;
+        letter-spacing: -0.4px;
+        color: var(--color-dark);
+      }
+
+      & .card__acao {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        margin-top: 4px;
+        padding: 0 20px;
+        border: 1px solid #050505;
+        border-radius: 999px;
+        background: #050505;
+        color: #ffffff;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 160ms ease, border-color 160ms ease;
+
+        &:hover {
+          background: #2e2e2e;
+          border-color: #2e2e2e;
+        }
+
+        &:focus-visible {
+          outline: 2px solid #050505;
+          outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+    }
+  }
+`
+
+export default function RoutesSection() {
+  const { t, rota } = useIdioma();
+  const sectionMotion = useSectionMotion();
+
+  const swiperRef = useRef<SwiperClass | null>(null);
+  const franchiseModalRef = useRef<HTMLDialogElement | null>(null);
+
+  const openFranchiseModal = useCallback(() => {
+    franchiseModalRef.current?.showModal();
+  }, []);
+
+  const closeFranchiseModal = useCallback(() => {
+    franchiseModalRef.current?.close();
+  }, []);
+
+  const cards = [
+    {
+      image: '/logo-fast-homes.webp',
+      alt: 'Fast Homes',
+      text: 'Seu lar com tecnologia e sofisticação',
+      textButton: 'Fast Homes',
+      link: 'https://fasthomes.com.br',
+    },
+    {
+      image: '/icon-fast-sistemas-construtivos.svg',
+      alt: 'Fast Sistemas Construtivos',
+      text: 'Tudo para sua obra a um clique',
+      textButton: 'Compre Online',
+      link: 'https://shop.fastsistemasconstrutivos.com.br',
+    },
+    {
+      image: '/icon-hands-to-work.webp',
+      alt: 'Franquias Fast',
+      text: 'Invista no futuro da construção',
+      textButton: 'Seja um Franqueado',
+      link: '/virar-franqueado-fast',
+    },
+  ]
+
+  // Card do ecossistema: site de outra empresa abre com a atribuição original (UTMs + click IDs)
+  // e gera cta_click; página interna navega normalmente.
+  const abrirCard = (card: { link: string; alt: string; textButton: string }) => {
+    const destino = rota(card.link);
+    if (/^https?:\/\//.test(destino)) {
+      openWithUtm(destino, '_self', undefined, { id: `home_rotas_${card.alt.replace(/\s+/g, '_').toLowerCase()}`, local: 'home_rotas', label: card.textButton });
+    } else {
+      window.location.href = destino;
+    }
+  };
+
+  return <RoutesContainer aria-label={t("Rotas do ecossistema Fast")} {...sectionMotion}>
+    <div className="bg" aria-hidden="true"></div>
+
+    <FranchiseModal
+      ref={franchiseModalRef}
+      aria-label={t("Escolha o modelo de franquia")}
+      onClick={(e) => {
+        if (e.target === franchiseModalRef.current) closeFranchiseModal();
+      }}
+    >
+      <div className="modal__content">
+        <button
+          className="close"
+          type="button"
+          aria-label={t("Fechar modal")}
+          onClick={closeFranchiseModal}
+        >
+          <XIcon aria-hidden="true" />
+        </button>
+
+        <Text as="p" className="modal__title">
+          {t("Qual modelo de Franquia funciona melhor pra você?")}
+        </Text>
+
+        <div className="modal__options">
+          <Button
+            type="button"
+            id="button_franquia_fast_loja"
+            variant="outline"
+            aria-label="Fast Loja"
+            onClick={() => {
+              closeFranchiseModal();
+              openWithUtm(buildFranchiseUrl('https://franquias.fastsistemasconstrutivos.com.br'), '_blank', 'noopener,noreferrer', { id: 'button_franquia_fast_loja', local: 'home_franquia_modal', label: 'Franquia Fast Loja' });
+            }}
+          >
+            {t("Vender material - Franquia Fast Loja")}
+          </Button>
+          <Button
+            type="button"
+            id="button_franquia_steel_conecta"
+            variant="outline"
+            aria-label="Steel Conecta"
+            onClick={() => {
+              closeFranchiseModal();
+              openWithUtm(buildFranchiseUrl('https://www.steelconecta.com.br'), '_blank', 'noopener,noreferrer', { id: 'button_franquia_steel_conecta', local: 'home_franquia_modal', label: 'Franquia Steel Conecta' });
+            }}
+          >
+            {t("Execução de projetos - Franquia Steel Conecta")}
+          </Button>
+        </div>
+      </div> 
+    </FranchiseModal>
+
+    <Swiper
+      modules={[Autoplay, A11y]}
+      autoplay={{ delay: 3000, pauseOnMouseEnter: true, disableOnInteraction: true }}
+      spaceBetween={8}
+      slidesPerView={3}
+      a11y={{
+        enabled: true,
+        prevSlideMessage: t('Opção anterior'),
+        nextSlideMessage: t('Próxima opção'),
+        containerRoleDescriptionMessage: t('Carrossel de opções do ecossistema'),
+      }}
+      watchSlidesProgress={true}
+      onSwiper={(swiper) => {
+        swiperRef.current = swiper;
+        // Pausa autoplay quando qualquer elemento dentro recebe foco
+        swiper.el.addEventListener('focusin', () => {
+          swiper.autoplay?.stop();
+        });
+      }}
+      breakpoints={{
+        0: {
+          slidesPerView: 1.05,
+          spaceBetween: 8,
+        },
+        768: {
+          slidesPerView: 2.05,
+          spaceBetween: 8,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 8,
+        },
+      }}
+    >
+      {
+        cards.map((card, index) => (
+          <SwiperSlide key={index} role="article" aria-label={t(card.alt)}>
+            <figure className="card__logo">
+              <img 
+                src={card.image} 
+                alt={`${t("Logo")} ${t(card.alt)}`} 
+                title={t(card.alt)}
+                loading="lazy" 
+                decoding="async"
+              />
+            </figure>
+            <div className="card__container">
+              <span className="card__marca">{t(card.alt)}</span>
+              <Text as="p" className="card__text">
+                {t(card.text)}
+              </Text>
+            </div>
+            {/* botão nativo: Enter e Espaço já acionam o clique (antes disparava duas vezes) */}
+            <button
+              type="button"
+              id={`button_${card.alt.replace(/\s+/g, '-').toLowerCase()}`}
+              className="card__acao"
+              aria-label={`${t(card.textButton)} - ${t(card.alt)}`}
+              onClick={() => abrirCard(card)}
+            >
+              {t(card.textButton)}
+            </button>
+          </SwiperSlide>
+        ))
+      }
+    </Swiper>
+    <div className="controls" aria-label={t("Controles do carrossel")}>
+        <div
+          className="controls__prev"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Opção anterior")}
+          onClick={() => swiperRef.current?.slidePrev()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
+          }}
+        >
+          <ArrowLeftIcon aria-hidden="true" />
+        </div>
+        <div
+          className="controls__next"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Próxima opção")}
+          onClick={() => swiperRef.current?.slideNext()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
+          }}
+        >
+          <ArrowRightIcon aria-hidden="true" />
+        </div>
+      </div>
+  </RoutesContainer>
+}

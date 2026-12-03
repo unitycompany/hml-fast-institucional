@@ -1,0 +1,55 @@
+# Site institucional — Fast Sistemas Construtivos
+
+Next.js 16 (App Router, `output: "export"`), React 19, TypeScript, Emotion. Português na raiz, espanhol em `/es`.
+
+## Regra obrigatória: toda página com conteúdo existe em português e em espanhol
+
+Nenhuma página nova (ou seção nova numa página existente) fica pronta só em português.
+Ao criar ou alterar uma página, entregue junto a versão em espanhol:
+
+1. **Textos via `t()`** — todo texto visível, `alt`, `aria-label`, `title`, placeholder e mensagem de erro
+   passa por `t("frase em português")`, vindo de `useIdioma(DICIONARIO_DA_AREA)`.
+   Nada de texto fixo direto no JSX.
+2. **Dicionário da área** — um arquivo `es.ts` na pasta da página (ex.: `src/app/(site)/atacado/es.ts`,
+   `src/app/(site)/virar-franqueado-fast/es.ts`) com a chave = frase EXATA em português.
+   Textos usados no site todo ficam em `src/i18n/es/`.
+3. **Rota em espanhol** — par em `ROTAS_ES` (`src/i18n/idioma.ts`) com slug em espanhol, e a página
+   `src/app/es/<slug>/page.tsx` reaproveitando o mesmo componente
+   (`export { default } from "@/app/(site)/<rota>/page";`) + `layout.tsx` com `metadataDaPagina({ idioma: "es", ... })`.
+4. **SEO** — nome da página nos dois idiomas em `src/app/_seo/breadcrumbs.ts` (`[pt, es]`) e a rota em
+   `src/app/sitemap.ts` (o par em espanhol e o hreflang saem do `ROTAS_ES`).
+5. **Links internos** — sempre com `rota(href)`, para o link apontar para a versão do idioma atual.
+6. **Formulários** — em espanhol aceitar telefone internacional (`+código do país`); os valores enviados ao
+   CRM/webhook continuam em português.
+7. **Conferir** — abrir a página em `/es/...` e procurar sobras em português antes de dar como pronto.
+
+Sem exceções: Políticas (`src/app/es/politicas/...`, texto jurídico — mudanças passam pelo jurídico nos dois
+idiomas), páginas em construção e artigos do blog também têm versão em espanhol.
+Artigo novo do blog: acrescentar a tradução em `src/app/(site)/blog/_data/posts.es.ts` (mesmo slug).
+
+## Forma de trabalho
+
+- Backup em `.claude-backup/<data>-<assunto>/` antes de alterar arquivos (o projeto não usa Git).
+- Rodar `npx tsc --noEmit` depois das alterações e conferir no navegador (`npm run dev`, porta 3000).
+- Não publicar, não fazer deploy e não mexer no GitHub sem autorização.
+- Não inventar links, números ou informações: usar só o que já está publicado pela Fast.
+
+## Padrão visual
+
+- Botões — padrão "perfil de aço" (linguagem de construção), definido num lugar só em `src/app/globals.css`:
+  cantos retos com um canto chanfrado, texto em caixa alta.
+  Principal = grafite aço (#2E3338, variável `--btn-grafite`), hover grafite mais escuro (#1F2327).
+  Secundário = branco com contorno grafite, hover grafite. Sem vermelho nos botões.
+  "Loja online" do cabeçalho fica fora desse padrão: link de texto com o carrinho à direita, sem fundo e sem
+  borda, ao lado do seletor de idioma (só no desktop; no celular fica no menu lateral) — em `Header.tsx`.
+  Botão novo: usar `<Button variant="solid|outline">` ou incluir a classe na lista do bloco de botões do
+  `globals.css` — não criar estilo de botão próprio (nada de pílula arredondada). Exceção: WhatsApp.
+- Faixas de CTA: fundo cinza-claro de ponta a ponta, sem borda vermelha lateral e sem cantos arredondados externos.
+- Sem cores pastel de "categoria" e sem visual genérico; vermelho só como acento pontual.
+
+## Rastreamento
+
+- Cliques: `trackCta` (`src/utils/cta.ts`) → evento `cta_click`; abrir site externo com `openWithUtm`.
+- Leads: `submitToWebhook` dispara `generate_lead` (sem dados pessoais no dataLayer).
+- Atribuição: `src/utils/attribution.ts` (last-paid-click, "tudo ou nada" nos links de saída). Não reescrever a URL.
+- Nunca fixar `?_gl=` em links: é gerado por visitante pelo GTM.
