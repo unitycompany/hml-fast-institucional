@@ -121,10 +121,14 @@ const SidebarContainer = styled.aside`
     height: calc(100dvh / var(--a11y-zoom, 1) - 60px);
 
     @media (max-width: 768px) {
-        top: 0;
-        bottom: 64px;
-        height: calc(100vh / var(--a11y-zoom, 1) - 64px);
-        height: calc(100dvh / var(--a11y-zoom, 1) - 64px);
+        top: var(--mobile-header-height);
+        height: calc(100vh / var(--a11y-zoom, 1) - var(--mobile-header-height));
+        height: calc(100dvh / var(--a11y-zoom, 1) - var(--mobile-header-height));
+        border-top: 0;
+    }
+
+    & #sidebar-section-o-grupo-content .sidebar__content-list > button {
+        border-left: 0;
     }
 
     @media (min-width: 769px) {

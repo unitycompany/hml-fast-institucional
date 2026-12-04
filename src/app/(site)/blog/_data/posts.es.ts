@@ -6,13 +6,15 @@
 
 import type { BlogPost } from "./posts";
 
-type ArtigoEs = Pick<BlogPost, "title" | "excerpt" | "category" | "coverAlt" | "tags" | "content">;
+type ArtigoEs = Pick<BlogPost, "title" | "excerpt" | "summary" | "category" | "coverAlt" | "tags" | "content">;
 
 export const POSTS_ES: Record<string, ArtigoEs> = {
   "drywall-vantagens-na-construcao-moderna": {
     title: "Drywall: ventajas en la construcción moderna",
     excerpt:
       "Descubre por qué el drywall se convirtió en el sistema constructivo más utilizado en obras comerciales y residenciales en Brasil.",
+    summary:
+      "El drywall utiliza placas de yeso fijadas a perfiles de acero galvanizado para montar divisiones, cielorrasos y revestimientos interiores. Es un sistema liviano que agiliza la obra y genera menos residuos que la mampostería. Con el relleno adecuado, puede mejorar el aislamiento acústico.",
     category: "Drywall",
     coverAlt: "Ambiente moderno con paredes de drywall",
     tags: ["drywall", "construcción", "innovación"],
@@ -59,6 +61,8 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
     title: "Steel frame: la revolución de la construcción industrializada",
     excerpt:
       "Conoce el sistema steel frame y entiende cómo está transformando la forma de construir casas y edificios en Brasil.",
+    summary:
+      "El steel frame utiliza perfiles livianos de acero galvanizado como estructura y paneles de cierre, como placas cementicias y OSB, para formar paredes, pisos y cubiertas. La fabricación industrial agiliza el montaje y reduce el desperdicio, mientras que las capas aislantes mejoran el confort térmico y acústico.",
     category: "Steel Frame",
     coverAlt: "Casa construida con steel frame",
     tags: ["steel frame", "construcción industrializada", "innovación"],
@@ -95,6 +99,8 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
     title: "Aislamiento acústico: confort y privacidad en tus ambientes",
     excerpt:
       "Entiende cómo las soluciones de aislamiento acústico pueden transformar la calidad de vida en viviendas y espacios comerciales.",
+    summary:
+      "El aislamiento acústico reduce la transmisión de ruidos aéreos y de impacto entre ambientes. Las lanas de vidrio, roca y PET son opciones para componer el sistema. Los cielorrasos acústicos absorben parte del sonido en el propio ambiente y reducen la reverberación.",
     category: "Acústica",
     coverAlt: "Ambiente con tratamiento acústico profesional",
     tags: ["acústica", "aislamiento", "confort"],
@@ -135,6 +141,8 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
     title: "Pisos vinílicos: practicidad y elegancia para todos los ambientes",
     excerpt:
       "Descubre cómo los pisos vinílicos combinan belleza, confort y facilidad de mantenimiento en un único revestimiento.",
+    summary:
+      "Los pisos vinílicos ofrecen una sensación agradable al tacto y son fáciles de limpiar. Se venden en tablas, rollos y losetas, con opciones para distintos ambientes e intensidades de tránsito. Los modelos con sistema de encaje se instalan sin adhesivo.",
     category: "Pisos",
     coverAlt: "Ambiente con piso vinílico instalado",
     tags: ["pisos", "vinílico", "diseño"],
@@ -171,6 +179,8 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
     title: "Cielorrasos acústicos: cómo crear ambientes productivos y silenciosos",
     excerpt:
       "Descubre cómo los cielorrasos acústicos mejoran la claridad del sonido y reducen la reverberación en oficinas, escuelas y hospitales.",
+    summary:
+      "Los cielorrasos acústicos son paneles absorbentes instalados en el techo que reducen la reverberación y mejoran la claridad de la voz. Pueden fabricarse con fibra mineral o lana de vidrio y son adecuados para oficinas, escuelas, hospitales, restaurantes y auditorios.",
     category: "Acústica",
     coverAlt: "Cielorraso acústico en un ambiente corporativo",
     tags: ["cielorrasos", "acústica", "oficina"],
@@ -211,6 +221,8 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
     title: "Aberturas de PVC: durabilidad y eficiencia energética",
     excerpt:
       "Conoce las ventajas de las aberturas de PVC en hermeticidad y aislamiento térmico y acústico para construcciones modernas.",
+    summary:
+      "Las aberturas de PVC ofrecen un buen sellado y ayudan a reducir el intercambio de calor. Con doble vidrio, pueden mejorar el aislamiento acústico. Como resisten la corrosión y el ambiente marino, también son una opción de bajo mantenimiento para construcciones costeras.",
     category: "Esquadrias",
     coverAlt: "Ventana de PVC en un ambiente residencial",
     tags: ["aberturas", "PVC", "eficiencia energética"],
@@ -248,7 +260,7 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
 export function artigoEmEspanhol(post: BlogPost): BlogPost & { traduzido: boolean } {
   const es = POSTS_ES[post.slug];
   if (!es) return { ...post, traduzido: false };
-  return { ...post, ...es, traduzido: true };
+  return { ...post, ...es, summary: es.summary, traduzido: true };
 }
 
 /** Data por extenso em espanhol (ex.: "20 de febrero de 2026"). */

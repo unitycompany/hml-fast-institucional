@@ -50,18 +50,21 @@ const FooterContainer = styled.footer`
 
     &&&&&&&& .navegation__routes .navegation__menu-link:hover,
     &&&&&&&& .navegation__routes .navegation__menu-link:focus-within {
-        --link-color: #C71920 !important;
+        --link-color: var(--footer-accent) !important;
         filter: none !important;
     }
 
     &&&&&&&& .navegation__routes .navegation__menu-link:hover > a,
     &&&&&&&& .navegation__routes .navegation__menu-link:focus-within > a {
-        color: #C71920 !important;
+        color: var(--footer-accent) !important;
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 4px;
     }
 
     &&&&&&&& .navegation__routes .navegation__menu-link:hover svg,
     &&&&&&&& .navegation__routes .navegation__menu-link:focus-within svg {
-        color: #C71920 !important;
+        color: var(--footer-accent) !important;
         fill: currentColor !important;
         filter: none !important;
     }
@@ -135,7 +138,7 @@ const FooterContainer = styled.footer`
     &&& .navegation__menu-link.is-active > a,
     &&& .navegation__menu-link > a:hover,
     &&& .navegation__menu-link > a:focus-visible {
-        color: var(--footer-accent, #C71920) !important;
+        color: var(--footer-accent) !important;
         text-decoration: none;
     }
 
@@ -147,8 +150,8 @@ const FooterContainer = styled.footer`
     &&& .navegation__menu-link > a:focus-visible svg,
     &&& .navegation__menu-link > a:hover span > svg,
     &&& .navegation__menu-link > a:focus-visible span > svg {
-        color: var(--footer-accent, #C71920) !important;
-        fill: var(--footer-accent, #C71920) !important;
+        color: var(--footer-accent) !important;
+        fill: var(--footer-accent) !important;
         stroke: currentColor !important;
     }
 
@@ -187,7 +190,7 @@ const FooterContainer = styled.footer`
     &&& .navegation__socials .navegation__social-item:hover {
         transform: translateY(-3px);
         background: var(--color-bg);
-        border-color: var(--social-color);
+        border-color: var(--footer-accent);
         box-shadow: 0 4px 12px rgba(0,0,0,.08);
     }
 
@@ -303,7 +306,7 @@ const FooterContainer = styled.footer`
     /* FAST_FOOTER_PREMIUM_V1 */
 
     && {
-        --footer-accent: #C71920;
+        --footer-accent: var(--color-dark);
         --footer-border: color-mix(
             in srgb, var(--color-fg) 14%, transparent
         );
@@ -536,8 +539,12 @@ const FooterContainer = styled.footer`
             color: var(--color-muted);
         }
 
-        & > div:has(> .policies__copyright) a:hover {
+        & .policies__links a:hover,
+        & .policies__links a:focus-visible {
             color: var(--footer-accent);
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
         }
 
         /* TABLET */
@@ -620,10 +627,6 @@ const FooterContainer = styled.footer`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    @media (max-width: 768px) {
-        padding-bottom: 64px;
-    }
 
     & .line {
         width: 100%;
@@ -929,8 +932,8 @@ const Navegation = styled.aside`
                 transition: all 0.1s ease-out;
 
                 &:hover {
-                    background-color: var(--social-color, var(--color-fg));
-                    border-color: var(--social-color, var(--color-fg));
+                    background-color: var(--color-bg);
+                    border-color: var(--footer-accent);
                     
                     & > a > svg {
                         color: var(--color-bg);
@@ -1124,11 +1127,6 @@ const Policies = styled.div`
             color: var(--color-dark);
             font-weight: 500;
             text-decoration: none;
-
-            &:hover {
-                color: var(--color-link);
-                text-decoration: underline;
-            }
         }
     }
 
@@ -1479,7 +1477,6 @@ export default function Footer() {
                         <li 
                             className="navegation__social-item" 
                             key={social.label}
-                            style={{ '--social-color': social.colorKey } as React.CSSProperties}
                         >
                             <a
                                 href={social.href}

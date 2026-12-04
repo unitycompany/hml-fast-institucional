@@ -9,7 +9,8 @@ import { motion } from "framer-motion";
 import { useSectionMotionOnce } from "@/utils/motion";
 
 const RangeContainer = styled(motion.section)`
-  width: 100%;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
   padding: 48px 0;
   position: relative;
   overflow: hidden;
@@ -23,46 +24,6 @@ const RangeContainer = styled(motion.section)`
     cursor: grabbing;
   }
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100px;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-        var(--color-bg) 0%,
-        transparent 100%
-    );
-    z-index: 2;
-    pointer-events: none;
-
-    @media (max-width: 768px) {
-      width: 80px;
-    }
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100px;
-    height: 100%;
-    background: linear-gradient(
-      to left,
-      var(--color-bg) 0%,
-      transparent 100%
-    );
-    z-index: 2;
-    pointer-events: none;
-
-    @media (max-width: 768px) {
-      width: 80px;
-    }
-  }
-
   .marquee {
     position: relative;
     z-index: 1;
@@ -73,10 +34,17 @@ const RangeContainer = styled(motion.section)`
 
   .track {
     display: flex;
-    align-items: center;
-    gap: 18px;
+    width: max-content;
     will-change: transform;
-    white-space: nowrap;
+  }
+
+  .track__group {
+    --range-gap: 18px;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--range-gap);
+    padding-inline-end: var(--range-gap);
   }
 
   .item {
@@ -114,7 +82,10 @@ const RangeContainer = styled(motion.section)`
 
 export default function Range() {
   const { t } = useIdioma();
-  const sectionMotion = useSectionMotionOnce() as any;
+  const sectionMotion = useSectionMotionOnce();
+  const initial = "initial" in sectionMotion && sectionMotion.initial && typeof sectionMotion.initial === "object"
+    ? { ...sectionMotion.initial, scale: 1 }
+    : undefined;
 
   const items = useMemo(
     () => [
@@ -132,9 +103,11 @@ export default function Range() {
     []
   );
 
-  const marqueeRef = useRef<HTMLDivElement | null>(null);
-  const setRef = useRef<HTMLDivElement | null>(null);
-  const [setWidth, setSetWidth] = useState(0);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
+  const [groupWidth, setGroupWidth] = useState(0);
+  const [groupCount, setGroupCount] = useState(3);
 
   const offsetRef = useRef(0);
   const isDraggingRef = useRef(false);
@@ -142,22 +115,29 @@ export default function Range() {
   const baseSpeedPxPerSec = 80;
 
   useEffect(() => {
-    if (!setRef.current) return;
+    const marquee = marqueeRef.current;
+    const group = groupRef.current;
+    if (!marquee || !group) return;
 
-    const update = () => {
-      const width = setRef.current?.getBoundingClientRect().width ?? 0;
-      setSetWidth(width);
+    const measure = () => {
+      const width = Number.parseFloat(getComputedStyle(group).width);
+      if (!width) return;
+
+      setGroupWidth(width);
+      // O grupo extra cobre a saída do primeiro durante o ciclo.
+      setGroupCount(Math.ceil(marquee.clientWidth / width) + 1);
     };
 
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(setRef.current);
-    return () => ro.disconnect();
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(marquee);
+    observer.observe(group);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!marqueeRef.current) return;
-    if (!setWidth) return;
+    const track = trackRef.current;
+    if (!track || !groupWidth) return;
 
     let raf = 0;
     let lastTs = performance.now();
@@ -170,20 +150,19 @@ export default function Range() {
         offsetRef.current += baseSpeedPxPerSec * dt;
       }
 
-      if (offsetRef.current >= setWidth) {
-        offsetRef.current = offsetRef.current % setWidth;
+      if (offsetRef.current >= groupWidth) {
+        offsetRef.current = offsetRef.current % groupWidth;
       } else if (offsetRef.current < 0) {
-        offsetRef.current = ((offsetRef.current % setWidth) + setWidth) % setWidth;
+        offsetRef.current = ((offsetRef.current % groupWidth) + groupWidth) % groupWidth;
       }
 
-      if (!marqueeRef.current) return;
-      marqueeRef.current.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
       raf = requestAnimationFrame(tick);
     };
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [setWidth]);
+  }, [groupWidth]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
@@ -224,11 +203,13 @@ export default function Range() {
   return (
     <RangeContainer 
       {...sectionMotion}
+      initial={initial}
       aria-label={t("Destaques da Fast Sistemas Construtivos")}
       role="region"
     >
       <div
         className="marquee"
+        ref={marqueeRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -237,16 +218,17 @@ export default function Range() {
         role="marquee"
         aria-label={t("Carrossel de destaques: Suporte Técnico Especializado, Garantia de Menor Preço Global, Compra 100% Segura, Direto da Fábrica, Atendimento em Todo o Brasil")}
       >
-        <div className="track" ref={marqueeRef}>
-          <div className="track" ref={setRef}>
-            {items.map((it, idx) => renderItem(it, `a-${idx}`))}
-          </div>
-          <div className="track" aria-hidden="true">
-            {items.map((it, idx) => renderItem(it, `b-${idx}`))}
-          </div>
-          <div className="track" aria-hidden="true">
-            {items.map((it, idx) => renderItem(it, `c-${idx}`))}
-          </div>
+        <div className="track" ref={trackRef}>
+          {Array.from({ length: groupCount }, (_, index) => (
+            <div
+              className="track__group"
+              key={index}
+              ref={index === 0 ? groupRef : undefined}
+              aria-hidden={index !== 0 || undefined}
+            >
+              {items.map((item, itemIndex) => renderItem(item, String(itemIndex)))}
+            </div>
+          ))}
         </div>
       </div>
     </RangeContainer>

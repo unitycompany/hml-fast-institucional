@@ -9,6 +9,8 @@ export interface BlogPost {
   title: string;
   /** Descrição curta (card + SEO) */
   excerpt: string;
+  /** Resumo exibido dentro do artigo */
+  summary?: string;
   /** Categoria exibida como badge */
   category: string;
   /** Cor da categoria (CSS) */
@@ -139,6 +141,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Drywall: Vantagens na Construção Moderna",
     excerpt:
       "Descubra por que o Drywall se tornou o sistema construtivo mais utilizado em obras comerciais e residenciais no Brasil.",
+    summary:
+      "O drywall usa chapas de gesso fixadas a perfis de aço galvanizado para montar divisórias, forros e revestimentos internos. O sistema é leve, agiliza a obra e gera menos resíduos que a alvenaria. Com preenchimento adequado, pode melhorar o isolamento acústico.",
     category: "Drywall",
     categoryColor: "#2563EB",
     coverImage: "/others/cenario-com-uso-de-drywall-fast-sistemas-construtivos.webp",
@@ -191,6 +195,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Steel Frame: A Revolução da Construção Industrializada",
     excerpt:
       "Conheça o sistema Steel Frame e entenda como ele está transformando a forma de construir casas e edifícios no Brasil.",
+    summary:
+      "O Steel Frame usa perfis leves de aço galvanizado como estrutura e painéis de fechamento, como placas cimentícias e OSB, para formar paredes, pisos e coberturas. A fabricação industrial agiliza a montagem e reduz o desperdício, enquanto as camadas isolantes ajudam no conforto térmico e acústico.",
     category: "Steel Frame",
     categoryColor: "#059669",
     coverImage: "/houses/casa-steel-frame-modelo-01.webp",
@@ -232,6 +238,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Isolamento Acústico: Conforto e Privacidade nos Seus Ambientes",
     excerpt:
       "Entenda como as soluções de isolamento acústico podem transformar a qualidade de vida em residências e espaços comerciais.",
+    summary:
+      "O isolamento acústico reduz a transmissão de ruídos aéreos e de impacto entre ambientes. Lãs de vidro, de rocha e de PET são opções para compor o sistema. Já os forros acústicos absorvem parte do som no próprio ambiente e reduzem a reverberação.",
     category: "Acústica",
     categoryColor: "#7C3AED",
     coverImage: "/others/cenario-com-uso-de-acustica-fast-sistemas-construtivos.webp",
@@ -277,6 +285,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Pisos Vinílicos: Praticidade e Elegância para Todos os Ambientes",
     excerpt:
       "Saiba como os pisos vinílicos unem beleza, conforto e facilidade de manutenção em um único revestimento.",
+    summary:
+      "Pisos vinílicos combinam conforto ao toque e limpeza simples. São vendidos em réguas, mantas e placas, com opções para diferentes ambientes e intensidades de tráfego. Os modelos com sistema de encaixe permitem instalação sem cola.",
     category: "Pisos",
     categoryColor: "#D97706",
     coverImage: "/blog/pisos-vinilicos-capa.webp",
@@ -318,6 +328,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Forros Acústicos: Como Criar Ambientes Produtivos e Silenciosos",
     excerpt:
       "Descubra como os forros acústicos melhoram a clareza do som e reduzem a reverberação em escritórios, escolas e hospitais.",
+    summary:
+      "Forros acústicos são painéis absorventes instalados no teto que reduzem a reverberação e deixam a fala mais clara. Podem ser feitos de fibra mineral ou lã de vidro e são indicados para ambientes como escritórios, escolas, hospitais, restaurantes e auditórios.",
     category: "Acústica",
     categoryColor: "#7C3AED",
     coverImage: "/others/cenario-com-uso-de-forros-acusticos-fast-sistemas-construtivos.webp",
@@ -363,6 +375,8 @@ const BLOG_POSTS: BlogPost[] = [
     title: "Esquadrias de PVC: Durabilidade e Eficiência Energética",
     excerpt:
       "Conheça as vantagens das esquadrias de PVC para vedação, isolamento térmico e acústico em construções modernas.",
+    summary:
+      "Esquadrias de PVC oferecem boa vedação e ajudam a reduzir a troca de calor. Com vidro duplo, podem melhorar o isolamento acústico. Por resistirem à corrosão e à maresia, são uma opção de baixa manutenção também para construções no litoral.",
     category: "Esquadrias",
     categoryColor: "#0891B2",
     coverImage: "/blog/esquadrias-de-pvc-capa.webp",

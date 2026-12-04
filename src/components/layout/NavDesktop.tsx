@@ -92,6 +92,10 @@ const Nav = styled.nav`
         }
     }
 
+    & .nav__link[aria-controls="menu-painel-grupo"]::after {
+        display: none;
+    }
+
     /* Destaque: ao passar o mouse num item, os outros ficam mais apagados */
     & .nav__lista:hover .nav__item:not(:hover) > .nav__link {
         opacity: 0.45;
@@ -117,6 +121,10 @@ const Nav = styled.nav`
     & .nav__painel:not([hidden]) .nav__sub > li:nth-of-type(5) { animation-delay: 240ms; }
     & .nav__painel:not([hidden]) .nav__sub > li:nth-of-type(6) { animation-delay: 280ms; }
     & .nav__painel:not([hidden]) .nav__sub > li:nth-of-type(n+7) { animation-delay: 320ms; }
+
+    & #menu-painel-grupo .nav__sublink:is(:hover, :focus-visible) {
+        box-shadow: none;
+    }
 
     @keyframes nav-painel {
         from { opacity: 0; transform: translateY(-10px); }

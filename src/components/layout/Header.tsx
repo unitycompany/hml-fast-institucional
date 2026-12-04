@@ -32,12 +32,13 @@ const HeaderContainer = styled("header", {
     background-color: ${(props) => (props.$isSidebarOpen ? "var(--color-bg)" : "transparent")};
 
     @media (max-width: 768px) {
-        top: auto;
-        bottom: 0;
-        padding: 16px 24px;
-        height: 64px;
+        height: var(--mobile-header-height);
+        padding: 0 var(--container-pad);
         z-index: 1000;
-        border-top: ${(props) => (props.$isSidebarOpen ? "1px solid var(--color-border)" : "none")};
+        background-color: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+
+        &::before, &::after { display: none; }
     }
     
     &::before {
@@ -56,11 +57,6 @@ const HeaderContainer = styled("header", {
         background-color: var(--color-bg);
         transition: opacity var(--dur-slow) var(--ease-standard);
         opacity: ${(props) => (props.$isSidebarOpen ? 0 : 1)};
-
-        @media (max-width: 768px) {
-            mask-image: linear-gradient(to top, rgba(255, 252, 225, 1) 0%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to top, rgba(255, 252, 225, 1) 0%, transparent 100%);
-        }
     }
 
     &::after {
@@ -79,11 +75,6 @@ const HeaderContainer = styled("header", {
         background-color: var(--color-bg);
         transition: opacity var(--dur-slow) var(--ease-standard);
         opacity: ${(props) => (props.$isSidebarOpen ? 0 : 1)};
-
-        @media (max-width: 768px) {
-            mask-image: linear-gradient(to top, rgba(255, 252, 225, 1) 0%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to top, rgba(255, 252, 225, 1) 0%, transparent 100%);
-        }
     }
 
     /* ── Ações da direita: idioma + Loja online ── */

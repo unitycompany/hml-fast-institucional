@@ -10,49 +10,32 @@ import { motion } from "framer-motion";
 import { useMicroHover, useSectionMotion } from "@/utils/motion";
 
 const ProductSalesContainer = styled(motion.section)`
-  padding: 4px;
-  width: 100%;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: var(--color-dark);
-  border-radius: 24px;
   overflow: hidden;
+  isolation: isolate;
 
   & .bg-image {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% - 12px);
-    height: calc(100% - 12px);
-    border-radius: 20px;
-    overflow: hidden;
-    z-index: 2;
-
-    & img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
+    object-fit: cover;
+    object-position: center;
   }
 
   &::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: rgba(0, 0, 0, 0.6);
-    border-radius: 24px;
-    z-index: 5;
+    pointer-events: none;
   }
 
   & .content {
-    width: 50%;
+    width: 100%;
+    max-width: calc(var(--container-max) / 2);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -60,10 +43,9 @@ const ProductSalesContainer = styled(motion.section)`
     gap: 24px;
     padding: 72px 24px;
     position: relative;
-    z-index: 10;
+    z-index: 1;
 
     @media (max-width: 768px) {
-      width: 100%;
       padding: 48px 16px;
     }
 
@@ -128,16 +110,14 @@ export default function ProductSalesCtaSection() {
   const microHover = useMicroHover();
 
   return <ProductSalesContainer aria-label={t("Chamada para ação - Compre produtos")} role="region" {...sectionMotion}>
-    <div className="bg-image" aria-hidden="true">
-      <PublicImage
-        src="/others/loja-da-fast-internamente.webp"
-        alt=""
-        width={1200}
-        height={600}
-        loading="lazy"
-        sizes="100vw"
-      />
-    </div>
+    <PublicImage
+      className="bg-image"
+      src="/others/loja-da-fast-internamente.webp"
+      alt=""
+      fill
+      loading="lazy"
+      sizes="100vw"
+    />
     <div className="content">
       <Text as="h2" className="content__title" id="cta-title">
         {t("Tudo que você precisa a um clique de distância")}

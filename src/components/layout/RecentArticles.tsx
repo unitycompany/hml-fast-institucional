@@ -292,7 +292,7 @@ export default function RecentArticles() {
       <CarouselWrapper>
         <Swiper
           modules={[Autoplay, A11y]}
-          spaceBetween={16}
+          spaceBetween={12}
           slidesPerView={1}
           onSwiper={(s) => { swiperRef.current = s; }}
           onSliderMove={() => { lastDragAt.current = Date.now(); }}
@@ -303,8 +303,7 @@ export default function RecentArticles() {
             nextSlideMessage: t("Próximo artigo"),
           }}
           breakpoints={{
-            0: { slidesPerView: 1.15, spaceBetween: 12 },
-            600: { slidesPerView: 2.2, spaceBetween: 14 },
+            769: { slidesPerView: 2.2, spaceBetween: 14 },
             1024: { slidesPerView: 3, spaceBetween: 16 },
           }}
         >

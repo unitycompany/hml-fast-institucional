@@ -2,7 +2,6 @@
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
-import ExportedImage from "next-image-export-optimizer";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { motion } from "framer-motion";
@@ -67,37 +66,16 @@ const AboutSectionContainer = styled(motion.section)`
         }
     }
 
-    /* Fachada: foto horizontal no PC, vertical no celular */
-    & > img.fachada {
-        width: 100%;
-        height: auto;
-        object-fit: cover;
-        border-radius: 12px;
-    }
-
-    /* PC: foto inteira de ponta a ponta, sem margem branca dos lados */
-    & > img.fachada--pc {
-        aspect-ratio: 2000 / 663;
+    & > .fachada {
+        display: block;
         width: 100vw;
-        max-width: none;
-        margin-left: calc(50% - 50vw);
-        margin-right: calc(50% - 50vw);
-        border-radius: 0;
-        @media (max-width: 768px) { display: none; }
-    }
+        margin-inline: calc(50% - 50vw);
 
-    & > img.fachada--celular {
-        display: none;
-        aspect-ratio: 1086 / 1448;
-
-        /* Celular: foto de ponta a ponta, sem margem branca dos lados */
-        @media (max-width: 768px) {
+        & > img {
             display: block;
-            width: 100vw;
-            max-width: none;
-            margin-left: calc(50% - 50vw);
-            margin-right: calc(50% - 50vw);
-            border-radius: 0;
+            width: 100%;
+            height: auto;
+            cursor: zoom-in;
         }
     }
 `
@@ -146,6 +124,7 @@ const Carousel = styled.div`
 export default function AboutSection() {
     const { t } = useIdioma();
     const sectionMotion = useSectionMotion();
+    const fachadaAlt = t("Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica");
 
     return <AboutSectionContainer id="about" aria-label={t("Sobre a Fast Sistemas Construtivos")} {...sectionMotion}>
     <header className="texts">
@@ -156,29 +135,22 @@ export default function AboutSection() {
             {t("Do aço ao acabamento: integramos toda a cadeia produtiva em um só lugar. A segurança de uma gigante com a agilidade que a sua obra precisa.")}
         </Text>
     </header>
-    {/* Fachada de uma loja Fast (horizontal no PC, vertical no celular); clique amplia */}
-    <ExportedImage
-        className="fachada fachada--pc"
-        src="/others/fachada-loja-fast-desktop.webp"
-        width={2000}
-        height={663}
-        loading="lazy"
-        alt={t("Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica")}
-        title={t("Loja Fast Sistemas Construtivos")}
-        onClick={() => openLightbox('/others/fachada-loja-fast-desktop.webp', t('Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica'))}
-        style={{ cursor: "zoom-in" }}
-    />
-    <ExportedImage
-        className="fachada fachada--celular"
-        src="/others/fachada-loja-fast-mobile.webp"
-        width={828}
-        height={1104}
-        loading="lazy"
-        alt={t("Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica")}
-        title={t("Loja Fast Sistemas Construtivos")}
-        onClick={() => openLightbox('/others/fachada-loja-fast-mobile.webp', t('Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica'))}
-        style={{ cursor: "zoom-in" }}
-    />
+    <picture className="fachada">
+        <source
+            media="(max-width: 768px)"
+            srcSet="/others/fachada-loja-fast-mobile.webp"
+            width={828}
+            height={1104}
+        />
+        <img
+            src="/others/fachada-loja-fast-desktop.webp"
+            width={2000}
+            height={663}
+            alt={fachadaAlt}
+            title={t("Loja Fast Sistemas Construtivos")}
+            onClick={({ currentTarget }) => openLightbox(currentTarget.currentSrc || currentTarget.src, fachadaAlt)}
+        />
+    </picture>
     <Carousel role="region" aria-label={t("Estatísticas da empresa")}>
         <Swiper
             spaceBetween={32}
