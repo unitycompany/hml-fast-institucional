@@ -64,10 +64,6 @@ const Lightbox = dynamic(
   () => import("@/components/ui/Lightbox"),
   { ssr: false }
 );
-const RecentArticles = dynamic(
-  () => import("@/components/layout/RecentArticles"),
-  { ssr: false }
-);
 const AnalyticsTracker = dynamic(
   () => import("@/components/analytics/AnalyticsTracker"),
   { ssr: false }
@@ -302,10 +298,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <main id="main-content" className="app-main" tabIndex={-1} key={pathname}>
         <div className="container">{children}</div>
       </main>
-
-      <div className="container">
-        <RecentArticles />
-      </div>
 
       <div className="container">
         <Footer />
