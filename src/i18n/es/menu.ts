@@ -18,6 +18,7 @@ export const MENU_ES: Record<string, string> = {
   "O que nos move e como trabalhamos": "Lo que nos mueve y cómo trabajamos",
   "Fast Sistemas Construtivos": "Fast Sistemas Construtivos",
   "Varejo especialista em construção a seco": "Minorista especializado en construcción en seco",
+  "Loja de materiais de construção a seco": "Tienda de materiales para construcción en seco",
   "Franquias Fast": "Franquicias Fast",
   "Fast Loja e Steel Conecta": "Fast Tienda y Steel Conecta",
   "Fábrica de perfis para drywall e steel frame": "Fábrica de perfiles para drywall y steel frame",

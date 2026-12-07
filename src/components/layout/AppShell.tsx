@@ -89,7 +89,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     // Cleanup quando a rota muda
     if (prevPathname.current !== pathname) {
       cleanupGSAP();
-      window.scrollTo(0, 0);
+      if (!window.location.hash) window.scrollTo(0, 0);
       prevPathname.current = pathname;
     }
   }, [pathname]);

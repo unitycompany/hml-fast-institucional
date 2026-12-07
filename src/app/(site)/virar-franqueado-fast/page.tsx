@@ -6,15 +6,32 @@
    não acrescentar dados sem fonte oficial. */
 
 import styled from "@emotion/styled";
-import { BriefcaseIcon, GraduationCapIcon } from "@phosphor-icons/react/dist/ssr";
+import { BriefcaseIcon, GraduationCapIcon, HardHatIcon, StorefrontIcon } from "@phosphor-icons/react/dist/ssr";
+import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 import PublicImage from "@/components/ui/PublicImage";
+import { openWithUtm } from "@/components/utm/UtmPersist";
 import { trackCta } from "@/utils/cta";
 import { useIdioma } from "@/i18n/useIdioma";
 import { FRANQUIA_ES } from "./es";
 
-const LP_FRANQUIAS = "https://franquias.fastsistemasconstrutivos.com.br";
-// Não fixar "?_gl=..." nestes links: é gerado por visitante pelo vinculador entre domínios do GTM/GA4
-// no momento do clique. Fixar um valor faria todos os visitantes compartilharem o mesmo identificador.
+const MODELOS = [
+  {
+    id: "franquia_modelo_fast_loja",
+    href: LINKS_GRUPO.franquias,
+    icon: StorefrontIcon,
+    titulo: "Fast Loja",
+    texto: "Opere uma loja de materiais para construção a seco com a marca Fast e suporte comercial, técnico e operacional da rede.",
+    acao: "Conhecer a franquia Fast Loja",
+  },
+  {
+    id: "franquia_modelo_steel_conecta",
+    href: LINKS_GRUPO.steelConecta,
+    icon: HardHatIcon,
+    titulo: "Steel Conecta",
+    texto: "Empreenda na execução de obras em Steel Frame com formação técnica e suporte comercial e operacional.",
+    acao: "Conhecer a franquia Steel Conecta",
+  },
+];
 
 const PERFIS = [
   {
@@ -94,6 +111,29 @@ const Page = styled.div`
   }
 
   /* ── Perfis ──────────────────────────────── */
+  & .franquia__modelos {
+    width: 100%;
+    max-width: 760px;
+    margin-top: 64px;
+    scroll-margin-top: 96px;
+  }
+
+  & .franquia__modelos > h2 {
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.12;
+  }
+
+  & .franquia__modelos > .franquia__perfis { margin-top: 24px; }
+
+  & .franquia__modelos .ui-button--outline {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
   & .franquia__perfis {
     width: 100%;
     max-width: 760px;
@@ -332,6 +372,34 @@ export default function VirarFranqueadoPage() {
           );
         })}
       </nav>
+
+      <section className="franquia__modelos" id="modelos-de-franquia" aria-labelledby="modelos-de-franquia-titulo">
+        <h2 id="modelos-de-franquia-titulo">{t("Modelos de franquia do Grupo Fast")}</h2>
+        <p className="franquia__lead">{t("Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.")}</p>
+        <div className="franquia__perfis">
+          {MODELOS.map(({ id, href, icon: Icone, titulo, texto, acao }) => (
+            <article className="franquia__perfil" key={id}>
+              <span className="franquia__perfil-icone" aria-hidden="true"><Icone /></span>
+              <h3 className="franquia__perfil-titulo">{t(titulo)}</h3>
+              <p className="franquia__perfil-texto">{t(texto)}</p>
+              <a
+                className="ui-button--outline"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta={id}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                  event.preventDefault();
+                  openWithUtm(href, "_blank", "noopener,noreferrer", { id, local: "franquia_modelos", label: acao });
+                }}
+              >
+                {t(acao)}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <figure className="franquia__foto">
         <PublicImage

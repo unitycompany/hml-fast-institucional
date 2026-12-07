@@ -11,6 +11,9 @@ export const HTML_LANG: Record<Idioma, string> = { pt: "pt-BR", es: "es" };
 export const ROTAS_ES: Record<string, string> = {
   "/": "/es",
   "/sobre": "/es/nosotros",
+  "/fast-sistemas-construtivos": "/es/fast-sistemas-construtivos",
+  "/max-steel": "/es/max-steel",
+  "/fast-homes-build": "/es/fast-homes-build",
 
   "/steel-frame": "/es/steel-frame",
   "/steel-frame/perfis": "/es/steel-frame/perfiles",

@@ -253,7 +253,7 @@ const Nav = styled.nav`
 
 const semBarra = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
 
-function LinkMenu({ item, local, className, children }: { item: MenuItem; local: string; className?: string; children: ReactNode }) {
+function LinkMenu({ item, local, className, children, onNavigate }: { item: MenuItem; local: string; className?: string; children: ReactNode; onNavigate?: () => void }) {
     const { t, rota } = useIdioma();
     const externo = ehExterno(item.href);
     const href = externo ? item.href : rota(item.href);
@@ -268,7 +268,7 @@ function LinkMenu({ item, local, className, children }: { item: MenuItem; local:
         );
     }
     return (
-        <Link href={href} prefetch={false} className={className} data-cta={item.id} onClick={onClick}>
+        <Link href={href} prefetch={false} className={className} data-cta={item.id} onClick={onClick} onNavigate={onNavigate}>
             {children}
         </Link>
     );
@@ -305,7 +305,7 @@ export default function NavDesktop({ className }: { className?: string }) {
         };
     }, [aberto]);
 
-    const ativo = (href: string) => !!href && !ehExterno(href) && semBarra(pathname) === semBarra(rota(href));
+    const ativo = (href: string) => !!href && !ehExterno(href) && semBarra(pathname) === semBarra(rota(href).split("#", 1)[0]);
 
     return (
         <Nav ref={navRef} className={className} aria-label={t("Menu principal")} onMouseLeave={() => podeHover.current && setAberto(null)}>
@@ -340,7 +340,7 @@ export default function NavDesktop({ className }: { className?: string }) {
                                         <ul className="nav__sub">
                                             {itens.map((item) => (
                                                 <li key={item.id}>
-                                                    <LinkMenu item={item} local="header_submenu" className="nav__sublink">
+                                                    <LinkMenu item={item} local="header_submenu" className="nav__sublink" onNavigate={() => setAberto(null)}>
                                                         {item.icon ? <Icon svg={item.icon} style={{ color: item.colorKey }} aria-hidden="true" /> : null}
                                                         <span>
                                                             <span className="nav__sublink-titulo">{t(item.label)}</span>

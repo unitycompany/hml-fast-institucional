@@ -36,6 +36,9 @@ const NOMES: Record<string, [string, string?]> = {
   "/quartzolit": ["Quartzolit", "Quartzolit"],
 
   "/sobre": ["Sobre", "Quiénes Somos"],
+  "/fast-sistemas-construtivos": ["Fast Sistemas Construtivos", "Fast Sistemas Construtivos"],
+  "/max-steel": ["Max Steel", "Max Steel"],
+  "/fast-homes-build": ["Fast Homes & Build", "Fast Homes & Build"],
   "/atacado": ["Atacado", "Mayorista"],
   "/contato": ["Contato", "Contacto"],
   "/lojas": ["Lojas", "Tiendas"],

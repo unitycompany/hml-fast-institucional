@@ -3,6 +3,13 @@ import type { Dicionario } from "@/i18n/es";
 // Páginas de franquia em espanhol (/es/franquicia, /es/franquicia/empresario e /es/franquicia/del-sector).
 // Chave: a frase EXATA em português usada no t(). Texto novo nessas páginas precisa entrar aqui também.
 export const FRANQUIA_ES: Dicionario = {
+  "Modelos de franquia do Grupo Fast": "Modelos de franquicia del Grupo Fast",
+  "Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.": "Conoce las opciones para operar una tienda de materiales o emprender en la ejecución de obras.",
+  "Fast Loja": "Fast Tienda",
+  "Opere uma loja de materiais para construção a seco com a marca Fast e suporte comercial, técnico e operacional da rede.": "Opera una tienda de materiales para construcción en seco con la marca Fast y el apoyo comercial, técnico y operativo de la red.",
+  "Conhecer a franquia Fast Loja": "Conocer la franquicia Fast Tienda",
+  "Empreenda na execução de obras em Steel Frame com formação técnica e suporte comercial e operacional.": "Emprende en la ejecución de obras en Steel Frame con formación técnica y apoyo comercial y operativo.",
+  "Conhecer a franquia Steel Conecta": "Conocer la franquicia Steel Conecta",
   /* ── Página de entrada ── */
   "Franquia Fast Sistemas Construtivos": "Franquicia Fast Sistemas Construtivos",
   "A maior rede de construção a seco do Brasil está abrindo novas praças":

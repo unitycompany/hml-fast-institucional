@@ -37,7 +37,7 @@ export const LINKS_GRUPO = {
     franquias: "https://franquias.fastsistemasconstrutivos.com.br/",
     fastHomes: "https://www.fasthomes.com.br/",
     ecoFrame: "https://esquadrias.fastsistemasconstrutivos.com.br/",
-    maxSteel: "",       // TODO: site da Max Steel
+    maxSteel: "https://www.maxsteel.ind.br/",
     steelConecta: "https://www.steelconecta.com.br", // franquia de mão de obra (mesmo link do card da Home)
     fastObras: "",      // TODO: site da Fast Obras
     logExpress: "",     // TODO: site da LogExpress
@@ -48,6 +48,7 @@ export const LINKS_GRUPO = {
 /* Página interna de franquia: todo "Seja um Franqueado" do site leva para cá (com menu e rodapé do site).
    O site externo de franquias continua acessível pelos botões dentro dessa página e pelo Ecossistema. */
 export const PAGINA_FRANQUEADO = "/virar-franqueado-fast";
+export const MODELOS_FRANQUIA = `${PAGINA_FRANQUEADO}/#modelos-de-franquia`;
 
 export type MenuItem = {
     id: string;
@@ -81,10 +82,10 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
         },
         itens: [
             { id: "grupo_cultura", label: "Nossa Cultura", descricao: "O que nos move e como trabalhamos", href: "/sobre", icon: HeartIcon, colorKey: "#DC2626" },
-            { id: "grupo_fast_sistemas", label: "Fast Sistemas Construtivos", descricao: "Varejo especialista em construção a seco", href: "/sobre", icon: StorefrontIcon, colorKey: "#B91C1C" },
-            { id: "grupo_franquias", label: "Franquias Fast", descricao: "Fast Loja e Steel Conecta", href: PAGINA_FRANQUEADO, icon: HandshakeIcon, colorKey: "#0F766E" },
-            { id: "grupo_max_steel", label: "Max Steel", descricao: "Fábrica de perfis para drywall e steel frame", href: LINKS_GRUPO.maxSteel, icon: FactoryIcon, colorKey: "#1D4ED8" },
-            { id: "grupo_fast_homes_build", label: "Fast Homes & Build", descricao: "Casas, chalés e obras corporativas", href: LINKS_GRUPO.fastHomes, icon: HouseLineIcon, colorKey: "#15803D" },
+            { id: "grupo_fast_sistemas", label: "Fast Sistemas Construtivos", descricao: "Loja de materiais de construção a seco", href: "/fast-sistemas-construtivos", icon: StorefrontIcon, colorKey: "#B91C1C" },
+            { id: "grupo_franquias", label: "Franquias Fast", descricao: "Fast Loja e Steel Conecta", href: MODELOS_FRANQUIA, icon: HandshakeIcon, colorKey: "#0F766E" },
+            { id: "grupo_max_steel", label: "Max Steel", descricao: "Fábrica de perfis para drywall e steel frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
+            { id: "grupo_fast_homes_build", label: "Fast Homes & Build", descricao: "Casas, chalés e obras corporativas", href: "/fast-homes-build", icon: HouseLineIcon, colorKey: "#15803D" },
         ],
     },
     {
@@ -98,7 +99,7 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
             /* Textos do briefing de Soluções (Marketing, 01/12/2026) */
             { id: "sol_varejo", label: "Fast Varejo", descricao: "Ampla gama de produtos para obras em steel frame e drywall, além de complementos como pisos vinílicos, forros (PVC, acústicos, minerais, isopor), esquadrias, WPC e produtos da Saint-Gobain.", href: LINKS_GRUPO.lojaOnline /* TODO: página de Varejo (produtos com foco em steel frame e drywall) */, icon: ShoppingCartIcon, colorKey: "#DC2626" },
             { id: "sol_atacado", label: "Fast Atacado", descricao: "Atendimento para lojistas e construtoras.", href: "/atacado", icon: PackageIcon, colorKey: "#EA580C" },
-            { id: "sol_fabrica", label: "Fábrica", descricao: "Fabricante de Steel Frame e drywall com aço nacional, normatizado e com certificado.", href: LINKS_GRUPO.maxSteel /* TODO: página da fábrica Max Steel; vazio = item oculto */, icon: FactoryIcon, colorKey: "#1D4ED8" },
+            { id: "sol_fabrica", label: "Fábrica", descricao: "Fábrica de perfis para drywall e steel frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
             { id: "sol_projetos", label: "Projetos prontos e personalizados", descricao: "Catálogo com mais de 20 modelos de casas e chalés. Projetos personalizados feitos sob medida para cada cliente.", href: LINKS_GRUPO.fastHomes, icon: HouseLineIcon, colorKey: "#15803D" },
             { id: "sol_mao_de_obra", label: "Mão de Obra Qualificada", descricao: "Franqueados qualificados com nossos profissionais de engenharia e arquitetura para execução de obras em steel frame e reformas em drywall.", href: LINKS_GRUPO.steelConecta, icon: HardHatIcon, colorKey: "#CA8A04" },
         ],
@@ -113,10 +114,10 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
 /* Empresas do ecossistema (rodapé). Mesma lista da imagem do ecossistema.
    No rodapé, empresa sem link aparece como texto (sem clique) até o link ser preenchido. */
 export const ECOSSISTEMA: MenuItem[] = [
-    { id: "eco_fast_sistemas", label: "Fast Sistemas", href: "/sobre", icon: StorefrontIcon, colorKey: "#DC2626" },
+    { id: "eco_fast_sistemas", label: "Fast Sistemas", href: "/fast-sistemas-construtivos", icon: StorefrontIcon, colorKey: "#DC2626" },
     { id: "eco_atacado", label: "Fast Distribuição e Atacado", href: "/atacado", icon: PackageIcon, colorKey: "#EA580C" },
     { id: "eco_franquias", label: "Fast Franquias", href: LINKS_GRUPO.franquias, icon: HandshakeIcon, colorKey: "#0F766E" },
-    { id: "eco_max_steel", label: "Max Steel", href: "https://www.maxsteel.ind.br/" /* só no rodapé, por enquanto */, icon: FactoryIcon, colorKey: "#1D4ED8" },
+    { id: "eco_max_steel", label: "Max Steel", href: LINKS_GRUPO.maxSteel, icon: FactoryIcon, colorKey: "#1D4ED8" },
     { id: "eco_steel_conecta", label: "Steel Conecta", href: LINKS_GRUPO.steelConecta, icon: HardHatIcon, colorKey: "#CA8A04" },
     { id: "eco_fast_homes", label: "Fast Homes", href: LINKS_GRUPO.fastHomes, icon: HouseLineIcon, colorKey: "#15803D" },
     { id: "eco_fast_obras", label: "Fast Obras", href: LINKS_GRUPO.fastObras, icon: BuildingsIcon, colorKey: "#334155" },

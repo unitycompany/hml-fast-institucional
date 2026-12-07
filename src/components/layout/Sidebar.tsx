@@ -154,7 +154,7 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
         
         // Normaliza os paths removendo trailing slash
         const normalizedPathname = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-        const destino = rota(href);
+        const destino = rota(href).split("#", 1)[0];
         const normalizedHref = destino.endsWith('/') ? destino.slice(0, -1) : destino;
         
         // Match exato
@@ -200,6 +200,7 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
                             colorKey={sublink.colorKey}
                             onClick={() => {
                                 const isExternal = /^https?:\/\/|^mailto:|^tel:/.test(sublink.href);
+                                if (!isExternal) onNavigate?.();
                                 openWithUtm(hrefTraduzido(sublink.href, t, rota), isExternal ? '_blank' : '_self');
                             }}
                             description={sublink.description ?? ""}
