@@ -1,12 +1,12 @@
 "use client";
 import { memo } from "react";
-import Button from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { motion } from "framer-motion";
-import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 import { openLightbox } from "@/components/ui/Lightbox";
 import { useIdioma } from "@/i18n/useIdioma";
+import { trackCta } from "@/utils/cta";
 import { ATACADO_ES } from "./es";
 
 const Container = styled.section<{ $colorCompany?: string }>`
@@ -334,7 +334,8 @@ export default function HeroAtacadoSection({
     productImage,
     metrics = []
 }: HeroAtacadoSectionProps) {
-  const { t } = useIdioma(ATACADO_ES);
+  const { t, rota } = useIdioma(ATACADO_ES);
+  const contatoHref = rota("/contato/#contactForm");
     return <Container $colorCompany={colorCompany}>
         <motion.aside 
             className="content__left"
@@ -372,9 +373,15 @@ export default function HeroAtacadoSection({
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1], delay: 0.5 }}
                 >
-                    <Button variant="solid" className="content__left-texts-button" onClick={() => openContactConversionPopup({ buttonId: "hero_atacado_cta", section: "hero-atacado", label: "Entrar em contato" })}>
+                    <ButtonLink
+                        variant="solid"
+                        className="content__left-texts-button"
+                        href={contatoHref}
+                        data-cta="hero_atacado_cta"
+                        onClick={() => trackCta("hero_atacado_cta", contatoHref, "hero-atacado", t("Entrar em contato"))}
+                    >
                         {t("Entrar em contato")}
-                    </Button>
+                    </ButtonLink>
                 </motion.div>
                 <motion.div 
                     className="content__left-company"

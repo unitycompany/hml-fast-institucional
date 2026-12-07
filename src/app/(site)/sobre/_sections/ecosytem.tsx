@@ -1,10 +1,22 @@
 "use client";
 import PublicImage from "@/components/ui/PublicImage";
-import Text from "@/components/ui/Text";
+import Link from "next/link";
 import styled from "@emotion/styled";
 import { motion, useReducedMotion } from "framer-motion";
+import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 import { useIdioma } from "@/i18n/useIdioma";
+import { trackCta } from "@/utils/cta";
 import { SOBRE_ES } from "../es";
+
+const EcosystemLink = motion.create(Link);
+const EMPRESAS = [
+    { id: "fast_homes", nome: "Fast Homes", logo: "/ecosystem/logo-fasthomes.webp", href: LINKS_GRUPO.fastHomes },
+    { id: "max_steel", nome: "Nova Metálica", logo: "/ecosystem/logo-novametalica.webp", href: LINKS_GRUPO.maxSteel },
+    { id: "steel_conecta", nome: "Steel Conecta", logo: "/ecosystem/logo-steelconecta-black.webp", href: "/steel-conecta" },
+    { id: "fast_obras", nome: "Fast Obras", logo: "/ecosystem/logo-fastobras.webp", href: "https://www.fastobras.com.br/" },
+    { id: "unity_company", nome: "Unity Company", logo: "/ecosystem/logo-unity-company.webp", href: "https://unitycompany.com.br/unity-company/" },
+    { id: "fast_sistemas", nome: "Fast Sistemas Construtivos", logo: "/logo-fast-sistemas-construtivos-2026.webp", href: "/fast-sistemas-construtivos" },
+];
 
 const EcosystemContainer = styled(motion.section)`
     width: 100%;
@@ -102,6 +114,11 @@ const EcosystemContainer = styled(motion.section)`
             will-change: transform, opacity, filter;
             overflow: hidden;
 
+            &:focus-visible {
+                outline: 2px solid var(--color-dark);
+                outline-offset: 2px;
+            }
+
             &::after {
                 content: "";
                 position: absolute;
@@ -183,7 +200,7 @@ const EcosystemContainer = styled(motion.section)`
 `
 
 export default function EcosystemSection() {
-  const { t } = useIdioma(SOBRE_ES);
+  const { t, rota } = useIdioma(SOBRE_ES);
     const prefersReducedMotion = useReducedMotion();
     const itemEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
     const interactiveMotion = prefersReducedMotion
@@ -229,9 +246,6 @@ export default function EcosystemSection() {
 
     return <EcosystemContainer aria-label={t("Ecossistema Fast")}>
         <div className="bg" aria-hidden="true"></div>
-        {/* <Text as="h1" className="ecosystem__title">
-            O Ecossitema mais completo da construção a seco
-        </Text> */}
         <motion.section
             className="ecosystem__container"
             initial="hidden"
@@ -240,24 +254,27 @@ export default function EcosystemSection() {
             variants={containerVariants}
             aria-label={t("Empresas do ecossistema Fast")}
         >
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Fast Homes">
-                <PublicImage src="/ecosystem/logo-fasthomes.webp" alt={t("Logo Fast Homes")} title="Fast Homes" />
-            </motion.article>
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Nova Metálica">
-                <PublicImage src="/ecosystem/logo-novametalica.webp" alt={t("Logo Nova Metálica")} title="Nova Metálica" />
-            </motion.article>
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Steel Conecta">
-                <PublicImage src="/ecosystem/logo-steelconecta-black.webp" alt={t("Logo Steel Conecta")} title="Steel Conecta" />
-            </motion.article>
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Fast Obras">
-                <PublicImage src="/ecosystem/logo-fastobras.webp" alt={t("Logo Fast Obras")} title="Fast Obras" />
-            </motion.article>
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Unity Company">
-                <PublicImage src="/ecosystem/logo-unity-company.webp" alt={t("Logo Unity Company")} title="Unity Company" />
-            </motion.article>
-            <motion.article className="ecosystem__container-item" variants={itemVariants} {...interactiveMotion} aria-label="Fast Sistemas Construtivos">
-                <PublicImage src="/ecosystem/logo-v2-fast-sistemas-construtivos.svg" alt={t("Logo Fast Sistemas Construtivos")} title="Fast Sistemas Construtivos" />
-            </motion.article>
+            {EMPRESAS.map(({ id, nome, logo, href }) => {
+                const externo = href.startsWith("https://");
+                const destino = rota(href);
+                const ctaId = `sobre_ecossistema_${id}`;
+                return (
+                    <EcosystemLink
+                        key={id}
+                        className="ecosystem__container-item"
+                        variants={itemVariants}
+                        {...interactiveMotion}
+                        href={destino}
+                        target={externo ? "_blank" : undefined}
+                        rel={externo ? "noopener noreferrer" : undefined}
+                        aria-label={nome}
+                        data-cta={ctaId}
+                        onClick={() => trackCta(ctaId, destino, "sobre_ecossistema", nome)}
+                    >
+                        <PublicImage src={logo} alt="" />
+                    </EcosystemLink>
+                );
+            })}
         </motion.section>
     </EcosystemContainer>
 }

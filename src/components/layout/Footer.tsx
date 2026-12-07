@@ -311,7 +311,6 @@ const FooterContainer = styled.footer`
             in srgb, var(--color-fg) 14%, transparent
         );
 
-        border-top: 1px solid var(--footer-border);
         padding-top: 24px;
 
         & > .line {
