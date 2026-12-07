@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/Button";
 import PublicImage from "@/components/ui/PublicImage";
 import { openWithUtm } from "@/components/utm/UtmPersist";
 import { useIdioma } from "@/i18n/useIdioma";
@@ -100,8 +100,8 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
           <h1 id="empresa-titulo">{t(info.titulo)}</h1>
           <p className="empresa__descricao">{t(info.descricao)}</p>
           <div className="empresa__acoes">
-            {externo && <a
-              className="ui-button--solid"
+            {externo && <ButtonLink
+              variant="solid"
               href={externo.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -115,10 +115,10 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
               }}
             >
               {t(externo.label)}
-            </a>}
-            <Link className={externo ? "ui-button--outline" : "ui-button--solid"} href={rota(interno.href)}>
+            </ButtonLink>}
+            <ButtonLink variant={externo ? "outline" : "solid"} href={rota(interno.href)}>
               {t(interno.label)}
-            </Link>
+            </ButtonLink>
           </div>
         </div>
         <div className="empresa__imagem">

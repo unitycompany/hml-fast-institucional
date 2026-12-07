@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "@emotion/styled";
+import Link from "next/link";
 
 type ButtonVariant = "solid" | "outline";
 
@@ -109,6 +110,21 @@ const ButtonContainer = styled.button`
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: ButtonVariant;
 };
+
+const ButtonLinkContainer = ButtonContainer.withComponent(Link);
+
+type ButtonLinkProps = Omit<React.ComponentPropsWithoutRef<typeof Link>, "as"> & {
+    variant?: ButtonVariant;
+};
+
+export function ButtonLink({ className, variant = "solid", ...props }: ButtonLinkProps) {
+    return (
+        <ButtonLinkContainer
+            {...props}
+            className={[`ui-button--${variant}`, className].filter(Boolean).join(" ")}
+        />
+    );
+}
 
 export default function Button({
     children,
