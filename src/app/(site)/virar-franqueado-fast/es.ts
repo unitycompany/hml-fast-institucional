@@ -1,6 +1,6 @@
 import type { Dicionario } from "@/i18n/es";
 
-// Páginas de franquia em espanhol (/es/franquicia, /es/franquicia/empresario e /es/franquicia/del-sector).
+// Páginas de franquia em espanhol (/es/franquicia e suas subpáginas).
 // Chave: a frase EXATA em português usada no t(). Texto novo nessas páginas precisa entrar aqui também.
 export const FRANQUIA_ES: Dicionario = {
   "Franquias do Grupo Fast": "Franquicias del Grupo Fast",
@@ -14,6 +14,17 @@ export const FRANQUIA_ES: Dicionario = {
   "Conhecer a franquia Fast Loja": "Conocer la franquicia Fast Tienda",
   "Empreenda na execução de obras em Steel Frame com formação técnica e suporte comercial e operacional.": "Emprende en la ejecución de obras en Steel Frame con formación técnica y apoyo comercial y operativo.",
   "Conhecer a franquia Steel Conecta": "Conocer la franquicia Steel Conecta",
+  "Abra uma franquia Fast Loja": "Abre una franquicia Fast Tienda",
+  "Leve uma loja especializada em materiais para construção a seco à sua região. Escolha seu perfil para conhecer o investimento e consultar a disponibilidade na sua cidade.":
+    "Lleva una tienda especializada en materiales para construcción en seco a tu región. Elige tu perfil para conocer la inversión y consultar la disponibilidad en tu ciudad.",
+  "Para quem já tem um negócio e quer diversificar com uma loja de materiais de construção.":
+    "Para quien ya tiene un negocio y quiere diversificar con una tienda de materiales de construcción.",
+  "Já sou do setor": "Ya soy del sector",
+  "Para quem trabalha com obras ou materiais e quer usar essa experiência para abrir a própria loja.":
+    "Para quien trabaja con obras o materiales y quiere aprovechar esa experiencia para abrir su propia tienda.",
+  "Como funciona a Fast Loja": "Cómo funciona Fast Tienda",
+  "Sua unidade comercializa materiais para Drywall, Steel Frame e soluções acústicas. A rede Fast apoia a implantação e a operação da loja com orientação comercial, treinamento em gestão e capacitação sobre os produtos.":
+    "Tu unidad comercializa materiales para drywall, steel frame y soluciones acústicas. La red Fast apoya la puesta en marcha y la operación de la tienda con orientación comercial, formación en gestión y capacitación sobre los productos.",
   /* ── Página de entrada ── */
   "Franquia Fast Sistemas Construtivos": "Franquicia Fast Sistemas Construtivos",
   "A maior rede de construção a seco do Brasil está abrindo novas praças":

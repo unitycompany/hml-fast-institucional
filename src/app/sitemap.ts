@@ -57,6 +57,7 @@ const routes: Array<{ path: string; priority?: number; changeFrequency?: Metadat
   { path: "/fidelidade-fast", priority: 0.7, changeFrequency: "monthly" },
   { path: "/calculadora-fast", priority: 0.7, changeFrequency: "monthly" },
   { path: "/virar-franqueado-fast", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/virar-franqueado-fast/fast-loja", priority: 0.7, changeFrequency: "monthly" },
   { path: "/virar-franqueado-fast/empresario", priority: 0.6, changeFrequency: "monthly" },
   { path: "/virar-franqueado-fast/do-setor", priority: 0.6, changeFrequency: "monthly" },
   { path: "/lojas", priority: 0.8, changeFrequency: "monthly" },

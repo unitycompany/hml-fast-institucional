@@ -48,6 +48,7 @@ export const LINKS_GRUPO = {
 /* Página interna de franquia: todo "Seja um Franqueado" do site leva para cá (com menu e rodapé do site).
    O site externo de franquias continua acessível pelos botões dentro dessa página e pelo Ecossistema. */
 export const PAGINA_FRANQUEADO = "/virar-franqueado-fast";
+export const PAGINA_FRANQUIA_FAST_LOJA = `${PAGINA_FRANQUEADO}/fast-loja`;
 export const MODELOS_FRANQUIA = `${PAGINA_FRANQUEADO}/#modelos-de-franquia`;
 
 export type MenuItem = {

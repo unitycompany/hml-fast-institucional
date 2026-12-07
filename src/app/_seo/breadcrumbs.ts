@@ -46,6 +46,7 @@ const NOMES: Record<string, [string, string?]> = {
   "/calculadora-fast": ["Calculadora Fast", "Calculadora Fast"],
   "/fidelidade-fast": ["Fidelidade Fast", "Fidelidad Fast"],
   "/virar-franqueado-fast": ["Virar Franqueado", "Franquicia"],
+  "/virar-franqueado-fast/fast-loja": ["Franquia Fast Loja", "Franquicia Fast Tienda"],
   "/virar-franqueado-fast/empresario": ["Para empresários", "Para empresarios"],
   "/virar-franqueado-fast/do-setor": ["Para quem é do setor", "Para quien es del sector"],
   "/blog": ["Blog", "Blog"],

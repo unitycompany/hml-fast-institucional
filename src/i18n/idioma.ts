@@ -52,6 +52,7 @@ export const ROTAS_ES: Record<string, string> = {
   "/obrigado": "/es/gracias",
 
   "/virar-franqueado-fast": "/es/franquicia",
+  "/virar-franqueado-fast/fast-loja": "/es/franquicia/fast-tienda",
   "/virar-franqueado-fast/empresario": "/es/franquicia/empresario",
   "/virar-franqueado-fast/do-setor": "/es/franquicia/del-sector",
 
