@@ -284,6 +284,10 @@ const FAIXAS = [
     { min: 1, cor: "#F2B8BA", rotulo: "1 loja" },
 ] as const;
 
+// Totais da rede informados pela Fast, incluindo unidades ainda sem cadastro no mapa.
+const TOTAL_LOJAS_EM_OPERACAO = 45;
+const TOTAL_ESTADOS_ATENDIDOS = 16;
+
 function corDoEstado(qtd: number) {
     return FAIXAS.find((f) => qtd >= f.min)?.cor ?? SEM_LOJA;
 }
@@ -312,7 +316,6 @@ export default function MapaLojas({ lojas, onSelectStore }: Props) {
         [lojas]
     );
 
-    const emOperacao = lojas.filter((l) => !l.comingSoon);
     const lojasPorUf = useMemo(() => {
         const m = new Map<string, number>();
         lojas.filter((l) => !l.comingSoon).forEach((l) => {
@@ -321,21 +324,20 @@ export default function MapaLojas({ lojas, onSelectStore }: Props) {
         });
         return m;
     }, [lojas]);
-    const qtdEstados = new Set(emOperacao.map((l) => l.state.toUpperCase())).size;
     const lojaAtiva = pontos.find((p) => p.loja.id === ativa);
 
     return (
         <Secao aria-labelledby="mapa-lojas-titulo">
             <div className="mapa__textos">
                 <h2 id="mapa-lojas-titulo">{t("A Fast em todo o Brasil")}</h2>
-                <p>{t("Cada ponto no mapa é uma loja Fast. Clique em um ponto para ver o endereço, o telefone e o horário da unidade.")}</p>
+                <p>{t("O mapa mostra as lojas Fast com localização cadastrada. Clique em um ponto para ver o endereço, o telefone e o horário da unidade.")}</p>
                 <div className="mapa__numeros">
                     <div>
-                        <strong>{emOperacao.length}</strong>
+                        <strong>{TOTAL_LOJAS_EM_OPERACAO}</strong>
                         <span>{t("lojas em operação")}</span>
                     </div>
                     <div>
-                        <strong>{qtdEstados}</strong>
+                        <strong>{TOTAL_ESTADOS_ATENDIDOS}</strong>
                         <span>{t("estados atendidos")}</span>
                     </div>
                 </div>
