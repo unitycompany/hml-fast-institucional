@@ -91,6 +91,11 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
   const { t, rota } = useIdioma(EMPRESAS_ES);
   const info = EMPRESAS[empresa];
   const { externo, interno } = info;
+  const linkInterno = (
+    <ButtonLink variant={!externo || interno.principal ? "solid" : "outline"} href={rota(interno.href)}>
+      {t(interno.label)}
+    </ButtonLink>
+  );
 
   return (
     <Page>
@@ -100,8 +105,9 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
           <h1 id="empresa-titulo">{t(info.titulo)}</h1>
           <p className="empresa__descricao">{t(info.descricao)}</p>
           <div className="empresa__acoes">
+            {interno.principal && linkInterno}
             {externo && <ButtonLink
-              variant="solid"
+              variant={interno.principal ? "outline" : "solid"}
               href={externo.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -116,9 +122,7 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
             >
               {t(externo.label)}
             </ButtonLink>}
-            <ButtonLink variant={externo ? "outline" : "solid"} href={rota(interno.href)}>
-              {t(interno.label)}
-            </ButtonLink>
+            {!interno.principal && linkInterno}
           </div>
         </div>
         <div className="empresa__imagem">

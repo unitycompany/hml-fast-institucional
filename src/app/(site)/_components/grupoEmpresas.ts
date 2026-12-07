@@ -6,7 +6,7 @@ type Empresa = {
   descricao: string;
   imagem: { src: string; alt: string };
   externo?: { href: string; label: string; id: string };
-  interno: { href: string; label: string };
+  interno: { href: string; label: string; principal?: boolean };
   subtitulo: string;
   areas: [titulo: string, descricao: string][];
 };
@@ -57,7 +57,8 @@ export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Em
     titulo: "Mão de obra qualificada para sua obra",
     descricao: "A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco.",
     imagem: { src: "/others/obra-de-steel-frame.webp", alt: "Estrutura em Steel Frame durante uma obra" },
-    interno: { href: "/contato/#contactForm", label: "Falar sobre minha obra" },
+    interno: { href: "/contato/#contactForm", label: "Falar sobre minha obra", principal: true },
+    externo: { href: LINKS_GRUPO.maxSteel, label: "Conhecer a Max Steel", id: "grupo_steel_conecta_max_steel" },
     subtitulo: "Serviços da rede Steel Conecta",
     areas: [
       ["Obras em Steel Frame", "Execução de obras novas e ampliações com estrutura em Steel Frame."],
@@ -104,6 +105,7 @@ export const EMPRESAS_ES: Record<string, string> = {
   "A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco.": "Steel Conecta es la red del Grupo Fast que conecta a los clientes con profesionales franquiciados con formación técnica para ejecutar obras y reformas en construcción en seco.",
   "Estrutura em Steel Frame durante uma obra": "Estructura de Steel Frame durante una obra",
   "Falar sobre minha obra": "Hablar sobre mi obra",
+  "Conhecer a Max Steel": "Conocer Max Steel",
   "Serviços da rede Steel Conecta": "Servicios de la red Steel Conecta",
   "Obras em Steel Frame": "Obras en Steel Frame",
   "Execução de obras novas e ampliações com estrutura em Steel Frame.": "Ejecución de obras nuevas y ampliaciones con estructura de Steel Frame.",
