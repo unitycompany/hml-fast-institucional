@@ -5,7 +5,7 @@ export const metadata = metadataDaPagina({
   pathname: "/es/franquicia",
   idioma: "es",
   title: "Franquicia Fast: sé franquiciado",
-  description: "Sé franquiciado de Fast, la mayor red de construcción en seco de Brasil: conoce el modelo de franquicia y elige tu perfil.",
+  description: "Conoce los dos modelos de franquicia del Grupo Fast: tienda de materiales de construcción con Fast Tienda o prestación de servicios con Steel Conecta.",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {

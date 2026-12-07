@@ -1,16 +1,10 @@
 "use client";
 
-/* Página "Seja um Franqueado" — layout baseado na LP oficial de franquias
-   (franquias.fastsistemasconstrutivos.com.br), dentro do site institucional
-   (menu e rodapé do site). Textos, números e links são os mesmos publicados na LP:
-   não acrescentar dados sem fonte oficial. */
-
 import styled from "@emotion/styled";
-import { BriefcaseIcon, GraduationCapIcon, HardHatIcon, StorefrontIcon } from "@phosphor-icons/react/dist/ssr";
+import { HardHatIcon, StorefrontIcon } from "@phosphor-icons/react/dist/ssr";
 import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 import PublicImage from "@/components/ui/PublicImage";
 import { openWithUtm } from "@/components/utm/UtmPersist";
-import { trackCta } from "@/utils/cta";
 import { useIdioma } from "@/i18n/useIdioma";
 import { FRANQUIA_ES } from "./es";
 
@@ -19,7 +13,8 @@ const MODELOS = [
     id: "franquia_modelo_fast_loja",
     href: LINKS_GRUPO.franquias,
     icon: StorefrontIcon,
-    titulo: "Fast Loja",
+    titulo: "Franquia de loja de materiais de construção",
+    marca: "Fast Loja",
     texto: "Opere uma loja de materiais para construção a seco com a marca Fast e suporte comercial, técnico e operacional da rede.",
     acao: "Conhecer a franquia Fast Loja",
   },
@@ -27,28 +22,10 @@ const MODELOS = [
     id: "franquia_modelo_steel_conecta",
     href: LINKS_GRUPO.steelConecta,
     icon: HardHatIcon,
-    titulo: "Steel Conecta",
+    titulo: "Franquia de prestação de serviços",
+    marca: "Steel Conecta",
     texto: "Empreenda na execução de obras em Steel Frame com formação técnica e suporte comercial e operacional.",
     acao: "Conhecer a franquia Steel Conecta",
-  },
-];
-
-const PERFIS = [
-  {
-    id: "franquia_perfil_empresario",
-    href: "/virar-franqueado-fast/empresario", // página própria no institucional
-    icon: BriefcaseIcon,
-    titulo: "Já sou empresário",
-    acao: "Quero investir",
-    texto: "Para quem possui capital ou empresa e busca diversificar com uma operação estruturada em um mercado em crescimento.",
-  },
-  {
-    id: "franquia_perfil_do_setor",
-    href: "/virar-franqueado-fast/do-setor", // página própria no institucional
-    icon: GraduationCapIcon,
-    titulo: "Sou do setor",
-    acao: "Quero empreender",
-    texto: "Para quem já conhece construção a seco, Drywall, Steel Frame, obras ou materiais e quer transformar experiência em negócio próprio.",
   },
 ];
 
@@ -64,11 +41,11 @@ const Page = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 140px 0 72px;
+  padding: 120px 0 72px;
   color: var(--color-dark);
 
   @media (max-width: 768px) {
-    padding: 104px 0 48px;
+    padding: 40px 0 48px;
   }
 
   /* ── Chamada ─────────────────────────────── */
@@ -114,24 +91,15 @@ const Page = styled.div`
   & .franquia__modelos {
     width: 100%;
     max-width: 760px;
-    margin-top: 64px;
     scroll-margin-top: 96px;
   }
 
-  & .franquia__modelos > h2 {
-    margin-bottom: 12px;
-    font-family: var(--font-display);
-    font-size: clamp(28px, 4vw, 38px);
-    line-height: 1.12;
-  }
-
-  & .franquia__modelos > .franquia__perfis { margin-top: 24px; }
-
-  & .franquia__modelos .ui-button--outline {
-    width: fit-content;
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
+  & .franquia__modelo-marca {
+    margin-bottom: -6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-muted);
   }
 
   & .franquia__perfis {
@@ -173,13 +141,6 @@ const Page = styled.div`
     @media (max-width: 640px) {
       padding: 24px;
     }
-  }
-
-  & .franquia__perfil-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
   }
 
   & .franquia__perfil-icone {
@@ -231,6 +192,8 @@ const Page = styled.div`
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 500;
+    max-width: 100%;
+    white-space: normal;
     transition: background-color 180ms ease, color 180ms ease;
 
     & svg {
@@ -333,70 +296,38 @@ const Page = styled.div`
 `;
 
 export default function VirarFranqueadoPage() {
-  const { t, rota } = useIdioma(FRANQUIA_ES);
+  const { t } = useIdioma(FRANQUIA_ES);
   return (
     <Page>
-      <section className="franquia__hero" aria-labelledby="franquia-titulo">
-        <p className="franquia__eyebrow">{t("Franquia Fast Sistemas Construtivos")}</p>
-        <h1 className="franquia__title" id="franquia-titulo">
-          {t("A maior rede de construção a seco do Brasil está abrindo novas praças")}
-        </h1>
-        <p className="franquia__lead">
-          {t("Abra uma unidade Fast em uma região disponível e entre no mercado de construção a seco com uma rede estruturada, marca consolidada e suporte comercial, técnico e operacional. Para começar, diga de onde você vem.")}
-        </p>
-      </section>
-
-      <nav className="franquia__perfis" aria-label={t("Escolha o seu perfil")}>
-        {PERFIS.map(({ id, href, icon: Icone, titulo, texto, acao }) => {
-          const externo = href.startsWith("http");
-          return (
-            <a
-              key={id}
-              id={id}
-              className="franquia__perfil"
-              href={externo ? href : rota(href)}
-              target={externo ? "_blank" : undefined}
-              rel={externo ? "noopener noreferrer" : undefined}
-              aria-label={`${t(titulo)}: ${t(acao)}${externo ? ` ${t("(abre em nova aba)")}` : ""}`}
-              onClick={(e) => trackCta(id, e.currentTarget.href, "franquia_perfis", titulo)}
-            >
-              <span className="franquia__perfil-topo" aria-hidden="true">
-                <span className="franquia__perfil-icone"><Icone /></span>
-              </span>
-              <span className="franquia__perfil-titulo">{t(titulo)}</span>
-              <span className="franquia__perfil-texto">{t(texto)}</span>
-              <span className="franquia__perfil-acao" aria-hidden="true">
-                {t(acao)}
-              </span>
-            </a>
-          );
-        })}
-      </nav>
-
-      <section className="franquia__modelos" id="modelos-de-franquia" aria-labelledby="modelos-de-franquia-titulo">
-        <h2 id="modelos-de-franquia-titulo">{t("Modelos de franquia do Grupo Fast")}</h2>
-        <p className="franquia__lead">{t("Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.")}</p>
+      <section className="franquia__modelos" id="modelos-de-franquia" aria-labelledby="franquia-titulo">
+        <header className="franquia__hero">
+          <p className="franquia__eyebrow">{t("Franquias do Grupo Fast")}</p>
+          <h1 className="franquia__title" id="franquia-titulo">{t("Escolha seu modelo de franquia")}</h1>
+          <p className="franquia__lead">{t("Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.")}</p>
+        </header>
         <div className="franquia__perfis">
-          {MODELOS.map(({ id, href, icon: Icone, titulo, texto, acao }) => (
-            <article className="franquia__perfil" key={id}>
+          {MODELOS.map(({ id, href, icon: Icone, titulo, marca, texto, acao }) => (
+            <a
+              className="franquia__perfil"
+              key={id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta={id}
+              aria-labelledby={`${id}-titulo ${id}-marca`}
+              aria-describedby={`${id}-texto`}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                event.preventDefault();
+                openWithUtm(href, "_blank", "noopener,noreferrer", { id, local: "franquia_modelos", label: acao });
+              }}
+            >
               <span className="franquia__perfil-icone" aria-hidden="true"><Icone /></span>
-              <h3 className="franquia__perfil-titulo">{t(titulo)}</h3>
-              <p className="franquia__perfil-texto">{t(texto)}</p>
-              <a
-                className="ui-button--outline"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta={id}
-                onClick={(event) => {
-                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                  event.preventDefault();
-                  openWithUtm(href, "_blank", "noopener,noreferrer", { id, local: "franquia_modelos", label: acao });
-                }}
-              >
-                {t(acao)}
-              </a>
-            </article>
+              <p className="franquia__modelo-marca" id={`${id}-marca`}>{t(marca)}</p>
+              <h2 className="franquia__perfil-titulo" id={`${id}-titulo`}>{t(titulo)}</h2>
+              <p className="franquia__perfil-texto" id={`${id}-texto`}>{t(texto)}</p>
+              <span className="franquia__perfil-acao" aria-hidden="true">{t(acao)}</span>
+            </a>
           ))}
         </div>
       </section>
@@ -410,7 +341,7 @@ export default function VirarFranqueadoPage() {
         />
       </figure>
 
-      <ul className="franquia__numeros" aria-label={t("A rede Fast em números")}>
+      <ul className="franquia__numeros" aria-label={t("A Fast Loja em números")}>
         {NUMEROS.map((n) => (
           <li key={n.titulo} className="franquia__numero">
             <span className="franquia__numero-valor">{t(n.valor)}</span>

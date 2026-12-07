@@ -5,7 +5,7 @@ import { metadataDaPagina } from "@/app/_seo/metadata";
 export const metadata = metadataDaPagina({
   pathname: "/virar-franqueado-fast",
   title: "Franquia Fast: Seja um Franqueado",
-  description: "Seja um franqueado da Fast, a maior rede de construção a seco do Brasil. Conheça o modelo de franquia e faça parte da rede.",
+  description: "Conheça os dois modelos de franquia do Grupo Fast: loja de materiais de construção com a Fast Loja ou prestação de serviços com a Steel Conecta.",
 });
 
 export default function Layout({ children }: { children: ReactNode }) {
