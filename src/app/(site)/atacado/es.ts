@@ -3,6 +3,7 @@ import type { Dicionario } from "@/i18n/es";
 // Página de venda no atacado em espanhol. Chave: a frase exata em português.
 export const ATACADO_ES: Dicionario = {
   "Entrar em contato": "Contáctanos",
+  "Acessar site do Atacado": "Ir al sitio mayorista",
   "Maior revendedor de Drywall Placo do Brasil": "Mayor revendedor de drywall Placo de Brasil",
   "Sua parceira N°1 em materiais de construção a seco no Brasil.": "Tu aliada N°1 en materiales de construcción en seco en Brasil.",
   "Fast Atacado:": "Fast Mayorista:",

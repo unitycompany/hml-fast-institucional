@@ -9,6 +9,8 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { trackCta } from "@/utils/cta";
 import { ATACADO_ES } from "./es";
 
+const SITE_ATACADO_URL = "https://hml-fast-atacado.vercel.app/#produtos";
+
 const Container = styled.section<{ $colorCompany?: string }>`
     display: flex;
     align-items: center;
@@ -120,6 +122,16 @@ const Container = styled.section<{ $colorCompany?: string }>`
 
             @media (max-width: 768px) {
                 align-items: center;
+            }
+
+            &-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+
+                @media (max-width: 768px) {
+                    justify-content: center;
+                }
             }
             
             &-title {
@@ -368,6 +380,7 @@ export default function HeroAtacadoSection({
                     {description}
                 </Text>
                 <motion.div
+                    className="content__left-texts-actions"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -381,6 +394,16 @@ export default function HeroAtacadoSection({
                         onClick={() => trackCta("hero_atacado_cta", contatoHref, "hero-atacado", t("Entrar em contato"))}
                     >
                         {t("Entrar em contato")}
+                    </ButtonLink>
+                    <ButtonLink
+                        variant="outline"
+                        href={SITE_ATACADO_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cta="hero_atacado_site"
+                        onClick={() => trackCta("hero_atacado_site", SITE_ATACADO_URL, "hero-atacado", t("Acessar site do Atacado"))}
+                    >
+                        {t("Acessar site do Atacado")}
                     </ButtonLink>
                 </motion.div>
                 <motion.div 
