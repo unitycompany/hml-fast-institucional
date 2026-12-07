@@ -29,9 +29,14 @@ export const LOJAS_ES: Dicionario = {
 
   // Mapa das lojas
   "A Fast em todo o Brasil": "Fast en todo Brasil",
-  "O mapa mostra as lojas Fast com localização cadastrada. Clique em um ponto para ver o endereço, o telefone e o horário da unidade.":
-    "El mapa muestra las tiendas Fast con ubicación registrada. Haz clic en un punto para ver la dirección, el teléfono y el horario de la unidad.",
-  "lojas em operação": "tiendas en operación",
+  "O mapa mostra as lojas Fast com localização cadastrada. Clique em um ponto para ver os dados da unidade.":
+    "El mapa muestra las tiendas Fast con ubicación registrada. Haz clic en un punto para ver los datos de la unidad.",
+  "Ver no mapa": "Ver en el mapa",
+  "unidades em operação": "unidades en operación",
+  "Sem loja física": "Sin tienda física",
+  "Endereço em confirmação": "Dirección pendiente de confirmación",
+  "unidade": "unidad",
+  "unidades": "unidades",
   "estados atendidos": "estados atendidos",
   "Loja Fast": "Tienda Fast",
   "Mapa das lojas Fast no Brasil": "Mapa de las tiendas Fast en Brasil",

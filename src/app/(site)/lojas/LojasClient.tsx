@@ -202,7 +202,7 @@ export default function LojasClient() {
                         <div className="lojas__regiao-topo">
                             <h2 id={`regiao-${regiao.nome}`}>{t(regiao.nome)}</h2>
                             <span>
-                                {regiao.lojas.length} {t(regiao.lojas.length === 1 ? "loja" : "lojas")}
+                                {regiao.lojas.length} {t(regiao.lojas.length === 1 ? "unidade" : "unidades")}
                             </span>
                         </div>
                         <CarrosselMobile tambemNoPc>
@@ -213,7 +213,7 @@ export default function LojasClient() {
                                     id={store.id}
                                     mapUrl={store.mapUrl}
                                     name={store.name}
-                                    address={store.addressLine1}
+                                    address={store.addressLine1 || store.visitNote}
                                     email={store.email}
                                     phone={store.phone}
                                     hours={store.hours}

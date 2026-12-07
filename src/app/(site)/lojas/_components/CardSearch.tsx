@@ -233,7 +233,8 @@ export default function CardSearch({
   const { t, idioma } = useIdioma(LOJAS_ES);
 	const open = isOpenNow({ now: new Date(), hours, weekendHours });
     const handleSelect = () => onSelect?.(id);
-    const statusText = comingSoon ? t("Em breve") : open ? t("Aberta agora") : t("Fechada agora");
+    const hasHours = Boolean(hours || weekendHours);
+    const statusText = comingSoon ? t("Em breve") : hasHours ? t(open ? "Aberta agora" : "Fechada agora") : "";
     const hasKm = km != null && km >= 0 && isFinite(km);
     const distLabel = hasKm ? `${km.toFixed(1)}km ${t("de distância")}` : "";
 
@@ -248,7 +249,7 @@ export default function CardSearch({
                     handleSelect();
                 }
             }}
-            aria-label={`${maisProxima ? `${t("Mais próxima")}: ` : ""}${t("Selecionar loja")} ${nome} - ${statusText}${hasKm ? ` - ${distLabel}` : ""}`}
+            aria-label={`${maisProxima ? `${t("Mais próxima")}: ` : ""}${t("Selecionar loja")} ${nome}${statusText ? ` - ${statusText}` : ""}${hasKm ? ` - ${distLabel}` : ""}`}
             className={maisProxima ? "is-mais-proxima" : undefined}
         >
         <figure className={`card__image${comingSoon ? " is-coming-soon" : ""}`}>
@@ -256,11 +257,11 @@ export default function CardSearch({
                 <span className="card__image-badge">{t("Em breve")}</span>
             ) : (
                 <>
-                    <div 
+                    {hasHours && <div
                         className={`card__image-dot ${open ? "is-open" : "is-closed"}`} 
                         role="status"
                         aria-label={statusText}
-                    ></div>
+                    ></div>}
                     <img 
                         src={imageUrl} 
                         alt={`${t("Foto da loja")} ${nome}`} 

@@ -5,6 +5,7 @@ export type StoreUnit = {
 	state: string;
 	addressLine1?: string;
 	addressLine2?: string;
+	visitNote?: string;
 	neighborhood?: string;
 	zipCode?: string;
 	phone: string | number;
@@ -628,6 +629,73 @@ const RAW_STORE_UNITS: Array<Omit<StoreUnit, "email" | "phone">> = [
 		lon: -43.1311,
 	},
 	{
+		id: "maua-sp",
+		name: "Mauá - SP",
+		city: "Mauá",
+		state: "SP",
+		addressLine1: "Av. da Saudade, 83 - Mauá - SP",
+	},
+	{
+		id: "macae-rj",
+		name: "Macaé - RJ",
+		city: "Macaé",
+		state: "RJ",
+		visitNote: "Sem loja física",
+	},
+	{
+		id: "sao-matheus",
+		name: "São Matheus",
+		city: "São Matheus",
+		state: "",
+		visitNote: "Sem loja física",
+	},
+	{
+		id: "sao-gotardo-mg",
+		name: "São Gotardo - MG",
+		city: "São Gotardo",
+		state: "MG",
+		visitNote: "Endereço em confirmação",
+	},
+	{
+		id: "mega-loja-campo-grande-rj",
+		name: "Mega Loja Campo Grande - RJ",
+		city: "Rio de Janeiro",
+		state: "RJ",
+		addressLine1: "Estrada do Mendanha, 1483 - Campo Grande, Rio de Janeiro - RJ",
+		neighborhood: "Campo Grande",
+		lat: -22.8777647,
+		lon: -43.5546568,
+	},
+	{
+		id: "steel-design-rj",
+		name: "Steel Design - RJ",
+		city: "Rio de Janeiro",
+		state: "RJ",
+		addressLine1: "R. Equador, 43, bloco 3, sala 316 - Rio de Janeiro - RJ",
+	},
+	{
+		id: "itumbiara-go",
+		name: "Itumbiara - GO",
+		city: "Itumbiara",
+		state: "GO",
+		addressLine1: "R. Manoel Amâncio de Oliveira, 366 - Residencial da Serra Dourada, Itumbiara - GO",
+		neighborhood: "Residencial da Serra Dourada",
+	},
+	{
+		id: "avare-sp",
+		name: "Avaré - SP",
+		city: "Avaré",
+		state: "SP",
+		visitNote: "Endereço em confirmação",
+	},
+	{
+		id: "abc-paulista-sp",
+		name: "ABC Paulista - SP",
+		city: "São Bernardo do Campo",
+		state: "SP",
+		visitNote: "Endereço em confirmação",
+	},
+	{
 		id: "belem-do-para-pa",
 		name: "Belém do Pará - PA",
 		city: "Belém",
@@ -650,6 +718,9 @@ export const STORE_UNITS: StoreUnit[] = RAW_STORE_UNITS.map((unit) => ({
 	...STORES_DEFAULT_CONTACT,
 	...unit,
 	imageUrl: normalizeStoreImageUrl(unit.imageUrl),
+	mapUrl: unit.mapUrl ?? (!unit.comingSoon && unit.addressLine1
+		? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(unit.addressLine1)}`
+		: undefined),
 }));
 
 export default STORE_UNITS;
@@ -670,7 +741,10 @@ const UNIDADES_DESATIVADAS = new Set([
 
 // Unidades NOVAS que ainda não foram cadastradas no Supabase: aparecem junto com as do banco. Quando a unidade for
 // cadastrada em /admin/unidades com o mesmo id, a do banco passa a valer e esta deixa de ser somada.
-const UNIDADES_NOVAS = new Set(["itaipava-rj"]);
+const UNIDADES_NOVAS = new Set([
+	"itaipava-rj", "maua-sp", "macae-rj", "sao-matheus", "sao-gotardo-mg",
+	"mega-loja-campo-grande-rj", "steel-design-rj", "itumbiara-go", "avare-sp", "abc-paulista-sp",
+]);
 
 export async function getStoreUnitsAsync(): Promise<StoreUnit[]> {
 	const db = (await fetchSiteStores()).filter((u) => !UNIDADES_DESATIVADAS.has(u.id));

@@ -15,7 +15,7 @@ export async function lojasParaSeo(): Promise<StoreUnit[]> {
         // sem acesso ao banco no build: usa o cadastro local
     }
     return lojas
-        .filter((l) => !l.comingSoon)
+        .filter((l) => !l.comingSoon && l.addressLine1)
         .sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name, "pt-BR"));
 }
 

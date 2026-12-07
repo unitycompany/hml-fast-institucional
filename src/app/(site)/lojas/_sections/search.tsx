@@ -775,7 +775,7 @@ export default function SearchSection({ onSelectStore, storeUnits }: SearchSecti
                             key={store.id}
                             id={store.id}
                             nome={store.name}
-                            adress={store.addressLine1 ?? ""}
+                            adress={store.addressLine1 || store.visitNote || ""}
                             imageUrl={store.imageUrl ?? ""}
                             km={km >= 0 ? km : undefined}
                             hours={store.hours}

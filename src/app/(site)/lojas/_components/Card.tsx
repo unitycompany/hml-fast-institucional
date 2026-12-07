@@ -587,12 +587,12 @@ export default function Card({
                 </div>
             ) : (
                 <>
-                    <div className={`card__image-status ${openStatus.isOpen ? "is-open" : "is-closed"}`}>
+                    {(weekRange || satRange) && <div className={`card__image-status ${openStatus.isOpen ? "is-open" : "is-closed"}`}>
                         <div className="card__image-status-dot"></div>
                         <Text as="span" className="card__image-status-info">
                             {openStatus.label}
                         </Text>
-                    </div>
+                    </div>}
                     {imageUrl ? (
                         <img 
                             className="card__image-img" 
@@ -608,9 +608,9 @@ export default function Card({
                 </>
             )}
         </aside>
-        <div className="card__location" onClick={handleMapClick}>
+        {mapUrl && <button type="button" className="card__location" onClick={handleMapClick} aria-label={t("Ver no mapa")}>
             <MapPinIcon />
-        </div>
+        </button>}
         <main className="card__info">
             <div className="card__info-header">
                 <Text as="h3" className="card__info-header-name">
@@ -662,14 +662,14 @@ export default function Card({
                     ) : null}
                 </li>
             </ul>
-            <article className="card__info-hours">
-                <Text as="h4" className="card__info-hours-week">
+            {(hours || weekendHours) && <article className="card__info-hours">
+                {hours && <Text as="h4" className="card__info-hours-week">
                     <strong>{t("Seg a Sex,")}</strong> {horario(hours)}
-                </Text>
-                <Text as="h4" className="card__info-hours-weekends">
+                </Text>}
+                {weekendHours && <Text as="h4" className="card__info-hours-weekends">
                     <strong>{t("Sáb,")}</strong> {horario(weekendHours)}
-                </Text>
-            </article>
+                </Text>}
+            </article>}
         </main>
     </CardContainer>
     );
