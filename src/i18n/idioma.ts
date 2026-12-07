@@ -13,6 +13,7 @@ export const ROTAS_ES: Record<string, string> = {
   "/sobre": "/es/nosotros",
   "/fast-sistemas-construtivos": "/es/fast-sistemas-construtivos",
   "/max-steel": "/es/max-steel",
+  "/steel-conecta": "/es/steel-conecta",
   "/fast-homes-build": "/es/fast-homes-build",
 
   "/steel-frame": "/es/steel-frame",

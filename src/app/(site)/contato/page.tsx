@@ -261,6 +261,7 @@ const ContactContainer = styled.div`
         &-form {
             flex: 1;
             height: 100%;
+            scroll-margin-top: 96px;
 
             display: flex;
             flex-direction: column;

@@ -96,12 +96,11 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
             texto: "Do parafuso à casa completa: escolha como quer comprar ou construir.",
         },
         itens: [
-            /* Textos do briefing de Soluções (Marketing, 01/12/2026) */
-            { id: "sol_varejo", label: "Fast Varejo", descricao: "Ampla gama de produtos para obras em steel frame e drywall, além de complementos como pisos vinílicos, forros (PVC, acústicos, minerais, isopor), esquadrias, WPC e produtos da Saint-Gobain.", href: LINKS_GRUPO.lojaOnline /* TODO: página de Varejo (produtos com foco em steel frame e drywall) */, icon: ShoppingCartIcon, colorKey: "#DC2626" },
-            { id: "sol_atacado", label: "Fast Atacado", descricao: "Atendimento para lojistas e construtoras.", href: "/atacado", icon: PackageIcon, colorKey: "#EA580C" },
-            { id: "sol_fabrica", label: "Fábrica", descricao: "Fábrica de perfis para drywall e steel frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
-            { id: "sol_projetos", label: "Projetos prontos e personalizados", descricao: "Catálogo com mais de 20 modelos de casas e chalés. Projetos personalizados feitos sob medida para cada cliente.", href: LINKS_GRUPO.fastHomes, icon: HouseLineIcon, colorKey: "#15803D" },
-            { id: "sol_mao_de_obra", label: "Mão de Obra Qualificada", descricao: "Franqueados qualificados com nossos profissionais de engenharia e arquitetura para execução de obras em steel frame e reformas em drywall.", href: LINKS_GRUPO.steelConecta, icon: HardHatIcon, colorKey: "#CA8A04" },
+            { id: "sol_varejo", label: "Fast Varejo", descricao: "Drywall, Steel Frame, forros e acabamentos", href: "/fast-sistemas-construtivos", icon: ShoppingCartIcon, colorKey: "#DC2626" },
+            { id: "sol_atacado", label: "Fast Atacado", descricao: "Para lojistas e construtoras", href: "/atacado", icon: PackageIcon, colorKey: "#EA580C" },
+            { id: "sol_fabrica", label: "Fábrica Max Steel", descricao: "Perfis para Drywall e Steel Frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
+            { id: "sol_projetos", label: "Projetos prontos e personalizados", descricao: "Modelos de casas e chalés ou projetos sob medida", href: "/fast-homes-build", icon: HouseLineIcon, colorKey: "#15803D" },
+            { id: "sol_mao_de_obra", label: "Mão de Obra Qualificada", descricao: "Execução de obras com a rede Steel Conecta", href: "/steel-conecta", icon: HardHatIcon, colorKey: "#CA8A04" },
         ],
     },
     { id: "cases", label: "Cases", href: "" /* TODO: criar a página /cases */ },

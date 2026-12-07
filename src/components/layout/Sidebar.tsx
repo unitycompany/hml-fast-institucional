@@ -127,7 +127,7 @@ const SidebarContainer = styled.aside`
         border-top: 0;
     }
 
-    & #sidebar-section-o-grupo-content .sidebar__content-list > button {
+    & :is(#sidebar-section-o-grupo-content, #sidebar-section-soluções-content) .sidebar__content-list > button {
         border-left: 0;
     }
 

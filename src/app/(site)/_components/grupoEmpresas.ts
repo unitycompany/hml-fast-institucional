@@ -5,13 +5,13 @@ type Empresa = {
   titulo: string;
   descricao: string;
   imagem: { src: string; alt: string };
-  externo: { href: string; label: string; id: string };
+  externo?: { href: string; label: string; id: string };
   interno: { href: string; label: string };
   subtitulo: string;
   areas: [titulo: string, descricao: string][];
 };
 
-export const EMPRESAS = {
+export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Empresa> = {
   fast: {
     marca: "Fast Sistemas Construtivos",
     titulo: "Loja de materiais de construção",
@@ -22,8 +22,8 @@ export const EMPRESAS = {
     subtitulo: "O que você encontra na Fast",
     areas: [
       ["Drywall e Steel Frame", "Chapas, perfis e complementos para paredes, forros e estruturas em construção a seco."],
-      ["Forros e acústica", "Forros removíveis e materiais para isolamento e tratamento acústico."],
-      ["Acabamentos", "Pisos vinílicos, esquadrias e complementos para as etapas de acabamento da obra."],
+      ["Forros e acústica", "Forros de PVC, fibra mineral e EPS, além de soluções para isolamento e tratamento acústico."],
+      ["Acabamentos", "Pisos vinílicos, esquadrias, produtos em WPC e complementos para o acabamento da obra."],
     ],
   },
   maxSteel: {
@@ -52,7 +52,20 @@ export const EMPRESAS = {
       ["Obras corporativas", "O Grupo Fast também atua em projetos de construção a seco para empresas."],
     ],
   },
-} satisfies Record<string, Empresa>;
+  steelConecta: {
+    marca: "Steel Conecta",
+    titulo: "Mão de obra qualificada para sua obra",
+    descricao: "A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco.",
+    imagem: { src: "/others/obra-de-steel-frame.webp", alt: "Estrutura em Steel Frame durante uma obra" },
+    interno: { href: "/contato/#contactForm", label: "Falar sobre minha obra" },
+    subtitulo: "Serviços da rede Steel Conecta",
+    areas: [
+      ["Obras em Steel Frame", "Execução de obras novas e ampliações com estrutura em Steel Frame."],
+      ["Reformas em Drywall", "Execução de reformas e instalação de paredes e divisórias em Drywall."],
+      ["Fachadas", "Execução e renovação de fachadas com sistemas de construção a seco."],
+    ],
+  },
+};
 
 export const EMPRESAS_ES: Record<string, string> = {
   "Loja de materiais de construção": "Tienda de materiales de construcción",
@@ -64,9 +77,9 @@ export const EMPRESAS_ES: Record<string, string> = {
   "Drywall e Steel Frame": "Drywall y Steel Frame",
   "Chapas, perfis e complementos para paredes, forros e estruturas em construção a seco.": "Placas, perfiles y complementos para paredes, cielorrasos y estructuras de construcción en seco.",
   "Forros e acústica": "Cielorrasos y acústica",
-  "Forros removíveis e materiais para isolamento e tratamento acústico.": "Cielorrasos desmontables y materiales para aislamiento y tratamiento acústico.",
+  "Forros de PVC, fibra mineral e EPS, além de soluções para isolamento e tratamento acústico.": "Cielorrasos de PVC, fibra mineral y EPS, además de soluciones para aislamiento y tratamiento acústico.",
   "Acabamentos": "Acabados",
-  "Pisos vinílicos, esquadrias e complementos para as etapas de acabamento da obra.": "Pisos vinílicos, aberturas y complementos para los acabados de la obra.",
+  "Pisos vinílicos, esquadrias, produtos em WPC e complementos para o acabamento da obra.": "Pisos vinílicos, aberturas, productos de WPC y complementos para los acabados de la obra.",
   "Perfis de aço para construção a seco": "Perfiles de acero para construcción en seco",
   "A Max Steel é a indústria de aço leve do Grupo Fast. Fabrica perfis metálicos para os sistemas Drywall e Steel Frame.": "Max Steel es la industria de acero liviano del Grupo Fast. Fabrica perfiles metálicos para los sistemas Drywall y Steel Frame.",
   "Perfil metálico para Steel Frame": "Perfil metálico para Steel Frame",
@@ -87,4 +100,15 @@ export const EMPRESAS_ES: Record<string, string> = {
   "A Fast Homes oferece modelos prontos e projetos residenciais personalizados para o sistema Steel Frame.": "Fast Homes ofrece modelos listos y proyectos residenciales personalizados para el sistema Steel Frame.",
   "Obras corporativas": "Obras corporativas",
   "O Grupo Fast também atua em projetos de construção a seco para empresas.": "El Grupo Fast también desarrolla proyectos de construcción en seco para empresas.",
+  "Mão de obra qualificada para sua obra": "Mano de obra calificada para tu proyecto",
+  "A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco.": "Steel Conecta es la red del Grupo Fast que conecta a los clientes con profesionales franquiciados con formación técnica para ejecutar obras y reformas en construcción en seco.",
+  "Estrutura em Steel Frame durante uma obra": "Estructura de Steel Frame durante una obra",
+  "Falar sobre minha obra": "Hablar sobre mi obra",
+  "Serviços da rede Steel Conecta": "Servicios de la red Steel Conecta",
+  "Obras em Steel Frame": "Obras en Steel Frame",
+  "Execução de obras novas e ampliações com estrutura em Steel Frame.": "Ejecución de obras nuevas y ampliaciones con estructura de Steel Frame.",
+  "Reformas em Drywall": "Reformas en Drywall",
+  "Execução de reformas e instalação de paredes e divisórias em Drywall.": "Ejecución de reformas e instalación de paredes y divisiones de Drywall.",
+  "Fachadas": "Fachadas",
+  "Execução e renovação de fachadas com sistemas de construção a seco.": "Ejecución y renovación de fachadas con sistemas de construcción en seco.",
 };

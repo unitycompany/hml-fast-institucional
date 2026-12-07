@@ -92,7 +92,7 @@ const Nav = styled.nav`
         }
     }
 
-    & .nav__link[aria-controls="menu-painel-grupo"]::after {
+    & .nav__link:is([aria-controls="menu-painel-grupo"], [aria-controls="menu-painel-solucoes"])::after {
         display: none;
     }
 
@@ -122,7 +122,7 @@ const Nav = styled.nav`
     & .nav__painel:not([hidden]) .nav__sub > li:nth-of-type(6) { animation-delay: 280ms; }
     & .nav__painel:not([hidden]) .nav__sub > li:nth-of-type(n+7) { animation-delay: 320ms; }
 
-    & #menu-painel-grupo .nav__sublink:is(:hover, :focus-visible) {
+    & :is(#menu-painel-grupo, #menu-painel-solucoes) .nav__sublink:is(:hover, :focus-visible) {
         box-shadow: none;
     }
 

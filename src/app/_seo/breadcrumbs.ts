@@ -38,6 +38,7 @@ const NOMES: Record<string, [string, string?]> = {
   "/sobre": ["Sobre", "Quiénes Somos"],
   "/fast-sistemas-construtivos": ["Fast Sistemas Construtivos", "Fast Sistemas Construtivos"],
   "/max-steel": ["Max Steel", "Max Steel"],
+  "/steel-conecta": ["Steel Conecta", "Steel Conecta"],
   "/fast-homes-build": ["Fast Homes & Build", "Fast Homes & Build"],
   "/atacado": ["Atacado", "Mayorista"],
   "/contato": ["Contato", "Contacto"],

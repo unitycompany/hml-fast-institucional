@@ -90,6 +90,7 @@ const Page = styled.div`
 export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRESAS }) {
   const { t, rota } = useIdioma(EMPRESAS_ES);
   const info = EMPRESAS[empresa];
+  const { externo, interno } = info;
 
   return (
     <Page>
@@ -99,24 +100,24 @@ export default function GrupoEmpresa({ empresa }: { empresa: keyof typeof EMPRES
           <h1 id="empresa-titulo">{t(info.titulo)}</h1>
           <p className="empresa__descricao">{t(info.descricao)}</p>
           <div className="empresa__acoes">
-            <a
+            {externo && <a
               className="ui-button--solid"
-              href={info.externo.href}
+              href={externo.href}
               target="_blank"
               rel="noopener noreferrer"
-              data-cta={info.externo.id}
+              data-cta={externo.id}
               onClick={(event) => {
                 if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
                 event.preventDefault();
-                openWithUtm(info.externo.href, "_blank", "noopener,noreferrer", {
-                  id: info.externo.id, local: "grupo_apresentacao", label: info.externo.label,
+                openWithUtm(externo.href, "_blank", "noopener,noreferrer", {
+                  id: externo.id, local: "grupo_apresentacao", label: externo.label,
                 });
               }}
             >
-              {t(info.externo.label)}
-            </a>
-            <Link className="ui-button--outline" href={rota(info.interno.href)}>
-              {t(info.interno.label)}
+              {t(externo.label)}
+            </a>}
+            <Link className={externo ? "ui-button--outline" : "ui-button--solid"} href={rota(interno.href)}>
+              {t(interno.label)}
             </Link>
           </div>
         </div>
