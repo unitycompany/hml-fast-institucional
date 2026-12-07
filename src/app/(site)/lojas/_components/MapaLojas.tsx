@@ -285,6 +285,7 @@ const FAIXAS = [
 ] as const;
 
 // Cobertura da rede informada pela Fast, além das unidades com endereço no mapa.
+const TOTAL_UNIDADES_EM_OPERACAO = "+45";
 const TOTAL_ESTADOS_ATENDIDOS = 16;
 
 function corDoEstado(qtd: number) {
@@ -323,7 +324,6 @@ export default function MapaLojas({ lojas, onSelectStore }: Props) {
         });
         return m;
     }, [lojas]);
-    const unidadesAtivas = lojas.filter((loja) => !loja.comingSoon).length;
     const lojaAtiva = pontos.find((p) => p.loja.id === ativa);
 
     return (
@@ -333,7 +333,7 @@ export default function MapaLojas({ lojas, onSelectStore }: Props) {
                 <p>{t("O mapa mostra as lojas Fast com localização cadastrada. Clique em um ponto para ver os dados da unidade.")}</p>
                 <div className="mapa__numeros">
                     <div>
-                        <strong>{unidadesAtivas}</strong>
+                        <strong>{TOTAL_UNIDADES_EM_OPERACAO}</strong>
                         <span>{t("unidades em operação")}</span>
                     </div>
                     <div>
