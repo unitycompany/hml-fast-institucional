@@ -233,7 +233,7 @@ export default function AdvantagesServicePage({
                 {/* Cada página define o próprio título (antes estava fixo para todas) */}
                 {title || t("Parece mágica, mas é tecnologia")}
             </Text>
-            <Button variant="solid" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "advantages_service_cta", section: "vantagens-servico", label: "Entrar em contato" })}>
+            <Button variant="solid" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_vantagens_contato", section: "vantagens-servico", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </header>

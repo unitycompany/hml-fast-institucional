@@ -114,7 +114,7 @@ export default function WhatsAppButton() {
         onClick={(e) => {
           e.preventDefault();
           openContactConversionPopup({
-            buttonId: "whatsapp_floating_button",
+            buttonId: "whatsapp_flutuante",
             label: "WhatsApp - Botão Flutuante",
             page: typeof window !== "undefined" ? window.location.pathname : "",
             whatsappUrl: WHATSAPP_URL,

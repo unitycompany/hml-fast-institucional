@@ -325,7 +325,7 @@ export default function PartnershipsSection() {
             variant="solid"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {
-              openContactConversionPopup({ buttonId: "home_partnerships_cta", page: "/", section: "parcerias", label: "Entrar em contato" });
+              openContactConversionPopup({ buttonId: "home_parcerias_contato", page: "/", section: "parcerias", label: "Entrar em contato" });
             }}
           >
             {t("Entrar em contato")}

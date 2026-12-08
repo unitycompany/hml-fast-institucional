@@ -33,9 +33,9 @@ export function openContactConversionPopup(source?: ContactConversionSource) {
     // Ponto único de rastreamento de "botão que abre formulário" (cta_click).
     // Quem chama esta função não precisa chamar trackCta — evita evento duplicado.
     trackCta(
-        source?.buttonId || "contact_form",
+        source?.buttonId || "contato_form",
         source?.whatsappUrl || "#form-contato",
-        source?.section || source?.page || window.location.pathname,
+        source?.section || "conteudo",
         source?.label || "",
     );
     window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: source }));

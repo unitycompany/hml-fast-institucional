@@ -246,7 +246,7 @@ export default function LibraryHighlight({
                     className="library-button"
                     href={libraryUrl}
                     onClick={() => trackCta(
-                        "library_" + sectionId,
+                        "biblioteca_destaque_" + sectionId,
                         libraryUrl,
                         "biblioteca",
                         "Ver todos os artigos"
@@ -287,7 +287,7 @@ export default function LibraryHighlight({
                                 className="library-read"
                                 aria-label={`${t("Ler artigo:")} ${post.title}`}
                                 onClick={() => trackCta(
-                                    "library_" + sectionId + "_" + post.slug,
+                                    "biblioteca_destaque_" + sectionId + "_" + post.slug,
                                     href,
                                     "biblioteca-artigos",
                                     post.title

@@ -219,7 +219,7 @@ export default function HeroSection() {
                     className="hero__content-div-button" 
                     variant="solid"
                     aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
-                    onClick={() => openContactConversionPopup({ buttonId: "about_hero_cta", page: "/sobre", section: "hero", label: "Entrar em contato" })}
+                    onClick={() => openContactConversionPopup({ buttonId: "sobre_hero_contato", page: "/sobre", section: "hero", label: "Entrar em contato" })}
                 >
                     {t("Entrar em contato")}
                 </Button>

@@ -206,7 +206,7 @@ export default function ExitIntentPopup() {
     const handleContact = useCallback(() => {
         close();
         // Pequeno delay para o popup fechar antes de abrir o formulário
-        setTimeout(() => openContactConversionPopup({ buttonId: "exit_intent_popup", section: "exit-intent", label: "Falar com especialista" }), 200);
+        setTimeout(() => openContactConversionPopup({ buttonId: "exit_intent_contato", section: "exit-intent", label: "Falar com especialista" }), 200);
     }, [close]);
 
     const handleLojas = useCallback(() => {

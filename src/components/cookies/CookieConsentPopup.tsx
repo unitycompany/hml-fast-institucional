@@ -7,97 +7,14 @@ import Link from "next/link";
 import UiButton from "@/components/ui/Button";
 import { promoteAttributionToLocal } from "@/utils/attribution";
 import { useIdioma } from "@/i18n/useIdioma";
+import { CONSENT_STORAGE_KEY, loadGTM, updateConsent } from "@/utils/gtm";
 
 export type CookieConsentChoice = "accepted" | "rejected";
 
-const GTM_ID = "GTM-M2BPC3G";
-const STORAGE_KEY = "cookie_consent_choice";
+// GTM e Consent Mode ficam em src/utils/gtm.ts (instalado no <head> de todas as páginas pelo layout raiz).
+const STORAGE_KEY = CONSENT_STORAGE_KEY;
 const REJECT_AT_KEY = "cookie_consent_rejected_at";
 const REJECT_TTL_MS = 6 * 30 * 24 * 60 * 60 * 1000; // recusa lembrada por ~6 meses; depois pergunta de novo
-
-// ────────────────────────────────────────────────────────
-// GTM helpers
-// ────────────────────────────────────────────────────────
-
-/** Injeta o GTM apenas uma vez */
-function loadGTM() {
-	if (typeof window === "undefined") return;
-
-	// Evita carregar duas vezes
-	if ((window as unknown as Record<string, unknown>).__gtm_loaded) return;
-	(window as unknown as Record<string, unknown>).__gtm_loaded = true;
-
-	// dataLayer já pode existir (nosso trackClickLink usa)
-	const w = window as unknown as { dataLayer: Record<string, unknown>[] };
-	w.dataLayer = w.dataLayer || [];
-	w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-
-	const script = document.createElement("script");
-	script.async = true;
-	script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-	document.head.appendChild(script);
-
-	// noscript iframe (acessibilidade)
-	const noscript = document.createElement("noscript");
-	const iframe = document.createElement("iframe");
-	iframe.src = `https://www.googletagmanager.com/ns.html?id=${GTM_ID}`;
-	iframe.height = "0";
-	iframe.width = "0";
-	iframe.style.display = "none";
-	iframe.style.visibility = "hidden";
-	noscript.appendChild(iframe);
-	document.body.insertBefore(noscript, document.body.firstChild);
-}
-
-/** Sinaliza ao GTM/GA que o consentimento foi dado */
-function grantConsent() {
-	if (typeof window === "undefined") return;
-	const w = window as unknown as { dataLayer: Record<string, unknown>[] };
-	w.dataLayer = w.dataLayer || [];
-	w.dataLayer.push({
-		event: "consent_update",
-		consent: {
-			ad_storage: "granted",
-			analytics_storage: "granted",
-			ad_user_data: "granted",
-			ad_personalization: "granted",
-		},
-	});
-}
-
-/** Sinaliza ao GTM/GA que o consentimento foi negado */
-function denyConsent() {
-	if (typeof window === "undefined") return;
-	const w = window as unknown as { dataLayer: Record<string, unknown>[] };
-	w.dataLayer = w.dataLayer || [];
-	w.dataLayer.push({
-		event: "consent_update",
-		consent: {
-			ad_storage: "denied",
-			analytics_storage: "denied",
-			ad_user_data: "denied",
-			ad_personalization: "denied",
-		},
-	});
-}
-
-/** Define o consent mode padrão como "denied" (antes do GTM carregar) */
-function setDefaultConsent() {
-	if (typeof window === "undefined") return;
-	const w = window as unknown as { dataLayer: Record<string, unknown>[] };
-	w.dataLayer = w.dataLayer || [];
-	w.dataLayer.push({
-		/* eslint-disable @typescript-eslint/no-explicit-any */
-		event: "consent_default" as any,
-		consent: {
-			ad_storage: "denied",
-			analytics_storage: "denied",
-			ad_user_data: "denied",
-			ad_personalization: "denied",
-			wait_for_update: 500,
-		},
-	});
-}
 
 // ────────────────────────────────────────────────────────
 // Leitura imediata (antes do React montar)
@@ -243,29 +160,20 @@ export default function CookieConsentPopup() {
 		setMounted(true);
 	}, []);
 
-	// Na montagem: se já aceitou → carrega GTM; se ainda não decidiu → mostra popup
+	// Na montagem: o consentimento padrão ("denied") e o GTM de quem já aceitou já foram
+	// tratados no <head> (src/utils/gtm.ts). Aqui só decide se o popup aparece.
 	useEffect(() => {
 		if (!mounted) return;
 
 		const stored = getStoredChoice();
 
 		if (stored === "accepted") {
-			// Já aceitou antes: carrega tudo silenciosamente
-			setDefaultConsent();
-			loadGTM();
-			grantConsent();
+			loadGTM(); // garantia: não faz nada se o <head> já carregou
 			return;
 		}
 
-		if (stored === "rejected") {
-			// Já recusou: só sinaliza deny (não carrega GTM)
-			setDefaultConsent();
-			denyConsent();
-			return;
-		}
+		if (stored === "rejected") return; // recusou: GTM não carrega
 
-		// Nenhuma escolha ainda: define consent padrão como denied e mostra popup
-		setDefaultConsent();
 		setIsOpen(true);
 	}, [mounted]);
 
@@ -307,13 +215,13 @@ export default function CookieConsentPopup() {
 			}
 
 			if (choice === "accepted") {
+				updateConsent("granted"); // antes do gtm.js: as tags já nascem com consentimento
 				loadGTM();
-				grantConsent();
 				// Consentiu: migra a atribuição efêmera (sessionStorage) pra localStorage,
 				// pra valer cross-sessão a partir daqui.
 				promoteAttributionToLocal();
 			} else {
-				denyConsent();
+				updateConsent("denied");
 			}
 
 			setIsOpen(false);

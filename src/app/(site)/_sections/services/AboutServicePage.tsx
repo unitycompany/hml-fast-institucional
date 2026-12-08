@@ -254,7 +254,7 @@ export default function AboutServicePage({
                 <Text as="p" className="about__header-container-description">
                     {description}
                 </Text>
-                <Button variant="solid" aria-label={t("Fale com um especialista da Fast")} onClick={() => openContactConversionPopup({ buttonId: "about_service_specialist", section: "sobre-servico", label: "Fale com um especialista" })}>
+                <Button variant="solid" aria-label={t("Fale com um especialista da Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_sobre_especialista", section: "sobre-servico", label: "Fale com um especialista" })}>
                     {t("Fale com um especialista")}
                 </Button>
             </div>

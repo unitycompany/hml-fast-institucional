@@ -464,7 +464,7 @@ export default function ProductDetailsSection({
             <Text as="h1" className="product__header-title">
                 {title}
             </Text>
-            <Button variant="solid" className="product__header-button" onClick={() => openContactConversionPopup({ buttonId: "product_details_header", section: "detalhes-produto", label: "Entrar em contato" })}>
+            <Button variant="solid" className="product__header-button" onClick={() => openContactConversionPopup({ buttonId: "produto_detalhes_contato", section: "detalhes-produto", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </motion.div>

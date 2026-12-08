@@ -533,7 +533,7 @@ export default function HeroDetailsSection({
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1], delay: 0.5 }}
                 >
-                    <Button variant="solid" className="content__left-texts-button" onClick={() => openContactConversionPopup({ buttonId: "hero_details_cta", section: "hero-detalhes", label: "Entrar em contato" })}>
+                    <Button variant="solid" className="content__left-texts-button" onClick={() => openContactConversionPopup({ buttonId: "produto_hero_contato", section: "hero-detalhes", label: "Entrar em contato" })}>
                         {t("Entrar em contato")}
                     </Button>
                 </motion.div>

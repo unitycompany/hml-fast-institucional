@@ -908,7 +908,7 @@ export default function SearchBar({ onNavigate, autoFocusDesktop = true }: Searc
                       setIsFocused(false);
                       onNavigate?.();
                       openContactConversionPopup({
-                        buttonId: "search_bar_contact",
+                        buttonId: "busca_resultados_contato",
                         page: "search",
                         section: "search-results",
                         label: "Falar conosco",
@@ -939,7 +939,7 @@ export default function SearchBar({ onNavigate, autoFocusDesktop = true }: Searc
                       setIsFocused(false);
                       onNavigate?.();
                       openContactConversionPopup({
-                        buttonId: "search_bar_empty_contact",
+                        buttonId: "busca_sem_resultados_contato",
                         page: "search",
                         section: "search-no-results",
                         label: "Falar conosco",

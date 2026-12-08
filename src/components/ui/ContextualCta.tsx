@@ -4,7 +4,7 @@ import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
 import { useIdioma } from "@/i18n/useIdioma";
 import { LINKS_GRUPO, PAGINA_FRANQUEADO } from "@/components/layout/_data/menuPrincipal";
-import { trackCta } from "@/utils/cta";
+import { slugRastreio, trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 
 type Copy = readonly [string, string];
@@ -352,9 +352,10 @@ export default function ContextualCta({
       <div className="fast-cta-actions">
         {data.actions.filter(a => a.contact || a.href).map(action => {
           const label = pick(action.label);
-          const id = "contextual_" +
-            pathname.replace(/[^a-z0-9]+/gi, "_") +
-            "_" + slot + "_" + action.key;
+          const id = slugRastreio(
+            "cta_contextual_" + (pathname.replace(/^\/+|\/+$/g, "") || "home") +
+            "_" + slot + "_" + action.key,
+          );
 
           if (action.contact) {
             return (

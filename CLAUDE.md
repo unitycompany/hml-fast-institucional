@@ -49,6 +49,14 @@ Artigo novo do blog: acrescentar a tradução em `src/app/(site)/blog/_data/post
 
 ## Rastreamento
 
+- GTM (`GTM-M2BPC3G`): instalado num lugar só, no `<head>` do layout raiz via `src/utils/gtm.ts` — vale para
+  toda página nova automaticamente (pt, /es, /obrigado, 404). Não colar snippet do GTM/gtag em página nenhuma.
+  /admin fica de fora. Consentimento: Consent Mode v2 com padrão "denied"; o gtm.js só baixa depois do aceite.
+- Nomes (detalhes e de-para em `RASTREAMENTO.md`): eventos em snake_case (`cta_click`, `generate_lead`,
+  `newsletter_signup`, `phone_click`); `cta_id`/`cta_local` em português, minúsculo, sem acento,
+  `<área>_<elemento>` (ex.: `home_parcerias_contato`); `cta_local` é a seção, nunca a URL. Todo push no
+  dataLayer passa por `src/utils/cta.ts` — não fazer `dataLayer.push` direto em componente, nem usar
+  eventos reservados do GTM (`gtm.*`).
 - Cliques: `trackCta` (`src/utils/cta.ts`) → evento `cta_click`; abrir site externo com `openWithUtm`.
 - Leads: `submitToWebhook` dispara `generate_lead` (sem dados pessoais no dataLayer).
 - Atribuição: `src/utils/attribution.ts` (last-paid-click, "tudo ou nada" nos links de saída). Não reescrever a URL.

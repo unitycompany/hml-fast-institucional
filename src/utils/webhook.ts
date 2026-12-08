@@ -8,7 +8,7 @@
  */
 
 import { getAttribution, getAttributionContext } from "./attribution";
-import { trackLead } from "./cta";
+import { trackLead, trackPhoneClick } from "./cta";
 
 const WEBHOOK_URL =
   "https://n8n.unitycompany.com.br/webhook/fastsistemas/formularios-dos-sites";
@@ -250,52 +250,13 @@ export interface ClickLinkPayload {
 }
 
 /**
- * Envia um evento de clique em link para o webhook e para o dataLayer (GTM).
- * Usado para rastrear cliques em WhatsApp, telefone e outros links externos.
+ * Clique em link de telefone (tel:) → evento `phone_click` no dataLayer.
+ * Antes era enviado como um `gtm.click` "fabricado" — nome reservado do GTM, que
+ * disparava acionadores de clique com dados inventados. Agora é um evento próprio.
  *
- * O dataLayer.push garante que o Google Ads / GTM enxergue o click_url,
- * click_label e click_type antes do navegador sair da página.
- *
- * @param url    URL clicada (ex: "https://wa.me/5521992882282")
- * @param label  Rótulo descritivo (ex: "WhatsApp - Footer")
- * @param type   Tipo de clique (ex: "whatsapp", "phone", "external")
+ * @param url    URL clicada (ex: "tel:+552199288228")
+ * @param label  Rótulo do link (ex: "Telefone")
  */
-export function trackClickLink(
-  url: string,
-  label: string = "",
-  type: string = "external",
-): void {
-  if (typeof window === "undefined") return;
-
-  const utms = readUtmFromSession();
-  const { iso, br } = nowBrazil();
-  const pageUrl = currentPageUrl();
-
-  // ── 1) dataLayer.push para GTM / Google Ads ──
-  // Dispara como gtm.click (evento nativo do GTM para "Clique no link")
-  // com todas as variáveis built-in populadas para o trigger funcionar.
-  type DataLayerItem = Record<string, unknown>;
-  const dl = ((window as unknown as { dataLayer?: DataLayerItem[] }).dataLayer ??= []);
-
-  // Tenta encontrar o <a> clicado para extrair atributos reais
-  const activeEl = document.activeElement as HTMLElement | null;
-  const anchor = activeEl?.closest?.("a") as HTMLAnchorElement | null;
-
-  dl.push({
-    event: "gtm.click",
-    // Variáveis built-in do GTM (Click URL, Click Element, Click Classes, Click ID, Click Target)
-    "gtm.element": anchor ?? activeEl ?? undefined,
-    "gtm.elementClasses": anchor?.className ?? activeEl?.className ?? "",
-    "gtm.elementId": anchor?.id ?? activeEl?.id ?? "",
-    "gtm.elementTarget": anchor?.target ?? "_blank",
-    "gtm.elementUrl": url,
-    // Variáveis customizadas de Data Layer
-    click_url: url,
-    click_label: label,
-    click_type: type,
-    page_url: pageUrl,
-  });
-
-  // Webhook removido — conversão só deve ser disparada ao preencher formulário.
-  // O dataLayer.push acima já garante que GTM / Google Ads enxerguem o clique.
+export function trackClickLink(url: string, label: string = ""): void {
+  trackPhoneClick(url, label);
 }

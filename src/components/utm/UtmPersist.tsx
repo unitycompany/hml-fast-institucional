@@ -81,7 +81,7 @@ export function openWithUtm(
       });
       return;
     } else if (url.startsWith("tel:")) {
-      trackClickLink(url, cta?.label || "Telefone", "phone");
+      trackClickLink(url, cta?.label || "Telefone");
     }
   } catch {
     // silencioso
@@ -100,7 +100,7 @@ export function openWithUtm(
     trackCta(
       cta?.id || `link_${safeId(url)}`,
       url,
-      cta?.local || window.location.pathname,
+      cta?.local || "conteudo",
       cta?.label || "",
     );
   }
@@ -154,7 +154,7 @@ export default function UtmPersist() {
           return;
         } else if (href.startsWith("tel:")) {
           const label = anchor.textContent?.trim() || anchor.getAttribute("aria-label") || "Telefone";
-          trackClickLink(href, label, "phone");
+          trackClickLink(href, label);
         }
       } catch {
         // silencioso — tracking não deve impedir a navegação

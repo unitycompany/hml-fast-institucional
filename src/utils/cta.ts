@@ -1,10 +1,20 @@
-/* Rastreamento de cliques em botões e links (menu, CTAs, cliques de saída).
-   Gera o evento `cta_click` no dataLayer — crie no GTM um acionador
-   "Evento personalizado = cta_click" e use as variáveis cta_id / cta_url / cta_local.
-   As UTMs não são tocadas aqui: o UtmPersist já repassa a atribuição original
-   sem sobrescrever o que existe no link.
+/* Rastreamento do site → dataLayer (GTM). Todo evento passa por este arquivo.
 
-   Nada de dado pessoal (nome, e-mail, telefone) entra no dataLayer. */
+   PADRÃO DE NOMES (vale para toda página nova)
+   - Eventos: snake_case, nomes do GA4 quando existirem
+       cta_click          clique em botão/link (menu, CTAs, cliques de saída)
+       generate_lead      formulário enviado com sucesso (conversão)
+       newsletter_signup  inscrição na newsletter (não é lead comercial)
+       phone_click        clique em link de telefone (tel:)
+   - cta_id:    em português, minúsculo, sem acento, só a-z 0-9 e "_": <área>_<elemento>[_<detalhe>]
+                ex.: home_parcerias_contato, atacado_hero_site, produto_form_<id>
+   - cta_local: seção onde o clique aconteceu, mesmo formato (ex.: header_menu, hero_atacado).
+                Nunca a URL — a página já vai em page_url.
+   - page_url:  sempre domínio + caminho, sem parâmetros (UTMs/gclid ficam fora).
+   O formato de cta_id/cta_local é garantido aqui (slugRastreio): quem chama só escolhe o nome.
+
+   Nada de dado pessoal (nome, e-mail, telefone digitado) entra no dataLayer.
+   As UTMs não são tocadas aqui: o UtmPersist repassa a atribuição original. */
 
 type DataLayerItem = Record<string, unknown>;
 
@@ -15,6 +25,26 @@ function pushDataLayer(item: DataLayerItem): void {
   } catch {
     // rastreamento nunca pode travar a navegação
   }
+}
+
+/** Formato único de identificador: "Hero Atacado-CTA" → "hero_atacado_cta". */
+export function slugRastreio(valor: string): string {
+  return String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+/** Seção do clique; URL ou vazio viram "conteudo" (a página já vai em page_url). */
+function localRastreio(local: string): string {
+  if (!local || local.startsWith("/") || /^https?:/i.test(local)) return "conteudo";
+  return slugRastreio(local) || "conteudo";
+}
+
+function paginaAtual(): string {
+  return window.location.origin + window.location.pathname;
 }
 
 // Último cta_click enviado: evita evento duplicado quando o componente e o
@@ -52,19 +82,20 @@ export function trackCta(id: string, url: string, local: string, label = ""): vo
 
   pushDataLayer({
     event: "cta_click",
-    cta_id: id,
+    cta_id: slugRastreio(id) || "cta_sem_id",
     cta_url: url,
-    cta_local: local,
+    cta_local: localRastreio(local),
     cta_label: label,
     cta_externo: externo,
-    page_url: window.location.href,
+    page_url: paginaAtual(),
   });
 }
 
 /**
- * Lead confirmado (formulário enviado com sucesso ao webhook).
+ * Lead confirmado (formulário enviado com sucesso).
  * Use no GTM como acionador de conversão "Evento personalizado = generate_lead".
  * Só leva identificadores do formulário/botão — nunca dados pessoais.
+ * `extra`: campos próprios de um formulário (ex.: franquia), sempre além dos padrão.
  */
 export function trackLead(data: {
   form_name: string;
@@ -72,16 +103,18 @@ export function trackLead(data: {
   button_id?: string;
   button_section?: string;
   product_id?: string;
+  extra?: Record<string, string | undefined>;
 }): void {
   if (typeof window === "undefined") return;
   pushDataLayer({
+    ...(data.extra ?? {}),
     event: "generate_lead",
     form_name: data.form_name,
     form_id: data.form_id ?? "",
-    cta_id: data.button_id ?? "",
-    cta_local: data.button_section ?? "",
+    cta_id: data.button_id ? slugRastreio(data.button_id) : "",
+    cta_local: data.button_section ? localRastreio(data.button_section) : "",
     product_id: data.product_id ?? "",
-    page_url: window.location.origin + window.location.pathname,
+    page_url: paginaAtual(),
   });
 }
 
@@ -90,6 +123,18 @@ export function trackNewsletterSignup(): void {
   if (typeof window === "undefined") return;
   pushDataLayer({
     event: "newsletter_signup",
-    page_url: window.location.origin + window.location.pathname,
+    page_url: paginaAtual(),
+  });
+}
+
+/** Clique em telefone (tel:). No GTM: "Evento personalizado = phone_click". */
+export function trackPhoneClick(url: string, label = ""): void {
+  if (typeof window === "undefined") return;
+  pushDataLayer({
+    event: "phone_click",
+    click_url: url,
+    click_label: label,
+    click_type: "phone",
+    page_url: paginaAtual(),
   });
 }

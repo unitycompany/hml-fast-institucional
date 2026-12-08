@@ -391,7 +391,7 @@ export default function HeroAtacadoSection({
                         className="content__left-texts-button"
                         href={contatoHref}
                         data-cta="hero_atacado_cta"
-                        onClick={() => trackCta("hero_atacado_cta", contatoHref, "hero-atacado", t("Entrar em contato"))}
+                        onClick={() => trackCta("atacado_hero_contato", contatoHref, "hero-atacado", t("Entrar em contato"))}
                     >
                         {t("Entrar em contato")}
                     </ButtonLink>
@@ -401,7 +401,7 @@ export default function HeroAtacadoSection({
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cta="hero_atacado_site"
-                        onClick={() => trackCta("hero_atacado_site", SITE_ATACADO_URL, "hero-atacado", t("Acessar site do Atacado"))}
+                        onClick={() => trackCta("atacado_hero_site", SITE_ATACADO_URL, "hero-atacado", t("Acessar site do Atacado"))}
                     >
                         {t("Acessar site do Atacado")}
                     </ButtonLink>

@@ -8,6 +8,7 @@
 import { useState, type FormEvent } from "react";
 import { getAttribution, getAttributionContext } from "@/utils/attribution";
 import { useIdioma } from "@/i18n/useIdioma";
+import { trackLead } from "@/utils/cta";
 import { FRANQUIA_ES } from "../es";
 
 const WEBHOOK_FRANQUIA = "https://n8n.unitycompany.com.br/webhook/formularios-franquia";
@@ -184,16 +185,19 @@ export default function FormularioFranquia({
 
     try {
       await enviar(payload);
-      // Mesmo evento da LP (sem dados pessoais): o GTM usa como conversão.
-      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
-      (w.dataLayer ??= []).push({
-        event: "generate_lead",
+      // generate_lead no formato padrão do site (cta.ts) + os campos da LP de franquias,
+      // que o GTM já usa (sem dados pessoais).
+      trackLead({
         form_name: "Franquia",
-        variante,
-        publico,
-        capital_investimento: campos.capital,
-        estado: campos.estado,
-        utm_source: payload.utm_source,
+        form_id: "franquia",
+        button_section: "formulario_franquia",
+        extra: {
+          variante,
+          publico,
+          capital_investimento: campos.capital,
+          estado: campos.estado,
+          utm_source: typeof payload.utm_source === "string" ? payload.utm_source : "",
+        },
       });
       const destino = new URL(rota("/obrigado/"), window.location.origin);
       for (const [k, v] of Object.entries(attr)) if (v) destino.searchParams.set(k, v);

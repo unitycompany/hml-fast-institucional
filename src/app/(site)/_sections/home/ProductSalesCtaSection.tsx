@@ -134,7 +134,7 @@ export default function ProductSalesCtaSection() {
             variant="solid"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {
-              openContactConversionPopup({ buttonId: "home_product_sales_cta", page: "/", section: "produtos-cta", label: "Entrar em contato" });
+              openContactConversionPopup({ buttonId: "home_produtos_contato", page: "/", section: "produtos-cta", label: "Entrar em contato" });
             }}
           >
             {t("Entrar em contato")}

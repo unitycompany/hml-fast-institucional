@@ -25,7 +25,7 @@ const OPEN_EVENT = "product-popup:open";
 
 export function openProductConversionPopup(product: ProductInfo) {
     // Rastreamento centralizado do botão que abre o formulário de produto.
-    trackCta(`product_form_${product.productId}`, "#form-produto", window.location.pathname, product.productName);
+    trackCta(`produto_form_${product.productId}`, "#form-produto", "produto", product.productName);
     window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: product }));
 }
 
@@ -461,7 +461,7 @@ export default function ProductConversionFormPopup() {
                                 product_name: selectedProduct?.productName ?? "",
                                 product_description: selectedProduct?.productDescription ?? "",
                                 // Origem do botão (mesmo formato do formulário de contato)
-                                button_id: selectedProduct ? `product_form_${selectedProduct.productId}` : "product_form",
+                                button_id: selectedProduct ? `produto_form_${selectedProduct.productId}` : "produto_form",
                                 button_label: selectedProduct?.productName ?? "",
                                 button_page: window.location.pathname,
                                 button_section: "produto",

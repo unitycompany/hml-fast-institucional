@@ -12,6 +12,7 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 import { absoluteUrl, jsonLdOrganization, jsonLdWebSite, SITE_URL } from "@/app/seo";
+import { GTM_HEAD_SCRIPT } from "@/utils/gtm";
 
 const siteUrl = SITE_URL;
 const siteName = "Fast Sistemas Construtivos";
@@ -122,6 +123,12 @@ export default function RootLayout({
     // suppressHydrationWarning: nas páginas /es o lang é trocado no HTML final por scripts/idioma-html.mjs
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager — instalado só aqui, vale para todas as páginas (ver src/utils/gtm.ts) */}
+        <script
+          id="gtm-head"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: GTM_HEAD_SCRIPT }}
+        />
         {/* Developed by Aleph Silva Ramos — Aleph Developer | https://github.com/alephsramosdev */}
         <JsonLd />
         <link rel="icon" href={logoPath} type="image/svg+xml" />
