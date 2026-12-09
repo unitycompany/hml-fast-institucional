@@ -423,6 +423,36 @@ const DADOS: Record<string, Item[]> = {
       ],
     },
   ],
+  "/steel-conecta": [
+    {
+      pergunta: ["O que é a Steel Conecta?", "¿Qué es Steel Conecta?"],
+      resposta: [
+        "É a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco: Steel Frame, Drywall e fachadas.",
+        "Es la red del Grupo Fast que conecta a los clientes con profesionales franquiciados con formación técnica para ejecutar obras y reformas en construcción en seco: Steel Frame, Drywall y fachadas.",
+      ],
+    },
+    {
+      pergunta: ["Os profissionais da Steel Conecta são treinados?", "¿Los profesionales de Steel Conecta están capacitados?"],
+      resposta: [
+        "Sim. Todos passam pela formação do Grupo Fast: mais de 24 módulos na Fast Academy, imersão presencial com montagem real de estruturas, acompanhamento nas primeiras obras e certificação como Steel Conecta Profissional, com reciclagem técnica anual.",
+        "Sí. Todos pasan por la formación del Grupo Fast: más de 24 módulos en Fast Academy, inmersión presencial con montaje real de estructuras, acompañamiento en las primeras obras y certificación como Steel Conecta Profesional, con actualización técnica anual.",
+      ],
+    },
+    {
+      pergunta: ["Que serviços a Steel Conecta faz?", "¿Qué servicios hace Steel Conecta?"],
+      resposta: [
+        "Obras novas e ampliações em Steel Frame, reformas, paredes e divisórias em Drywall, fachadas, consultoria técnica (vistoria e análise de projeto), manutenção de estruturas em Steel Frame e retrofit de edificações.",
+        "Obras nuevas y ampliaciones en Steel Frame, reformas, paredes y divisorias en Drywall, fachadas, consultoría técnica (inspección y análisis de proyecto), mantenimiento de estructuras en Steel Frame y retrofit de edificaciones.",
+      ],
+    },
+    {
+      pergunta: ["Como contratar um profissional Steel Conecta?", "¿Cómo contratar a un profesional Steel Conecta?"],
+      resposta: [
+        "Use o botão Falar sobre minha obra e conte sobre o seu projeto. A equipe Fast entra em contato para entender a obra e conectar você a um profissional da rede.",
+        "Usa el botón Hablar sobre mi obra y cuéntanos sobre tu proyecto. El equipo Fast se pone en contacto para entender la obra y conectarte con un profesional de la red.",
+      ],
+    },
+  ],
   "/forros-removiveis/isopor": [
     {
       pergunta: ["O que é forro de isopor (EPS)?", "¿Qué es el cielorraso de EPS?"],

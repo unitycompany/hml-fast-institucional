@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { SpeakerSimpleSlashIcon } from "@phosphor-icons/react/dist/ssr";
@@ -72,6 +73,7 @@ export default function AcusticaPage() {
           },
         ]}
       />
+      <SistemaExplicado rota="/acustica" />
 <ContextualCta kind="acoustic" slot="after-solutions" />
     <LibraryHighlight topic="acoustic" />
       <AdvantagesServicePage 

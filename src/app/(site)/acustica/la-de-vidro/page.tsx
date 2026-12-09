@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { SpeakerSimpleSlashIcon, FireIcon, ThermometerIcon, DropSlashIcon } from "@phosphor-icons/react/dist/ssr";
@@ -44,6 +45,7 @@ export default function LaDeVidroPage() {
         ]
       }
     />
+    <SistemaExplicado rota="/acustica/la-de-vidro" />
     <Range />
     <LazySection minHeight="500px">
     <LazyProductDetailsSection 

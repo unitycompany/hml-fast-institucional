@@ -1,5 +1,6 @@
 "use client";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { SpeakerSimpleSlashIcon, WaveformIcon, PaintBrushIcon, ChartLineUpIcon } from "@phosphor-icons/react/dist/ssr";
 import Range from "../../_components/Range";
@@ -41,6 +42,7 @@ export default function TratamentoAcusticoPage() {
         }
       ]}
     />
+    <SistemaExplicado rota="/acustica/tratamento-acustico" />
     <Range />
     <LazySection minHeight="500px">
     <LazyProductDetailsSection 

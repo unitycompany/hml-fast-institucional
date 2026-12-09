@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import Range from "../_components/Range";
@@ -61,6 +62,7 @@ export default function SteelFramePage() {
           }
         ]}
       />
+      <SistemaExplicado rota="/steel-frame" />
 <ContextualCta kind="steel" slot="after-solutions" />
     <LibraryHighlight topic="steel" />
       <AdvantagesServicePage 

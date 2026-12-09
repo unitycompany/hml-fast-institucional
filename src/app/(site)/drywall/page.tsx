@@ -2,6 +2,7 @@
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import Range from "../_components/Range";
 import AboutServicePage from "../_sections/services/AboutServicePage";
 import AdvantagesServicePage from "../_sections/services/AdvantagesServicePage";
@@ -61,6 +62,7 @@ export default function DrywallPage() {
           },
         ]}
       />
+      <SistemaExplicado rota="/drywall" />
 <ContextualCta kind="drywall" slot="after-solutions" />
     <LibraryHighlight topic="drywall" />
       <AdvantagesServicePage 

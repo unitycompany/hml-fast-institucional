@@ -2,6 +2,8 @@ import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 
 type Empresa = {
   marca: string;
+  /** Logo oficial da empresa. Sem logo, o nome aparece em destaque no lugar. */
+  logo?: { src: string; largura: number; altura: number };
   titulo: string;
   descricao: string;
   imagem: { src: string; alt: string };
@@ -14,6 +16,7 @@ type Empresa = {
 export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Empresa> = {
   fast: {
     marca: "Fast Sistemas Construtivos",
+    logo: { src: "/logo-fast-sistemas-construtivos-2026.webp", largura: 920, altura: 240 },
     titulo: "Loja de materiais de construção",
     descricao: "A Fast é a loja de materiais de construção do Grupo Fast, especializada em construção a seco. Encontre materiais para construir ou reformar, com atendimento nas lojas e catálogo online.",
     imagem: { src: "/others/loja-da-fast-internamente.webp", alt: "Interior de uma loja Fast Sistemas Construtivos" },
@@ -28,6 +31,7 @@ export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Em
   },
   maxSteel: {
     marca: "Max Steel",
+    logo: { src: "/ecosystem/logo-maxsteel.webp", largura: 896, altura: 293 },
     titulo: "Perfis de aço para construção a seco",
     descricao: "A Max Steel é a indústria de aço leve do Grupo Fast. Fabrica perfis metálicos para os sistemas Drywall e Steel Frame.",
     imagem: { src: "/products/perfil-de-steel-frame.webp", alt: "Perfil metálico para Steel Frame" },
@@ -41,6 +45,7 @@ export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Em
   },
   homes: {
     marca: "Fast Homes & Build",
+    logo: { src: "/ecosystem/logo-fasthomes.webp", largura: 120, altura: 64 },
     titulo: "Projetos e obras em Steel Frame",
     descricao: "A Fast Homes & Build apresenta a frente de projetos e execução do Grupo Fast, que atende de casas e chalés a obras corporativas.",
     imagem: { src: "/houses/casa-steel-frame-modelo-01.webp", alt: "Casa construída com Steel Frame" },
@@ -54,6 +59,7 @@ export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Em
   },
   steelConecta: {
     marca: "Steel Conecta",
+    logo: { src: "/ecosystem/logo-steelconecta-black.webp", largura: 120, altura: 70 },
     titulo: "Mão de obra qualificada para sua obra",
     descricao: "A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco.",
     imagem: { src: "/others/obra-de-steel-frame.webp", alt: "Estrutura em Steel Frame durante uma obra" },
@@ -69,6 +75,7 @@ export const EMPRESAS: Record<"fast" | "maxSteel" | "homes" | "steelConecta", Em
 };
 
 export const EMPRESAS_ES: Record<string, string> = {
+  "Uma empresa do Grupo Fast": "Una empresa del Grupo Fast",
   "Loja de materiais de construção": "Tienda de materiales de construcción",
   "A Fast é a loja de materiais de construção do Grupo Fast, especializada em construção a seco. Encontre materiais para construir ou reformar, com atendimento nas lojas e catálogo online.": "Fast es la tienda de materiales de construcción del Grupo Fast, especializada en construcción en seco. Encuentra materiales para construir o renovar, con atención en tiendas y catálogo en línea.",
   "Interior de uma loja Fast Sistemas Construtivos": "Interior de una tienda Fast Sistemas Construtivos",

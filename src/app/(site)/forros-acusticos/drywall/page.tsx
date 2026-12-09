@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { CurrencyDollarIcon, PaintBrushIcon, ClockIcon, WrenchIcon } from "@phosphor-icons/react/dist/ssr";
@@ -42,6 +43,7 @@ export default function ForrosAcusticosDrywallPage() {
         }
       ]}
     />
+    <SistemaExplicado rota="/forros-acusticos/drywall" />
     <Range />
     <LazySection minHeight="500px">
     <LazyProductDetailsSection 

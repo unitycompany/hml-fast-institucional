@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { PaintBrushIcon, DropSlashIcon, ThermometerIcon, SpeedometerIcon } from "@phosphor-icons/react/dist/ssr";
@@ -42,6 +43,7 @@ export default function SteelFrameFachadasPage() {
         }
       ]}
     />
+    <SistemaExplicado rota="/steel-frame/fachadas" />
     <Range />
     <LazySection minHeight="500px">
     <LazyProductDetailsSection 

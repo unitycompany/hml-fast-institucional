@@ -1,5 +1,6 @@
 "use client";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import SistemaExplicado from "@/components/ui/SistemaExplicado";
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import Range from "@/app/(site)/_components/Range";
@@ -60,6 +61,7 @@ export default function ForrosAcusticosPage() {
           },
         ]}
       />
+      <SistemaExplicado rota="/forros-acusticos" />
 <ContextualCta kind="ceilings" slot="after-solutions" />
     <LibraryHighlight topic="ceilings" />
       <AdvantagesServicePage 

@@ -32,7 +32,7 @@ export const FranquiaLayout = styled.div`
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--color-brand, #c71920);
+    color: var(--color-muted);
   }
 
   & .franquia__title {
@@ -67,8 +67,309 @@ export const FranquiaLayout = styled.div`
   /* ── Perfis ──────────────────────────────── */
   & .franquia__modelos {
     width: 100%;
-    max-width: 760px;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     scroll-margin-top: 96px;
+  }
+
+  /* ── Modelos (Fast Loja x Steel Conecta) ─── */
+  & .modelos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      margin-top: 36px;
+    }
+  }
+
+  & .modelo {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg, #fff);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  /* Faixa de identidade de cada modelo no topo do card */
+  & .modelo--loja {
+    border-top: 4px solid var(--color-brand, #c71920);
+  }
+
+  & .modelo--conecta {
+    border-top: 4px solid var(--btn-grafite, #2e3338);
+  }
+
+  & .modelo__foto {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    background: var(--color-gray-surface, #f0f0f0);
+
+    & > img {
+      object-fit: cover;
+    }
+  }
+
+  & .modelo__logo {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    background: #ffffff;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+
+    & img {
+      display: block;
+      width: auto;
+      height: 48px;
+      object-fit: contain;
+
+      @media (max-width: 640px) {
+        height: 40px;
+      }
+    }
+  }
+
+  & .modelo__corpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+
+    @media (max-width: 640px) {
+      padding: 24px 20px;
+    }
+  }
+
+  & .modelo__tipo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-dark);
+    }
+
+    & span:first-of-type {
+      color: var(--color-dark);
+    }
+  }
+
+  & .modelo__titulo {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+  }
+
+  & .modelo__resumo,
+  & .modelo__para-quem {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  & .modelo__para-quem {
+    padding: 14px 16px;
+    background: var(--color-gray-surface, #f4f5f6);
+    color: var(--color-dark);
+
+    & strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+  }
+
+  & .modelo__numeros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+
+    & li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 12px 16px 0;
+
+      & + li {
+        padding-left: 12px;
+        border-left: 1px solid var(--color-border);
+      }
+    }
+  }
+
+  & .modelo__numero-valor {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  & .modelo__numero-rotulo {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  & .modelo__itens-titulo {
+    margin: 4px 0 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  & .modelo__itens {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      position: relative;
+      padding-left: 18px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 8px;
+        height: 8px;
+        background: var(--color-dark);
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+      }
+    }
+  }
+
+  & .modelo .modelo__acao {
+    margin-top: 12px;
+    text-decoration: none;
+  }
+
+  & .modelo__acao:hover {
+    background: var(--btn-grafite-hover, #1f2327) !important;
+    border-color: var(--btn-grafite-hover, #1f2327) !important;
+    color: #ffffff !important;
+  }
+
+  & .modelo__acao:focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 3px;
+  }
+
+  /* ── Comparativo ─────────────────────────── */
+  & .comparativo {
+    width: 100%;
+    margin-top: 72px;
+
+    @media (max-width: 768px) {
+      margin-top: 56px;
+    }
+  }
+
+  & .comparativo__titulo {
+    margin: 0 0 24px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    text-align: left;
+  }
+
+  & .comparativo__tabela {
+    border-top: 2px solid var(--color-dark);
+  }
+
+  & .comparativo__linha {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+
+    & [role="rowheader"] {
+      font-weight: 600;
+    }
+
+    & [role="cell"] {
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+
+      & [role="rowheader"] {
+        grid-column: 1 / -1;
+      }
+
+      & [role="cell"]::before {
+        content: attr(data-modelo);
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--color-dark);
+      }
+    }
+  }
+
+  & .comparativo__linha--cabecalho {
+    padding: 12px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
 
   & .franquia__modelo-marca {
