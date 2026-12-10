@@ -9,7 +9,8 @@ import { CalendarBlankIcon, ClockIcon, ArrowRightIcon, FunnelIcon, MagnifyingGla
 import Text from "@/components/ui/Text";
 import PublicImage from "@/components/ui/PublicImage";
 import { useSectionMotion } from "@/utils/motion";
-import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync } from "./_data/posts";
+import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync, juntarPosts } from "./_data/posts";
+import { useArtigosDoCms } from "@/components/ConteudoCms";
 import type { BlogPost } from "./_data/posts";
 import { useIdioma } from "@/i18n/useIdioma";
 import { artigoEmEspanhol } from "./_data/posts.es";
@@ -482,8 +483,11 @@ export default function BlogPage() {
     });
   }, []);
 
+  // artigos publicados no CMS FAST entram junto com os do código
+  const artigosCms = useArtigosDoCms();
   const isSearching = searchQuery.trim().length > 0;
-  const postsVisiveis = useMemo(() => allPosts.map(traduzir), [allPosts, emEspanhol]); // eslint-disable-line react-hooks/exhaustive-deps
+  const postsVisiveis = useMemo(() => juntarPosts(allPosts, artigosCms).map(traduzir), [allPosts, artigosCms, emEspanhol]); // eslint-disable-line react-hooks/exhaustive-deps
+  const categoriasVisiveis = useMemo(() => [...new Set([...categories, ...artigosCms.map((p) => p.category)])], [categories, artigosCms]);
   const destaque = traduzir(featuredPost);
 
   const filteredPosts = useMemo(() => {
@@ -587,7 +591,7 @@ export default function BlogPage() {
         >
           {t("Todos")}
         </FilterButton>
-        {categories.map((cat) => (
+        {categoriasVisiveis.map((cat) => (
           <FilterButton
             key={cat}
             $active={activeCategory === cat}

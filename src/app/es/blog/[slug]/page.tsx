@@ -1,18 +1,19 @@
 import { absoluteUrl, jsonLdArticle, jsonLdBreadcrumbList, jsonLdWebPage } from "@/app/seo";
 import { migalhasDaRota } from "@/app/_seo/breadcrumbs";
-import { getAllPosts, getPostBySlug } from "@/app/(site)/blog/_data/posts";
+import { postPeloSlug, todosOsPosts } from "@/app/(site)/blog/_data/posts";
 import { artigoEmEspanhol } from "@/app/(site)/blog/_data/posts.es";
 import BlogArticleClient from "@/app/(site)/blog/[slug]/BlogArticleClient";
 
 // Artigo em espanhol: mesmo slug do português. O conteúdo traduzido vem de _data/posts.es.ts
 // (o BlogArticleClient troca pelo texto em espanhol quando está em /es).
-export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+// Artigo do CMS FAST sem tradução aparece em português (o CMS guarda só o português).
+export async function generateStaticParams() {
+  return (await todosOsPosts()).map((post) => ({ slug: post.slug }));
 }
 
 export default async function BlogArticleEsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const original = getPostBySlug(slug);
+  const original = await postPeloSlug(slug);
 
   if (!original) {
     return (

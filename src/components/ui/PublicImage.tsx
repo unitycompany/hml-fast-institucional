@@ -24,6 +24,30 @@ export default function PublicImage({
   alt,
   ...props
 }: Props & { decoding?: "async" | "sync" | "auto" }) {
+  // Foto do CMS FAST (endereço completo): vai direto, sem o otimizador da publicação.
+  if (/^https?:\/\//.test(src)) {
+    const { priority: _prioridade, placeholder: _espaco, ...resto } = props as Record<string, unknown>;
+    void _prioridade; void _espaco;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={typeof alt === "string" ? alt : ""}
+        loading={loading}
+        decoding={decoding}
+        width={fill ? undefined : width}
+        height={fill ? undefined : height}
+        onClick={lightbox ? () => openLightbox(src, typeof alt === "string" ? alt : undefined) : undefined}
+        {...(resto as React.ImgHTMLAttributes<HTMLImageElement>)}
+        style={{
+          ...(fill ? { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } : {}),
+          ...(lightbox ? { cursor: "zoom-in" } : {}),
+          ...(props.style as React.CSSProperties),
+        }}
+      />
+    );
+  }
+
   // Default responsive sizes when not provided
   const defaultSizes = fill
     ? "(max-width: 768px) 100vw, 50vw"

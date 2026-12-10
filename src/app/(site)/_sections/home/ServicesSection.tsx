@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
+import { useConteudo } from "@/components/ConteudoCms";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
@@ -85,43 +86,8 @@ export default function ServicesSection() {
   const sectionMotion = useSectionMotion();
   const swiperRef = useRef<SwiperType | null>(null);
 
-  const services = [
-    {
-      id: "steel-frame",
-      title: "Steel Frame",
-      description: "A evolução da obra. Construa até 4x mais rápido com estruturas de aço leve, sem desperdício e com alta resistência.",
-      image: "/others/cenario-de-steel-frame-fast-sistemas-construtivos.webp",
-      href: "/steel-frame/"
-    },
-    {
-      id: "drywall",
-      title: "Drywall",
-      description: "Paredes e forros com acabamento liso e perfeito. A solução ideal para reformar ou dividir ambientes com pouca sujeira.",
-      image: "/others/cenario-com-uso-de-drywall-fast-sistemas-construtivos.webp",
-      href: "/drywall/"
-    },
-    {
-      id: "forros-acusticos",
-      title: "Forros Acústicos",
-      description: "Design sofisticado que elimina o eco e o barulho. Une beleza e silêncio para escritórios, lojas e ambientes modernos.",
-      image: "/others/cenario-com-uso-de-forros-acusticos-fast-sistemas-construtivos.webp",
-      href: "/forros-acusticos/"
-    },
-    {
-      id: "acustica",
-      title: "Acústica",
-      description: "Sua casa fresca e silenciosa. O 'recheio' indispensável da parede para bloquear temperaturas extremas e ruídos externos.",
-      image: "/others/tratamento-acustico-fast-sistemas-construtivos.webp",
-      href: "/acustica/"
-    },
-    {
-      id: "forros-removiveis",
-      title: "Forros Removíveis",
-      description: "Praticidade total. Fáceis de instalar, limpar e dar manutenção. O melhor custo-benefício para comércios e áreas de serviço.",
-      image: "/others/cenario-com-uso-de-forros-removiveis-fast-sistemas-construtivos.webp",
-      href: "/forros-removiveis/"
-    },
-  ]
+  // Serviços: lista "Serviços" do CMS FAST (padrão em src/content/editavel.ts)
+  const services = useConteudo().servicos;
 
   return <ServicesSectionContainer aria-label={t("Nossos serviços")} {...sectionMotion}>
     <div className="bg" aria-hidden="true"></div>

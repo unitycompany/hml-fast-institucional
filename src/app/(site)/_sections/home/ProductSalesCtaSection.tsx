@@ -4,6 +4,7 @@ import PublicImage from "@/components/ui/PublicImage";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
+import { useConteudo } from "@/components/ConteudoCms";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 import { openWithUtm } from "@/components/utm/UtmPersist";
 import { motion } from "framer-motion";
@@ -108,11 +109,12 @@ export default function ProductSalesCtaSection() {
   const { t } = useIdioma();
   const sectionMotion = useSectionMotion();
   const microHover = useMicroHover();
+  const c = useConteudo().loja;
 
   return <ProductSalesContainer aria-label={t("Chamada para ação - Compre produtos")} role="region" {...sectionMotion}>
     <PublicImage
       className="bg-image"
-      src="/others/loja-da-fast-internamente.webp"
+      src={c.foto.url}
       alt=""
       fill
       loading="lazy"
@@ -120,10 +122,10 @@ export default function ProductSalesCtaSection() {
     />
     <div className="content">
       <Text as="h2" className="content__title" id="cta-title">
-        {t("Tudo que você precisa a um clique de distância")}
+        {t(c.titulo)}
       </Text>
       <Text as="p" className="content__description">
-        {t("Do parafuso ao Glasroc. Monte seu carrinho online e finalize o pedido direto no WhatsApp com nossos consultores. É mais rápido, seguro e sem erro técnico.")}
+        {t(c.texto)}
       </Text>
       <div className="content__container" role="group" aria-label={t("Ações disponíveis")}>
         <motion.div {...microHover} style={{ display: "inline-flex" }}>
@@ -137,7 +139,7 @@ export default function ProductSalesCtaSection() {
               openContactConversionPopup({ buttonId: "home_produtos_contato", page: "/", section: "produtos-cta", label: "Entrar em contato" });
             }}
           >
-            {t("Entrar em contato")}
+            {t(c.botao_contato)}
           </Button>
         </motion.div>
         <motion.div {...microHover} style={{ display: "inline-flex" }}>
@@ -147,9 +149,9 @@ export default function ProductSalesCtaSection() {
             className="content__button-shop"
             variant="outline"
             aria-label={t("Acessar loja online da Fast Sistemas Construtivos")}
-            onClick={() => openWithUtm('https://shop.fastsistemasconstrutivos.com.br', '_blank')}
+            onClick={() => openWithUtm(c.link_loja, '_blank')}
           >
-            {t("Loja online")}
+            {t(c.botao_loja)}
           </Button>
         </motion.div>
       </div>

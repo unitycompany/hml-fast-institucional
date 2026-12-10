@@ -8,8 +8,7 @@ import "swiper/css";
 import PublicImage from "@/components/ui/PublicImage";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
-import { useState, useEffect } from "react";
-import { fetchSiteClients, type SiteClient } from "@/app/(site)/_data/siteDataService";
+import { useConteudo } from "@/components/ConteudoCms";
 
 const ClientsContainer = styled(motion.section)`
   width: 100%;
@@ -83,29 +82,18 @@ const Carousel = styled.div`
   }
 `
 
-const FALLBACK_CLIENTS: SiteClient[] = [
-  { id: 0, name: "Maracanã", logoUrl: "/brands/maracana.webp", active: true },
-  { id: 1, name: "McDonald's", logoUrl: "/brands/mcdonald.svg", active: true },
-  { id: 2, name: "Olimpíadas Rio 2016", logoUrl: "/brands/olimpiadas.svg", active: true },
-  { id: 3, name: "Localiza", logoUrl: "/brands/localiza.svg", active: true },
-  { id: 4, name: "Smart Fit", logoUrl: "/brands/smartfit.svg", active: true },
-  { id: 5, name: "SESC", logoUrl: "/brands/sesc.svg", active: true },
-  { id: 6, name: "Torra Torra", logoUrl: "/brands/torra.webp", active: true },
-];
+// Clientes: lista "Clientes" do CMS FAST (padrão em src/content/editavel.ts)
 
 export default function ClientsSection() {
   const { t } = useIdioma();
   const sectionMotion = useSectionMotion();
-  const [clients, setClients] = useState<SiteClient[]>(FALLBACK_CLIENTS);
-
-  useEffect(() => {
-    fetchSiteClients().then((db) => { if (db.length) setClients(db); });
-  }, []);
+  const conteudo = useConteudo();
+  const clients = conteudo.logosClientes.map((c, i) => ({ id: i, name: c.nome, logoUrl: c.logo }));
 
   return <ClientsContainer aria-label={t("Nossos clientes")} {...sectionMotion}>
     <header className="texts">
       <Text as="h2" className="texts__title" id="clients-title">
-        {t("Quem exige prazo e qualidade, escolhe a Fast.")}
+        {t(conteudo.clientes.titulo)}
       </Text>
     </header>
     <Carousel role="region" aria-labelledby="clients-title">

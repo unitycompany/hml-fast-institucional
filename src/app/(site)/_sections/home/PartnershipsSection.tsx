@@ -9,8 +9,7 @@ import { brandAsset } from "@/utils/publicAssets";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 import { motion } from "framer-motion";
 import { useMicroHover, useSectionMotion } from "@/utils/motion";
-import { useState, useEffect } from "react";
-import { fetchSitePartners } from "@/app/(site)/_data/siteDataService";
+import { useConteudo } from "@/components/ConteudoCms";
 
 /* ── Data ──────────────────────────────────────────────── */
 
@@ -20,17 +19,7 @@ interface PartnerItem {
   desc: string;
 }
 
-const FALLBACK_PARTNERS: PartnerItem[] = [
-  { file: "adfors.svg", name: "Adfors", desc: "Marca Saint-Gobain de telas e malhas de fibra de vidro para reforço de fachadas EIFS/ETICS." },
-  { file: "brasilit.svg", name: "Brasilit", desc: "Marca Saint-Gobain líder em telhas de fibrocimento, caixas d'água e placas cimentícias." },
-  { file: "ruffino.webp", name: "Ruffino", desc: "Fabricante brasileira especializada em pisos vinílicos, laminados e rodapés de alta qualidade." },
-  { file: "ecophon.svg", name: "Ecophon", desc: "Marca Saint-Gobain especialista em forros acústicos para escolas, escritórios e hospitais." },
-  { file: "isover.svg", name: "Isover", desc: "Marca Saint-Gobain líder mundial em lã de vidro para isolamento térmico e acústico." },
-  { file: "placo.svg", name: "Placo", desc: "Marca Saint-Gobain nº 1 mundial em sistemas Drywall: chapas de gesso, paredes e forros." },
-  { file: "quartzolit.svg", name: "Quartzolit", desc: "Marca Saint-Gobain especialista em argamassas colantes, rejuntes e impermeabilizantes." },
-  { file: "tekbond.webp", name: "Tekbond", desc: "Fabricante brasileira de adesivos, selantes, espumas PU e soluções de fixação." },
-  { file: "saint-gobain.webp", name: "Saint-Gobain", desc: "Grupo francês fundado em 1665, líder mundial em materiais de construção." },
-];
+// Marcas: lista "Marcas parceiras" do CMS FAST (padrão em src/content/editavel.ts)
 
 /* ── Styles ─────────────────────────────────────────────── */
 
@@ -278,13 +267,9 @@ export default function PartnershipsSection() {
   const { t } = useIdioma();
   const sectionMotion = useSectionMotion();
   const microHover = useMicroHover();
-  const [partners, setPartners] = useState<PartnerItem[]>(FALLBACK_PARTNERS);
-
-  useEffect(() => {
-    fetchSitePartners().then((db) => {
-      if (db.length) setPartners(db.map((p) => ({ file: p.file, name: p.name, desc: p.desc })));
-    });
-  }, []);
+  const conteudo = useConteudo();
+  const c = conteudo.parceiros;
+  const partners: PartnerItem[] = conteudo.marcas.map((m) => ({ file: m.logo, name: m.nome, desc: m.descricao }));
 
   /** Resolve logo path: full paths (/brands/...) are used directly, short filenames go through brandAsset() */
   const resolveLogoSrc = (file: string) =>
@@ -294,27 +279,27 @@ export default function PartnershipsSection() {
     <Container aria-label={t("Nossas parcerias")} {...sectionMotion}>
       <article className="texts">
         <Text as="h2" className="texts__title" id="partnerships-title">
-          {t("A Força das Melhores Marcas na Sua Obra")}
+          {t(c.titulo)}
         </Text>
         <Text as="p" className="texts__description">
-          {t("Para entregar a melhor solução, nos unimos aos melhores. Do Drywall Placo às soluções Quartzolit, trazemos a tecnologia dos líderes mundiais para garantir segurança técnica e performance em projetos de qualquer porte")}
+          {t(c.texto)}
         </Text>
         <ul className="texts__list" aria-label={t("Nossos segmentos")}>
           <li className="texts__list-item">
             <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t("Steel Frame e Light Steel Frame")}
+            {t(c.segmento1)}
           </li>
           <li className="texts__list-item">
             <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t("Drywall e Forros Modulares")}
+            {t(c.segmento2)}
           </li>
           <li className="texts__list-item">
             <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t("Isolamento Térmico e Acústico")}
+            {t(c.segmento3)}
           </li>
           <li className="texts__list-item">
             <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t("Fachadas (Siding e Cimentícia)")}
+            {t(c.segmento4)}
           </li>
         </ul>
         <motion.div {...microHover} style={{ display: "inline-flex" }}>

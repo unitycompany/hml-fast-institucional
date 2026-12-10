@@ -7,9 +7,9 @@ import type { Swiper as SwiperClass } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import Link from "next/link";
-import { fetchSiteBanners, type SiteBanner } from "@/app/(site)/_data/siteDataService";
+import { useConteudo } from "@/components/ConteudoCms";
 
 const HeroContainer = styled.section`
   /* Banner de ponta a ponta: sai do container central e ocupa a largura da tela, sem cantos arredondados */
@@ -140,29 +140,7 @@ const HeroContainer = styled.section`
   }
 `
 
-const FALLBACK_BANNERS: SiteBanner[] = [
-  {
-    id: 0,
-    image: "/banners/banner-03-desktop.webp",
-    imageMobile: "/banners/banner-03-mobile.webp",
-    alt: "Entre em contato com a Fast Sistemas Construtivos",
-    redirectUrl: "/sobre"
-  },
-  {
-    id: 1,
-    image: "/banners/banner-02-desktop.webp",
-    imageMobile: "/banners/banner-02-mobile.webp",
-    alt: "Soluções em Acústica para ambientes residenciais e comerciais",
-    redirectUrl: "/atacado"
-  },
-  {
-    id: 2,
-    image: "/banners/banner-01-desktop.webp",
-    imageMobile: "/banners/banner-01-mobile.webp",
-    alt: "Drywall, Acústica e Steel Frame — Fast Sistemas Construtivos",
-    redirectUrl: "https://shop.fastsistemasconstrutivos.com.br"
-  }
-];
+// Banners: lista "Banners da home" do CMS FAST; o padrão (artes do código) fica em src/content/editavel.ts.
 
 // Em /es, os banners com texto na arte usam a versão traduzida em /banners/es/ (mesmo nome de arquivo).
 // O banco pode ainda trazer o caminho antigo em .png: os banners locais existem em .webp (bem mais leves).
@@ -177,11 +155,7 @@ function imagemDoIdioma(src: string, idioma: string): string {
 export default function HeroSection() {
   const { t, rota, idioma } = useIdioma();
   const swiperRef = useRef<SwiperClass | null>(null);
-  const [banners, setBanners] = useState<SiteBanner[]>(FALLBACK_BANNERS);
-
-  useEffect(() => {
-    fetchSiteBanners().then((db) => { if (db.length) setBanners(db); });
-  }, []);
+  const { banners } = useConteudo();
 
   return <HeroContainer aria-label={t("Banner principal")} role="region">
     <Swiper

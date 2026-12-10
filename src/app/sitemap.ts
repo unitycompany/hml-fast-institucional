@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/app/seo";
-import { getAllPosts } from "@/app/(site)/blog/_data/posts";
+import { todosOsPosts } from "@/app/(site)/blog/_data/posts";
 import { ROTAS_ES } from "@/i18n/idioma";
 
 export const dynamic = "force-static";
@@ -78,11 +78,11 @@ const routes: Array<{ path: string; priority?: number; changeFrequency?: Metadat
   { path: "/politicas/lgpd", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
   // artigos: mesmo slug em /blog e /es/blog, com hreflang recíproco
-  const artigos: MetadataRoute.Sitemap = getAllPosts().flatMap((post) => {
+  const artigos: MetadataRoute.Sitemap = (await todosOsPosts()).flatMap((post) => {
     const url = `${siteUrl}/blog/${post.slug}/`;
     const urlEs = `${siteUrl}/es/blog/${post.slug}/`;
     const alternates = { languages: { "pt-BR": url, es: urlEs, "x-default": url } };
