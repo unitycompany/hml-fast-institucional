@@ -1162,6 +1162,37 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .app-shell .carrossel-mobile__seta--next { right: -22px; }
 }
 
+/* Contador do carrossel (<CarrosselMobile mostrarContagem>): "1 de 41" + barra de progresso, só no celular */
+.app-shell .carrossel-mobile__contagem { display: none; }
+@media (max-width: 768px) {
+    .app-shell .carrossel-mobile__contagem {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 28px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--color-muted);
+        white-space: nowrap;
+
+        & strong { font-weight: 600; color: var(--color-dark); }
+    }
+    .app-shell .carrossel-mobile__progresso {
+        position: relative;
+        flex: 1;
+        height: 2px;
+        background: var(--color-border);
+        overflow: hidden;
+
+        & > span {
+            position: absolute;
+            inset: 0 auto 0 0;
+            background: var(--btn-grafite, #2E3338);
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    }
+}
+
 /* Carrossel também no PC (<CarrosselMobile tambemNoPc>): vários cards por vez, com setas */
 @media (min-width: 769px) {
     .app-shell .carrossel-sempre > .carrossel-mobile {

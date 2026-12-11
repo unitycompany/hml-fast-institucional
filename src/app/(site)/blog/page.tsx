@@ -600,7 +600,11 @@ export default function BlogPage() {
           <FilterButton
             key={cat}
             $active={activeCategory === cat}
-            onClick={() => setActiveCategory(activeCategory === cat ? null : cat)}
+            onClick={(e) => {
+              setActiveCategory(activeCategory === cat ? null : cat);
+              // no celular a linha de filtros rola até o escolhido
+              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            }}
             aria-pressed={activeCategory === cat}
           >
             {t(cat)}
@@ -616,7 +620,7 @@ export default function BlogPage() {
           </Text>
         </div>
       )}
-      {filteredPosts.length > 0 && <ListaDePosts><Grid ariaLabel={t("Artigos")}>
+      {filteredPosts.length > 0 && <ListaDePosts><Grid key={`${activeCategory ?? "todos"}-${searchQuery}`} ariaLabel={t("Artigos")} mostrarContagem>
         {filteredPosts.map((post) => (
           <Link key={post.slug} href={rota(`/blog/${post.slug}`)} hrefLang={langDe(post)} style={{ textDecoration: "none" }}>
             <Card {...sectionMotion}>

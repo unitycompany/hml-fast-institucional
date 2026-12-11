@@ -5,7 +5,7 @@
    No PC as setas somem e o container segue o grid/flex da seção (className).
    Estilos em src/app/globals.css (bloco "CARROSSEL NO CELULAR"). */
 
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIdioma } from "@/i18n/useIdioma";
 
@@ -15,6 +15,7 @@ export default function CarrosselMobile({
     as: Tag = "div",
     ariaLabel,
     tambemNoPc = false,
+    mostrarContagem = false,
     style,
 }: {
     className?: string;
@@ -25,9 +26,27 @@ export default function CarrosselMobile({
     ariaLabel?: string;
     /** true: também é carrossel no PC (vários cards por vez, com setas) */
     tambemNoPc?: boolean;
+    /** true: mostra "1 de 41" e uma barra de progresso abaixo (no celular) */
+    mostrarContagem?: boolean;
 }) {
     const { t } = useIdioma();
     const trilho = useRef<HTMLDivElement & HTMLUListElement & HTMLOListElement>(null);
+    const total = Children.count(children);
+    const [atual, setAtual] = useState(0);
+
+    // posição atual = card mais à esquerda visível; recalcula ao rolar e quando a lista muda (filtros)
+    useEffect(() => {
+        const el = trilho.current;
+        if (!el || !mostrarContagem) return;
+        const medir = () => {
+            const primeiro = el.firstElementChild as HTMLElement | null;
+            const passo = primeiro ? primeiro.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth;
+            setAtual(Math.min(total - 1, Math.max(0, Math.round(el.scrollLeft / (passo || 1)))));
+        };
+        medir();
+        el.addEventListener("scroll", medir, { passive: true });
+        return () => el.removeEventListener("scroll", medir);
+    }, [mostrarContagem, total]);
 
     const mover = (dir: 1 | -1) => {
         const el = trilho.current;
@@ -39,7 +58,7 @@ export default function CarrosselMobile({
         else el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
     };
 
-    return (
+    const carrossel = (
         <div className={`carrossel-mobile-wrap${tambemNoPc ? " carrossel-sempre" : ""}`}>
             <Tag ref={trilho} className={`${className ?? ""} carrossel-mobile`.trim()} style={style} aria-label={ariaLabel}>
                 {children}
@@ -51,5 +70,21 @@ export default function CarrosselMobile({
                 <ArrowRightIcon aria-hidden="true" />
             </button>
         </div>
+    );
+
+    if (!mostrarContagem || total < 2) return carrossel;
+
+    return (
+        <>
+            {carrossel}
+            <div className="carrossel-mobile__contagem">
+                <span aria-live="polite">
+                    <strong>{atual + 1}</strong> {t("de")} {total}
+                </span>
+                <span className="carrossel-mobile__progresso" aria-hidden="true">
+                    <span style={{ width: `${((atual + 1) / total) * 100}%` }} />
+                </span>
+            </div>
+        </>
     );
 }

@@ -129,6 +129,7 @@ export const SECOES_ES: Record<string, string> = {
   "Serviço anterior": "Servicio anterior",
   "Próximo serviço": "Servicio siguiente",
   "Item anterior": "Elemento anterior",
+  "de": "de",
   "Próximo item": "Elemento siguiente",
   "Primeiro serviço": "Primer servicio",
   "Último serviço": "Último servicio",
