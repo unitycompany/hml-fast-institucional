@@ -51,7 +51,7 @@ export const SOBRE_ES: Dicionario = {
   "Steel Conecta: Conectando Quem Constrói a Quem Precisa.": "Steel Conecta: conectando a quien construye con quien lo necesita.",
   "Nem toda franquia começa com uma loja. A Steel Conecta liga profissionais que querem empreender na construção leve, com formação e suporte da Fast, aos clientes que precisam de mão de obra qualificada para construir com o padrão que sua obra exige.": "No toda franquicia empieza con una tienda. Steel Conecta une a profesionales que quieren emprender en la construcción liviana, con formación y soporte de Fast, con los clientes que necesitan mano de obra calificada para construir con el estándar que su obra exige.",
   "Nossa trajetória": "Nuestra trayectoria",
-  "Há mais de 25 anos transformando inovação em construção": "Más de 25 años transformando innovación en construcción",
+  "Há mais de 26 anos transformando inovação em construção": "Más de 26 años transformando innovación en construcción",
   "Com tecnologia, engenharia e solidez, a Fast impulsiona a evolução da construção leve no Brasil.": "Con tecnología, ingeniería y solidez, Fast impulsa la evolución de la construcción liviana en Brasil.",
   "Imagem do marco:": "Imagen del hito:",
   "Etapa": "Etapa",

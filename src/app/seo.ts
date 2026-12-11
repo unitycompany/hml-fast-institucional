@@ -19,7 +19,7 @@ export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const SITE_NAME = "Fast Sistemas Construtivos";
 export const DEFAULT_TITLE = "Fast Sistemas Construtivos | Inovação na Construção";
 export const DEFAULT_DESCRIPTION =
-  "Mais de 25 anos de experiência em construção. Especialistas em Drywall, Acústica e Steel Frame. Fast Sistemas Construtivos é a maior rede de lojas do Brasil.";
+  "Mais de 26 anos de experiência em construção. Especialistas em Drywall, Acústica e Steel Frame. Fast Sistemas Construtivos é a maior rede de lojas do Brasil.";
 
 export const SITE_LOGO_PATH = "/logo-fast-sistemas-construtivos-2026.png";
 

@@ -189,7 +189,7 @@ const BLOG_POSTS: BlogPost[] = [
       { type: "heading", text: "Conte com a Fast", level: 2 },
       {
         type: "paragraph",
-        text: "Com mais de 25 anos de mercado e a maior rede de lojas especializadas do Brasil, a Fast Sistemas Construtivos oferece todo o portfólio de produtos e assistência técnica para seu projeto em Drywall. Entre em contato e solicite um orçamento.",
+        text: "Com mais de 26 anos de mercado e a maior rede de lojas especializadas do Brasil, a Fast Sistemas Construtivos oferece todo o portfólio de produtos e assistência técnica para seu projeto em Drywall. Entre em contato e solicite um orçamento.",
       },
     ],
   },

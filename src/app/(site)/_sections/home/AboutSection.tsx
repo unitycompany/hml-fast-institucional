@@ -178,7 +178,7 @@ export default function AboutSection() {
                 },
             }}
         >
-            <SwiperSlide aria-label={t("Taxa de recorrência: 31%")}>
+            <SwiperSlide aria-label={`${t(c.numero1)} ${t(c.texto1)}`}>
                 <Text as="p" className="number" aria-hidden="true">
                     {t(c.numero1)}
                 </Text>
@@ -186,7 +186,7 @@ export default function AboutSection() {
                     {t(c.texto1)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Anos de experiência: mais de 25")}>
+            <SwiperSlide aria-label={`${t(c.numero2)} ${t(c.texto2)}`}>
                 <Text as="p" className="number" aria-hidden="true">
                     {t(c.numero2)}
                 </Text>
@@ -194,7 +194,7 @@ export default function AboutSection() {
                     {t(c.texto2)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Clientes atendidos: mais de 1 milhão")}>
+            <SwiperSlide aria-label={`${t(c.numero3)} ${t(c.texto3)}`}>
                 <Text as="p" className="number" aria-hidden="true">
                     {t(c.numero3)}
                 </Text>
@@ -202,7 +202,7 @@ export default function AboutSection() {
                     {t(c.texto3)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Taxa de satisfação: 96%")}>
+            <SwiperSlide aria-label={`${t(c.numero4)} ${t(c.texto4)}`}>
                 <Text as="p" className="number" aria-hidden="true">
                     {t(c.numero4)}
                 </Text>

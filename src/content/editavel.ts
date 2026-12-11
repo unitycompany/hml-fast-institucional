@@ -110,14 +110,14 @@ export const CAMPOS: { version: 1; sections: Secao[] } = {
     {
       key: "sobre", label: "Sobre a Fast", help: "Texto, foto da fachada e números da seção \"Sobre\" da home.",
       fields: [
-        texto("titulo", "Título", "Há mais de 20 anos transformando a construção no Brasil", { max: 120 }),
+        texto("titulo", "Título", "Há mais de 26 anos transformando a construção no Brasil", { max: 120 }),
         paragrafo("texto", "Texto", "Do aço ao acabamento: integramos toda a cadeia produtiva em um só lugar. A segurança de uma gigante com a agilidade que a sua obra precisa.", { max: 400 }),
         foto("foto", "Foto da fachada (computador)", "/others/fachada-loja-fast-desktop.webp", "Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica"),
         foto("foto_mobile", "Foto da fachada (celular)", "/others/fachada-loja-fast-mobile.webp", "Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica"),
         texto("numero1", "Número 1", "+ 1.5 Mi", { max: 20 }), texto("texto1", "Número 1: texto", "M² de placas distribuídos todo mês", { max: 80 }),
         texto("numero2", "Número 2", "+ 20.000", { max: 20 }), texto("texto2", "Número 2: texto", "Pedidos entregues por ano", { max: 80 }),
         texto("numero3", "Número 3", "+ 45", { max: 20 }), texto("texto3", "Número 3: texto", "Unidades em todo o Brasil", { max: 80 }),
-        texto("numero4", "Número 4", "+ 20 anos", { max: 20 }), texto("texto4", "Número 4: texto", "De história e liderança de mercado", { max: 80 }),
+        texto("numero4", "Número 4", "+26 anos", { max: 20 }), texto("texto4", "Número 4: texto", "De história e liderança de mercado", { max: 80 }),
       ],
     },
     {

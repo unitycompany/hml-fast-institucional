@@ -113,8 +113,8 @@ export const FRANQUIA_ES: Dicionario = {
   "Oferecemos cursos, treinamentos e suporte completo para os franqueados Fast.":
     "Ofrecemos cursos, capacitaciones y soporte completo para los franquiciados Fast.",
   "A maior rede de Steel Frame e Drywall do Brasil": "La mayor red de Steel Frame y Drywall de Brasil",
-  "No competitivo setor da construção civil, a Fast se destaca com mais de 25 anos de expertise, oferecendo um modelo de negócio inovador que permite um rápido retorno sobre o investimento.":
-    "En el competitivo sector de la construcción civil, Fast se destaca con más de 25 años de experiencia y ofrece un modelo de negocio innovador que permite un rápido retorno de la inversión.",
+  "No competitivo setor da construção civil, a Fast se destaca com mais de 26 anos de expertise, oferecendo um modelo de negócio inovador que permite um rápido retorno sobre o investimento.":
+    "En el competitivo sector de la construcción civil, Fast se destaca con más de 26 años de experiencia y ofrece un modelo de negocio innovador que permite un rápido retorno de la inversión.",
   "Como distribuidores das maiores fábricas do Brasil, garantimos um volume significativo de vendas de placas de Drywall.":
     "Como distribuidores de las mayores fábricas de Brasil, garantizamos un volumen significativo de ventas de placas de drywall.",
   "franquias em operação no Brasil": "franquicias en operación en Brasil",
@@ -187,8 +187,8 @@ export const FRANQUIA_ES: Dicionario = {
   "Depoimento do franqueado de": "Testimonio del franquiciado de",
   "Credibilidade": "Credibilidad",
   "Por que a rede é levada a sério": "Por qué la red se toma en serio",
-  "Somos a 1ª Franqueadora de Steel Frame e Drywall do Brasil associada à ABF, a Associação Brasileira de Franchising. Com 25 anos de expertise, a Fast desenvolveu uma metodologia de trabalho baseada nos 4 pilares do sucesso do empreendedor, em que o empresário tem todo o apoio e o treinamento necessário para ter um negócio sólido.":
-    "Somos la 1.ª franquiciadora de Steel Frame y Drywall de Brasil asociada a la ABF, la Asociación Brasileña de Franchising. Con 25 años de experiencia, Fast desarrolló una metodología de trabajo basada en los 4 pilares del éxito del emprendedor, en la que el empresario tiene todo el apoyo y la capacitación necesarios para tener un negocio sólido.",
+  "Somos a 1ª Franqueadora de Steel Frame e Drywall do Brasil associada à ABF, a Associação Brasileira de Franchising. Com mais de 26 anos de expertise, a Fast desenvolveu uma metodologia de trabalho baseada nos 4 pilares do sucesso do empreendedor, em que o empresário tem todo o apoio e o treinamento necessário para ter um negócio sólido.":
+    "Somos la 1.ª franquiciadora de Steel Frame y Drywall de Brasil asociada a la ABF, la Asociación Brasileña de Franchising. Con más de 26 años de experiencia, Fast desarrolló una metodología de trabajo basada en los 4 pilares del éxito del emprendedor, en la que el empresario tiene todo el apoyo y la capacitación necesarios para tener un negocio sólido.",
   "Homenagem da Saint-Gobain pelo nosso significativo desempenho de compras":
     "Homenaje de Saint-Gobain por nuestro significativo desempeño de compras",
   "É com grande orgulho que recebemos uma homenagem da Saint-Gobain, reconhecendo nosso desempenho no mercado e nossas soluções inovadoras voltadas para construções leves e sustentáveis. Esta parceria tem sido fundamental na oferta de produtos de alta qualidade, e esse reconhecimento reafirma o nosso compromisso com a excelência e o futuro da construção.":

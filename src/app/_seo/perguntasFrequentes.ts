@@ -453,6 +453,114 @@ const DADOS: Record<string, Item[]> = {
       ],
     },
   ],
+  "/fast-sistemas-construtivos": [
+    {
+      pergunta: ["O que a Fast Sistemas Construtivos vende?", "¿Qué vende Fast Sistemas Construtivos?"],
+      resposta: [
+        "Materiais para construção a seco: Drywall, Steel Frame, isolamento acústico e térmico, forros acústicos e removíveis, além de acabamentos como pisos vinílicos, esquadrias de PVC e produtos Quartzolit.",
+        "Materiales para construcción en seco: Drywall, Steel Frame, aislamiento acústico y térmico, cielorrasos acústicos y desmontables, además de acabados como pisos vinílicos, aberturas de PVC y productos Quartzolit.",
+      ],
+    },
+    {
+      pergunta: ["Onde ficam as lojas Fast?", "¿Dónde están las tiendas Fast?"],
+      resposta: [
+        "São mais de 45 unidades em 16 estados. Na página Nossas Lojas você encontra endereço, horário e contato de cada uma.",
+        "Son más de 45 unidades en 16 estados de Brasil. En la página Nuestras Tiendas encontrarás dirección, horario y contacto de cada una.",
+      ],
+    },
+    {
+      pergunta: ["Posso comprar pela internet?", "¿Puedo comprar por internet?"],
+      resposta: [
+        "Sim. A loja online da Fast reúne o catálogo para você comprar sem ir até uma loja.",
+        "Sí. La tienda en línea de Fast reúne el catálogo para que compres sin ir a una tienda.",
+      ],
+    },
+    {
+      pergunta: ["A Fast vende no atacado?", "¿Fast vende al por mayor?"],
+      resposta: [
+        "Sim. O Fast Atacado atende compras em grande volume, com condições especiais para construtoras e revendas.",
+        "Sí. Fast Mayorista atiende compras en gran volumen, con condiciones especiales para constructoras y revendedores.",
+      ],
+    },
+    {
+      pergunta: ["Como saber quanto material comprar?", "¿Cómo saber cuánto material comprar?"],
+      resposta: [
+        "Use a Calculadora Fast: ela estima a quantidade de material de drywall, steel frame, forros e acústica para a sua obra.",
+        "Usa la Calculadora Fast: estima la cantidad de material de drywall, steel frame, cielorrasos y acústica para tu obra.",
+      ],
+    },
+  ],
+  "/max-steel": [
+    {
+      pergunta: ["O que a Max Steel fabrica?", "¿Qué fabrica Max Steel?"],
+      resposta: [
+        "Perfis de aço para os sistemas Drywall e Steel Frame. É a indústria de aço leve do Grupo Fast e a primeira fábrica de perfis para Steel Frame e Drywall do Rio de Janeiro.",
+        "Perfiles de acero para los sistemas Drywall y Steel Frame. Es la industria de acero liviano del Grupo Fast y la primera fábrica de perfiles para Steel Frame y Drywall de Río de Janeiro.",
+      ],
+    },
+    {
+      pergunta: ["Onde fica a fábrica da Max Steel?", "¿Dónde está la fábrica de Max Steel?"],
+      resposta: ["Em Japeri, no estado do Rio de Janeiro.", "En Japeri, en el estado de Río de Janeiro, Brasil."],
+    },
+    {
+      pergunta: ["Que aço a Max Steel usa?", "¿Qué acero usa Max Steel?"],
+      resposta: [
+        "Aço 100% nacional, fornecido pela CSN e pela ArcelorMittal. Cada lote chega com o certificado da usina e o ensaio técnico.",
+        "Acero 100% brasileño, suministrado por CSN y ArcelorMittal. Cada lote llega con el certificado de la acería y el ensayo técnico.",
+      ],
+    },
+    {
+      pergunta: ["A Max Steel faz cálculo estrutural?", "¿Max Steel hace cálculo estructural?"],
+      resposta: [
+        "Sim, para Steel Frame. Basta enviar o projeto de arquitetura pelo site da Max Steel.",
+        "Sí, para Steel Frame. Basta enviar el proyecto de arquitectura a través del sitio de Max Steel.",
+      ],
+    },
+    {
+      pergunta: ["Onde comprar perfis para Drywall e Steel Frame?", "¿Dónde comprar perfiles para Drywall y Steel Frame?"],
+      resposta: [
+        "Peça um orçamento no site da Max Steel ou procure uma das lojas Fast, que vendem perfis para Drywall e Steel Frame.",
+        "Pide un presupuesto en el sitio de Max Steel o busca una de las tiendas Fast, que venden perfiles para Drywall y Steel Frame.",
+      ],
+    },
+  ],
+  "/fast-homes-build": [
+    {
+      pergunta: ["Como funciona a compra de uma casa em Steel Frame?", "¿Cómo funciona la compra de una casa en Steel Frame?"],
+      resposta: [
+        "Você escolhe um modelo pronto do catálogo ou traz o seu projeto. Depois são alinhadas as necessidades, as condições de pagamento e os prazos, e a obra segue com acompanhamento especializado.",
+        "Eliges un modelo listo del catálogo o traes tu proyecto. Luego se definen las necesidades, las condiciones de pago y los plazos, y la obra sigue con acompañamiento especializado.",
+      ],
+    },
+    {
+      pergunta: ["Quanto tempo leva para a casa ficar pronta?", "¿Cuánto tiempo tarda la casa en estar lista?"],
+      resposta: [
+        "O prazo médio é de até 150 dias, da fundação à finalização. Pode variar conforme o porte do projeto e as condições da obra.",
+        "El plazo promedio es de hasta 150 días, desde la fundación hasta la terminación. Puede variar según el tamaño del proyecto y las condiciones de la obra.",
+      ],
+    },
+    {
+      pergunta: ["Já tenho um projeto. A Fast Homes consegue adaptar?", "Ya tengo un proyecto. ¿Fast Homes puede adaptarlo?"],
+      resposta: [
+        "Sim. A equipe técnica adapta o projeto para Steel Frame mantendo o conceito arquitetônico original.",
+        "Sí. El equipo técnico adapta el proyecto a Steel Frame manteniendo el concepto arquitectónico original.",
+      ],
+    },
+    {
+      pergunta: ["Quais as vantagens de uma casa em Steel Frame?", "¿Cuáles son las ventajas de una casa en Steel Frame?"],
+      resposta: [
+        "Obra mais rápida, limpa e previsível, com menos desperdício, melhor eficiência térmica e padrão construtivo controlado.",
+        "Obra más rápida, limpia y previsible, con menos desperdicio, mejor eficiencia térmica y un estándar constructivo controlado.",
+      ],
+    },
+    {
+      pergunta: ["O Grupo Fast faz obras corporativas?", "¿El Grupo Fast hace obras corporativas?"],
+      resposta: [
+        "Sim, pela Fast Obras, que fornece material completo ou material com mão de obra para obras comerciais e corporativas.",
+        "Sí, a través de Fast Obras, que suministra material completo o material con mano de obra para obras comerciales y corporativas.",
+      ],
+    },
+  ],
   "/forros-removiveis/isopor": [
     {
       pergunta: ["O que é forro de isopor (EPS)?", "¿Qué es el cielorraso de EPS?"],

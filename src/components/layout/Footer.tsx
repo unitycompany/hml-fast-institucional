@@ -1406,7 +1406,7 @@ export default function Footer() {
                         Somos a 1° Franqueadora de Drywall e Steel Frame do Brasil associada à ABF
                     </Text>
                     <Text as="p" className="franchising__description">
-                        Com equipe altamente qualificada e mais de 25 anos de experiência, a Fast desenvolveu uma metodologia de trabalho de sucesso.
+                        Com equipe altamente qualificada e mais de 26 anos de experiência, a Fast desenvolveu uma metodologia de trabalho de sucesso.
                     </Text>
                     <Button className="franchising__button" variant="solid" aria-label="Saiba mais sobre ser um franqueado Fast">
                         Ser franqueado

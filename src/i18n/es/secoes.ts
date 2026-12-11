@@ -27,7 +27,7 @@ export const SECOES_ES: Record<string, string> = {
 
   // Home: sobre
   "Sobre a Fast Sistemas Construtivos": "Sobre Fast Sistemas Construtivos",
-  "Há mais de 20 anos transformando a construção no Brasil": "Más de 20 años transformando la construcción en Brasil",
+  "Há mais de 26 anos transformando a construção no Brasil": "Más de 26 años transformando la construcción en Brasil",
   "Do aço ao acabamento: integramos toda a cadeia produtiva em um só lugar. A segurança de uma gigante com a agilidade que a sua obra precisa.":
     "Del acero a la terminación: integramos toda la cadena productiva en un solo lugar. La seguridad de un gigante con la agilidad que tu obra necesita.",
   "Equipe da Fast Sistemas Construtivos trabalhando em uma obra de construção a seco":
@@ -41,15 +41,11 @@ export const SECOES_ES: Record<string, string> = {
   "Estatísticas da empresa": "Estadísticas de la empresa",
   "Estatística anterior": "Estadística anterior",
   "Próxima estatística": "Estadística siguiente",
-  "Taxa de recorrência: 31%": "Tasa de recurrencia: 31%",
-  "Anos de experiência: mais de 25": "Años de experiencia: más de 25",
-  "Clientes atendidos: mais de 1 milhão": "Clientes atendidos: más de 1 millón",
-  "Taxa de satisfação: 96%": "Tasa de satisfacción: 96%",
   "+ 1.5 Mi": "+ 1.5 M",
   "M² de placas distribuídos todo mês": "M² de placas distribuidos cada mes",
   "Pedidos entregues por ano": "Pedidos entregados por año",
   "Unidades em todo o Brasil": "Unidades en todo Brasil",
-  "+ 20 anos": "+ 20 años",
+  "+26 anos": "+26 años",
   "De história e liderança de mercado": "De historia y liderazgo en el mercado",
 
   // Home: clientes
