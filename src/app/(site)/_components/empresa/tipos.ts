@@ -6,6 +6,19 @@ import type { ComponentType } from "react";
 
 export type Icone = ComponentType<{ "aria-hidden"?: boolean | "true" | "false"; weight?: "fill" | "regular" }>;
 
+/** Logo oficial de empresa (arquivo em /public). Quando existe, aparece no lugar do ícone e do nome. */
+export type Logo = { src: string; largura: number; altura: number };
+
+/* Logos oficiais já presentes no projeto. EcoFrame e LogExpress ainda não têm arquivo. */
+export const LOGOS = {
+  fast: { src: "/logo-fast-sistemas-construtivos-2026.webp", largura: 460, altura: 120 },
+  maxSteel: { src: "/ecosystem/logo-maxsteel.webp", largura: 896, altura: 293 },
+  steelConecta: { src: "/ecosystem/logo-steelconecta-black.webp", largura: 120, altura: 70 },
+  fastHomes: { src: "/ecosystem/logo-fasthomes.webp", largura: 120, altura: 64 },
+  fastObras: { src: "/ecosystem/logo-fastobras.webp", largura: 120, altura: 65 },
+  saintGobain: { src: "/brands/saint-gobain.webp", largura: 738, altura: 313 },
+} satisfies Record<string, Logo>;
+
 export type Imagem = { src: string; alt: string; /** "contain" para foto de produto em fundo neutro */ ajuste?: "cover" | "contain" };
 
 export type Acao = {
@@ -37,16 +50,18 @@ export type Secao =
       rotulo: string;
       titulo: string;
       intro?: string;
-      itens: { icon: Icone; titulo: string; texto: string; href?: string; linkLabel?: string }[];
+      itens: { icon: Icone; logo?: Logo; titulo: string; texto: string; href?: string; linkLabel?: string }[];
     }
   /** Faixa grafite com etapas numeradas */
   | {
       tipo: "etapas";
       id?: string;
+      /** Sem a numeração 01, 02… (quando os itens não são uma sequência, ex.: empresas) */
+      semNumeros?: boolean;
       rotulo: string;
       titulo: string;
       intro?: string;
-      itens: { icon: Icone; titulo: string; texto: string }[];
+      itens: { icon: Icone; logo?: Logo; titulo: string; texto: string }[];
     }
   /** Texto + imagem lado a lado, com lista e botão opcionais */
   | {

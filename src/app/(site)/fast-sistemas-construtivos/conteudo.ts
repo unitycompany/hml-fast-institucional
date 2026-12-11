@@ -14,7 +14,7 @@ import {
   TruckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { LINKS_GRUPO, PAGINA_FRANQUIA_FAST_LOJA } from "@/components/layout/_data/menuPrincipal";
-import type { ConteudoEmpresa } from "../_components/empresa/tipos";
+import { LOGOS, type ConteudoEmpresa } from "../_components/empresa/tipos";
 
 /* Fontes: página Sobre (45 unidades em 16 estados, 26 anos, 2 milhões de clientes, fábrica própria),
    páginas de produto do site, Steel Conecta (Log Express) e páginas de serviço (atacado, fidelidade, calculadora). */
@@ -173,14 +173,15 @@ export const FAST_SISTEMAS: ConteudoEmpresa = {
     },
     {
       tipo: "etapas",
+      semNumeros: true,
       rotulo: "Ecossistema Fast",
       titulo: "Por trás da loja, o maior ecossistema de construção a seco do Brasil",
       intro: "A loja é a porta de entrada. Fábrica, logística, mão de obra e projetos de casas fazem parte do mesmo grupo.",
       itens: [
-        { icon: FactoryIcon, titulo: "Max Steel", texto: "Fábrica própria de perfis para Drywall e Steel Frame, 100% normatizados e com aço nacional." },
+        { icon: FactoryIcon, logo: LOGOS.maxSteel, titulo: "Max Steel", texto: "Fábrica própria de perfis para Drywall e Steel Frame, 100% normatizados e com aço nacional." },
         { icon: TruckIcon, titulo: "Fast Log Express", texto: "Logística do grupo, que leva o material até a obra." },
-        { icon: HardHatIcon, titulo: "Steel Conecta", texto: "Rede de profissionais formados e certificados pela Fast para executar a obra." },
-        { icon: HouseLineIcon, titulo: "Fast Homes", texto: "Casas e chalés em Steel Frame, de modelos prontos a projetos personalizados." },
+        { icon: HardHatIcon, logo: LOGOS.steelConecta, titulo: "Steel Conecta", texto: "Rede de profissionais formados e certificados pela Fast para executar a obra." },
+        { icon: HouseLineIcon, logo: LOGOS.fastHomes, titulo: "Fast Homes", texto: "Casas e chalés em Steel Frame, de modelos prontos a projetos personalizados." },
       ],
     },
     {

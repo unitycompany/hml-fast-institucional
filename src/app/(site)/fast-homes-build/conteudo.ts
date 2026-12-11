@@ -15,7 +15,7 @@ import {
   ThermometerIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
-import type { ConteudoEmpresa } from "../_components/empresa/tipos";
+import { LOGOS, type ConteudoEmpresa } from "../_components/empresa/tipos";
 
 /* Fontes: site fasthomes.com.br (home, /sobre, /casas, /projetos-personalizados: modelos, jornada em 5 etapas,
    até 150 dias, até 4× mais rápido, 150+ casas, 98% de satisfação, 10 anos de garantia, perguntas frequentes)
@@ -122,11 +122,11 @@ export const FAST_HOMES: ConteudoEmpresa = {
       titulo: "Uma casa feita com o ecossistema Fast",
       intro: "A Fast Homes conta com as empresas do Grupo Fast e com parceiros como a Saint-Gobain, do material à mão de obra.",
       itens: [
-        { icon: StorefrontIcon, titulo: "Fast Sistemas Construtivos", texto: "Materiais para construção a seco, de perfis e placas a isolamento e acabamentos.", href: "/fast-sistemas-construtivos", linkLabel: "Conhecer a Fast" },
-        { icon: FactoryIcon, titulo: "Max Steel", texto: "Fábrica de perfis de aço do grupo, com aço nacional.", href: "/max-steel", linkLabel: "Conhecer a Max Steel" },
+        { icon: StorefrontIcon, logo: LOGOS.fast, titulo: "Fast Sistemas Construtivos", texto: "Materiais para construção a seco, de perfis e placas a isolamento e acabamentos.", href: "/fast-sistemas-construtivos", linkLabel: "Conhecer a Fast" },
+        { icon: FactoryIcon, logo: LOGOS.maxSteel, titulo: "Max Steel", texto: "Fábrica de perfis de aço do grupo, com aço nacional.", href: "/max-steel", linkLabel: "Conhecer a Max Steel" },
         { icon: WindowsLogoIcon, titulo: "EcoFrame", texto: "Esquadrias para fechar a casa com conforto térmico e acústico.", href: LINKS_GRUPO.ecoFrame, linkLabel: "Conhecer a EcoFrame" },
-        { icon: HardHatIcon, titulo: "Steel Conecta", texto: "Rede de profissionais formados e certificados pela Fast.", href: "/steel-conecta", linkLabel: "Conhecer a Steel Conecta" },
-        { icon: BuildingsIcon, titulo: "Saint-Gobain", texto: "Uma das parceiras da Fast Homes." },
+        { icon: HardHatIcon, logo: LOGOS.steelConecta, titulo: "Steel Conecta", texto: "Rede de profissionais formados e certificados pela Fast.", href: "/steel-conecta", linkLabel: "Conhecer a Steel Conecta" },
+        { icon: BuildingsIcon, logo: LOGOS.saintGobain, titulo: "Saint-Gobain", texto: "Uma das parceiras da Fast Homes." },
       ],
     },
     {

@@ -11,7 +11,7 @@ import { ehExterno } from "@/components/layout/_data/menuPrincipal";
 import type { Dicionario } from "@/i18n/es";
 import { useIdioma } from "@/i18n/useIdioma";
 import { trackCta } from "@/utils/cta";
-import type { Acao, ConteudoEmpresa, Imagem, Secao } from "./tipos";
+import type { Acao, ConteudoEmpresa, Icone as TipoIcone, Imagem, Logo, Secao } from "./tipos";
 
 /* Página completa de uma empresa do Grupo Fast. Mesma linguagem visual da página Steel Conecta
    (topo com garantias, números, cards, faixa grafite, chamada final cinza e perguntas frequentes). */
@@ -264,6 +264,35 @@ const Pagina = styled.div`
     & h3 { font-size: 19px; }
   }
 
+  /* ── Logo oficial no lugar do ícone ── */
+  & .em__logo {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    margin-bottom: 6px;
+
+    & img { display: block; width: auto; height: 100%; max-width: 200px; object-fit: contain; object-position: left center; }
+  }
+
+  /* Na faixa grafite o logo vai sobre uma plaquinha branca (canto chanfrado, como os botões) */
+  & .em__logo--placa {
+    align-self: start;
+    height: 72px;
+    padding: 12px 18px;
+    background: #ffffff;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  & .em__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   /* ── Faixa grafite ── */
   & .em__faixa {
     margin-top: clamp(64px, 8vw, 112px);
@@ -455,6 +484,26 @@ function Foto({ ctx, imagem, classe, sizes }: { ctx: Ctx; imagem: Imagem; classe
   );
 }
 
+/* Logo oficial (com o nome como texto alternativo) ou, sem logo, o ícone + nome. */
+function MarcaItem({ ctx, logo, icon: Icone, titulo, placa }: { ctx: Ctx; logo?: Logo; icon: TipoIcone; titulo: string; placa?: boolean }) {
+  if (!logo) {
+    return (
+      <>
+        <Icone aria-hidden="true" />
+        <h3>{ctx.t(titulo)}</h3>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className={`em__logo${placa ? " em__logo--placa" : ""}`}>
+        <PublicImage src={logo.src} alt={ctx.t(titulo)} width={logo.largura} height={logo.altura} sizes="200px" />
+      </div>
+      <h3 className="em__sr">{ctx.t(titulo)}</h3>
+    </>
+  );
+}
+
 const slug = (texto: string) =>
   texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
@@ -523,10 +572,9 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
         <section className="em__largura em__secao" id={secao.id} aria-labelledby={idTitulo}>
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
           <div className="em__icones">
-            {secao.itens.map(({ icon: Icone, titulo, texto, href, linkLabel }) => (
+            {secao.itens.map(({ icon, logo, titulo, texto, href, linkLabel }) => (
               <article className="em__icone" key={titulo}>
-                <Icone aria-hidden="true" />
-                <h3>{t(titulo)}</h3>
+                <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} />
                 <p className="em__texto-muted">{t(texto)}</p>
                 {href && (
                   <div className="em__card-acao">
@@ -546,11 +594,10 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
           <div className="em__largura">
             <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
             <ol className="em__etapas">
-              {secao.itens.map(({ icon: Icone, titulo, texto }, i) => (
+              {secao.itens.map(({ icon, logo, titulo, texto }, i) => (
                 <li key={titulo}>
-                  <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>
-                  <Icone aria-hidden="true" />
-                  <h3>{t(titulo)}</h3>
+                  {!secao.semNumeros && <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>}
+                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} placa />
                   <p>{t(texto)}</p>
                 </li>
               ))}
