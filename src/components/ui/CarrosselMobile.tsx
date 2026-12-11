@@ -5,7 +5,7 @@
    No PC as setas somem e o container segue o grid/flex da seção (className).
    Estilos em src/app/globals.css (bloco "CARROSSEL NO CELULAR"). */
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIdioma } from "@/i18n/useIdioma";
 
@@ -15,17 +15,19 @@ export default function CarrosselMobile({
     as: Tag = "div",
     ariaLabel,
     tambemNoPc = false,
+    style,
 }: {
     className?: string;
+    style?: CSSProperties;
     children: ReactNode;
-    /** "ul" quando os itens são <li> */
-    as?: "div" | "ul";
+    /** "ul"/"ol" quando os itens são <li> */
+    as?: "div" | "ul" | "ol";
     ariaLabel?: string;
     /** true: também é carrossel no PC (vários cards por vez, com setas) */
     tambemNoPc?: boolean;
 }) {
     const { t } = useIdioma();
-    const trilho = useRef<HTMLDivElement & HTMLUListElement>(null);
+    const trilho = useRef<HTMLDivElement & HTMLUListElement & HTMLOListElement>(null);
 
     const mover = (dir: 1 | -1) => {
         const el = trilho.current;
@@ -39,7 +41,7 @@ export default function CarrosselMobile({
 
     return (
         <div className={`carrossel-mobile-wrap${tambemNoPc ? " carrossel-sempre" : ""}`}>
-            <Tag ref={trilho} className={`${className ?? ""} carrossel-mobile`.trim()} aria-label={ariaLabel}>
+            <Tag ref={trilho} className={`${className ?? ""} carrossel-mobile`.trim()} style={style} aria-label={ariaLabel}>
                 {children}
             </Tag>
             <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--prev" aria-label={t("Item anterior")} onClick={() => mover(-1)}>

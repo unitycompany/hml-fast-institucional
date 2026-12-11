@@ -5,6 +5,7 @@ import styled from "@emotion/styled";
 import { SealCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/Button";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
+import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import PublicImage from "@/components/ui/PublicImage";
 import { openWithUtm } from "@/components/utm/UtmPersist";
 import { ehExterno } from "@/components/layout/_data/menuPrincipal";
@@ -524,7 +525,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
       corpo = (
         <section className="em__largura em__secao" id={secao.id} aria-labelledby={idTitulo}>
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
-          <div className="em__cards" style={{ ["--colunas" as string]: secao.colunas ?? 3 }}>
+          <CarrosselMobile className="em__cards" style={{ ["--colunas" as string]: secao.colunas ?? 3 }}>
             {secao.itens.map((item) => (
               <article className="em__card" key={item.titulo}>
                 {item.imagem && (
@@ -546,7 +547,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
                 </div>
               </article>
             ))}
-          </div>
+          </CarrosselMobile>
           {secao.links && (
             <div className="em__links">
               {secao.links.map((l) => (
@@ -567,7 +568,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
       corpo = (
         <section className="em__largura em__secao" id={secao.id} aria-labelledby={idTitulo}>
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
-          <div className="em__icones">
+          <CarrosselMobile className="em__icones">
             {secao.itens.map(({ icon, logo, titulo, texto, href, linkLabel }) => (
               <article className="em__icone" key={titulo}>
                 <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} />
@@ -579,7 +580,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
                 )}
               </article>
             ))}
-          </div>
+          </CarrosselMobile>
         </section>
       );
       break;
@@ -589,7 +590,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
         <section className="em__faixa" id={secao.id} aria-labelledby={idTitulo}>
           <div className="em__largura">
             <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
-            <ol className="em__etapas">
+            <CarrosselMobile as="ol" className="em__etapas">
               {secao.itens.map(({ icon, logo, titulo, texto }, i) => (
                 <li key={titulo}>
                   {!secao.semNumeros && <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>}
@@ -597,7 +598,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
                   <p>{t(texto)}</p>
                 </li>
               ))}
-            </ol>
+            </CarrosselMobile>
           </div>
         </section>
       );
