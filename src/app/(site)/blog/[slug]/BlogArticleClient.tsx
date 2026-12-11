@@ -1,6 +1,7 @@
 "use client";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { trackCta } from "@/utils/cta";
+import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 
 import { Fragment, useRef, useState, useCallback, useEffect } from "react";
 import styled from "@emotion/styled";
@@ -244,6 +245,7 @@ const Paragraph = styled.p`
 
 const Heading = styled.div`
   & h2 {
+    scroll-margin-top: 110px;
     font-family: var(--font-display);
     font-size: 28px;
     font-weight: 600;
@@ -374,6 +376,41 @@ const ContentImage = styled.figure`
     text-align: center;
     padding: 12px 0 0;
   }
+`;
+
+/* Tabela do artigo: rola na horizontal no celular, sem quebrar o layout. */
+const ContentTable = styled.div`
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+
+  & table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 150%;
+    color: var(--color-fg);
+  }
+
+  & th,
+  & td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  & th {
+    font-weight: 600;
+    color: var(--color-dark);
+    background: var(--color-gray-surface, #F4F5F7);
+  }
+
+  & tbody tr:last-of-type td { border-bottom: 0; }
+  & strong { font-weight: 600; color: var(--color-dark); }
+  & a { color: inherit; text-decoration: underline; }
 `;
 
 const ContentDivider = styled.hr`
@@ -529,6 +566,199 @@ const CopiedToast = styled(motion.span)`
   }
 `;
 
+/* Corpo do artigo: índice à esquerda, texto no meio (760px) e apoio à direita.
+   Abaixo de 1200px as laterais somem; o índice aparece recolhido abaixo do resumo. */
+const ArticleBody = styled.div`
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+
+  & > .coluna { width: 100%; max-width: 760px; min-width: 0; }
+  & .lateral { display: none; }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: 200px minmax(0, 760px) 280px;
+    justify-content: center;
+    align-items: start;
+    column-gap: 48px;
+
+    & .lateral { display: block; align-self: stretch; }
+    & .indice-compacto { display: none; }
+  }
+
+  & .indice, & .apoio {
+    position: sticky;
+    top: 110px;
+  }
+
+  & .lateral__rotulo.lateral__rotulo--marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    & .logo-fast { width: 18px; height: auto; flex-shrink: 0; }
+  }
+
+  & .lateral__rotulo {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  & .indice ol {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  /* marcador vermelho que desliza até o item da seção que está na tela */
+  & .indice__marcador {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 2px;
+    background: var(--color-red, #E30613);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  & .indice a {
+    display: block;
+    padding: 6px 0 6px 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover { color: var(--color-dark); }
+    &.ativo { color: var(--color-dark); transform: translateX(3px); }
+
+    /* texto curto: no máximo 2 linhas (o título completo aparece ao passar o mouse) */
+    & .indice__texto {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  & .indice-compacto {
+    width: 100%;
+    margin: 0 0 32px;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-body);
+
+    & summary {
+      padding: 14px 0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+    }
+    & ol { margin: 0 0 14px; padding-left: 20px; }
+    & li { padding: 5px 0; font-size: 15px; line-height: 1.45; }
+    & a { color: var(--color-dark); }
+  }
+
+  & .apoio { display: flex; flex-direction: column; gap: 32px; }
+
+  & .apoio__contato {
+    position: relative;
+    padding: 24px 22px 22px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--btn-grafite, #2E3338);
+    font-family: var(--font-body);
+
+    & .lateral__rotulo { margin-bottom: 10px; }
+    & strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      color: var(--color-dark);
+    }
+    & p { margin: 10px 0 20px; font-size: 14px; line-height: 1.6; color: var(--color-muted); }
+    & .botao {
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 10px;
+      justify-content: center;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+  }
+
+  & .apoio__relacionados ul { list-style: none; margin: 0; padding: 0; }
+  & .apoio__relacionados li + li { border-top: 1px solid var(--color-border); }
+
+  & .relacionado {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .relacionado__titulo { text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  & .relacionado__capa {
+    position: relative;
+    display: block;
+    width: 76px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-gray-surface);
+
+    & img { object-fit: cover; }
+  }
+
+  & .relacionado__texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+  & .relacionado__categoria {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  & .relacionado__titulo {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-dark);
+  }
+`;
+
 /* Faixa da loja no fim do artigo: conteúdo na mesma coluna do texto (760px, centralizada);
    o fundo cinza continua de ponta a ponta (::before do .fast-cta-fullwidth). */
 const ArticleColumn = styled.div`
@@ -540,7 +770,7 @@ const ArticleColumn = styled.div`
 const ArticleSummaryCard = styled.section`
   width: 100%;
   max-width: 760px;
-  margin: 0 auto 48px;
+  margin: 0 auto 40px;
   padding: clamp(var(--space-4), 4vw, var(--space-6));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -789,6 +1019,34 @@ const RelatedCard = styled.article`
 
 /* ── Content Renderer ───────────────────────────────────── */
 
+/* Índice do artigo: versão curta do título da seção.
+   Tira o começo de pergunta ("Qual é o", "Como fazer a", "Por que"...) e o "?" final,
+   e põe a primeira letra em maiúscula. Se sobrar pouco, mantém o título original. */
+const INICIOS_DE_PERGUNTA = [
+  /^(qual|quais) (é|são|e|o|a|os|as)( o| a| os| as)?\s+/i,
+  /^(cu[aá]l|cu[aá]les) (es|son)( el| la| los| las)?\s+/i,
+  /^(como|cómo) (fazer|hacer)( o| a| os| as| el| la| los| las)?\s+/i,
+  /^(por que|por qué|para que|quando|cuándo|onde|dónde)( o| a| os| as| el| la| los| las)?\s+/i,
+  /^(o que|qué)\s+/i,
+];
+/* Títulos de bloco fixo do fim do artigo viram só o nome do bloco */
+const BLOCOS_FIXOS: [RegExp, string][] = [
+  [/^perguntas frequentes\b/i, "Perguntas frequentes"],
+  [/^preguntas frecuentes\b/i, "Preguntas frecuentes"],
+  [/^passo a passo\b/i, "Passo a passo"],
+  [/^paso a paso\b/i, "Paso a paso"],
+];
+function encurtarTitulo(titulo: string) {
+  let curto = titulo.trim().replace(/[?¿]/g, "").trim();
+  for (const [padrao, nome] of BLOCOS_FIXOS) if (padrao.test(curto)) return nome;
+  for (const inicio of INICIOS_DE_PERGUNTA) {
+    const semInicio = curto.replace(inicio, "");
+    if (semInicio !== curto) { curto = semInicio; break; }
+  }
+  if (curto.length < 12) return titulo;
+  return curto.charAt(0).toUpperCase() + curto.slice(1);
+}
+
 function renderBlock(block: ContentBlock, idx: number) {
   const el = (() => {
     switch (block.type) {
@@ -799,7 +1057,7 @@ function renderBlock(block: ContentBlock, idx: number) {
         const Tag = `h${block.level}` as const;
         return (
           <Heading>
-            <Tag>{block.text}</Tag>
+            <Tag id={block.level === 2 ? `secao-${idx}` : undefined}>{block.text}</Tag>
           </Heading>
         );
       }
@@ -849,6 +1107,22 @@ function renderBlock(block: ContentBlock, idx: number) {
           </ContentImage>
         );
 
+      case "table":
+        return (
+          <ContentTable>
+            <table>
+              <thead>
+                <tr>{block.head.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r}>{row.map((c, i) => <td key={i} dangerouslySetInnerHTML={{ __html: c }} />)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </ContentTable>
+        );
+
       case "divider":
         return <ContentDivider />;
 
@@ -868,14 +1142,18 @@ function renderBlock(block: ContentBlock, idx: number) {
 
 interface BlogArticleClientProps {
   post: BlogPost;
+  /** Tradução completa enviada pela página em /es (artigos cujo texto não vai no JavaScript do blog). */
+  traducao?: Partial<BlogPost> | null;
 }
 
-export default function BlogArticleClient({ post: postOriginal }: BlogArticleClientProps) {
+export default function BlogArticleClient({ post: postOriginal, traducao }: BlogArticleClientProps) {
   // Em /es o artigo vem da tradução (_data/posts.es.ts); sem tradução, fica em português.
   const { t, rota, idioma } = useIdioma(BLOG_ES);
   const emEspanhol = idioma === "es";
   const traduzir = (p: BlogPost) => (emEspanhol ? artigoEmEspanhol(p) : p);
-  const postEmEspanhol = emEspanhol ? artigoEmEspanhol(postOriginal) : null;
+  const postEmEspanhol = emEspanhol
+    ? (traducao ? { ...postOriginal, ...traducao, traduzido: true } : artigoEmEspanhol(postOriginal))
+    : null;
   const post = postEmEspanhol ?? postOriginal;
   const dataDoPost = (iso: string) => (emEspanhol ? formatDateES(iso) : formatDateBR(iso));
   const sectionMotion = useSectionMotion();
@@ -891,6 +1169,49 @@ export default function BlogArticleClient({ post: postOriginal }: BlogArticleCli
   const [copied, setCopied] = useState(false);
 
   const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>(() => getRelatedPosts(post.slug, 6));
+
+  // Índice do artigo: os títulos h2 (mesmo id usado em renderBlock) e a seção que está na tela
+  const indice = post.content.flatMap((b, i) =>
+    b.type === "heading" && b.level === 2 ? [{ id: `secao-${i}`, texto: b.text }] : []
+  );
+  const [secaoAtual, setSecaoAtual] = useState<string | null>(null);
+  const idsDoIndice = indice.map((h) => h.id).join(",");
+  useEffect(() => {
+    const ids = idsDoIndice ? idsDoIndice.split(",") : [];
+    if (ids.length === 0) return;
+    const atualizar = () => {
+      let atual: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) atual = id;
+      }
+      setSecaoAtual(atual ?? ids[0]);
+    };
+    atualizar();
+    window.addEventListener("scroll", atualizar, { passive: true });
+    return () => window.removeEventListener("scroll", atualizar);
+  }, [idsDoIndice]);
+
+  // Posição do marcador do índice: acompanha o item ativo
+  const listaDoIndiceRef = useRef<HTMLOListElement | null>(null);
+  const [marcador, setMarcador] = useState({ top: 0, height: 0 });
+  useEffect(() => {
+    const lista = listaDoIndiceRef.current;
+    const ativo = lista?.querySelector<HTMLAnchorElement>("a.ativo");
+    if (!lista || !ativo) return;
+    const li = ativo.parentElement as HTMLElement;
+    setMarcador({ top: li.offsetTop, height: li.offsetHeight });
+  }, [secaoAtual]);
+
+  // Clique no índice: rolagem suave até a seção, descontando o cabeçalho fixo
+  const irParaSecao = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    const alvo = document.getElementById(id);
+    if (!alvo) return;
+    e.preventDefault();
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 100, behavior: reduzir ? "auto" : "smooth" });
+    history.replaceState(null, "", `#${id}`);
+  };
 
   useEffect(() => {
     getRelatedPostsAsync(post.slug, 6).then((posts) => { if (posts.length) setRelatedPosts(posts); });
@@ -1021,21 +1342,38 @@ export default function BlogArticleClient({ post: postOriginal }: BlogArticleCli
         />
       </CoverImage>
 
-      {post.content.length <= 1 && <ContextualCta kind="contact" slot="article-intro" />}
-      <ContentWrapper ref={contentRef}>
-        {post.content.map((block, idx) => (
-  <Fragment key={idx}>
-    {renderBlock(block, idx)}
-    {post.content.length > 1 && idx === midCtaIndex && (
-      <ContextualCta kind="contact" slot="mid-article" />
-    )}
-  </Fragment>
-))}
-      </ContentWrapper>
+      <ArticleBody className="artigo-corpo">
+      {/* Lateral esquerda: índice do artigo (só no desktop largo) */}
+      <aside className="lateral lateral--indice" aria-label={t("Neste artigo")}>
+        {indice.length > 1 && (
+          <nav className="indice">
+            <span className="lateral__rotulo">{t("Neste artigo")}</span>
+            <ol ref={listaDoIndiceRef}>
+              <li
+                className="indice__marcador"
+                role="presentation"
+                aria-hidden="true"
+                style={{ transform: `translateY(${marcador.top}px)`, height: marcador.height, opacity: marcador.height ? 1 : 0 }}
+              />
+              {indice.map((h) => (
+                <li key={h.id}>
+                  <a
+                    href={`#${h.id}`}
+                    className={secaoAtual === h.id ? "ativo" : undefined}
+                    aria-current={secaoAtual === h.id ? "location" : undefined}
+                    onClick={(e) => irParaSecao(e, h.id)}
+                    title={h.texto}
+                  >
+                    <span className="indice__texto">{encurtarTitulo(h.texto)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+      </aside>
 
-      <ArticleColumn>
-        <ContextualCta kind="shop" slot="after-article" />
-      </ArticleColumn>
+      <div className="coluna">
       <ArticleSummaryCard aria-labelledby="article-summary-title">
         <Text as="h2" id="article-summary-title" className="article-summary__title">
           <SparkleIcon size={20} aria-hidden="true" />
@@ -1049,6 +1387,74 @@ export default function BlogArticleClient({ post: postOriginal }: BlogArticleCli
           {post.summary ?? post.excerpt}
         </Text>
       </ArticleSummaryCard>
+
+      {/* No celular e em telas médias o índice vem recolhido, logo abaixo do resumo */}
+      {indice.length > 1 && (
+        <details className="indice-compacto">
+          <summary>{t("Neste artigo")}</summary>
+          <ol>
+            {indice.map((h) => (
+              <li key={h.id}><a href={`#${h.id}`}>{h.texto}</a></li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {post.content.length <= 1 && <ContextualCta kind="contact" slot="article-intro" />}
+      <ContentWrapper ref={contentRef}>
+        {post.content.map((block, idx) => (
+  <Fragment key={idx}>
+    {renderBlock(block, idx)}
+    {post.content.length > 1 && idx === midCtaIndex && (
+      <ContextualCta kind="contact" slot="mid-article" />
+    )}
+  </Fragment>
+))}
+      </ContentWrapper>
+      </div>
+
+      {/* Lateral direita: contato e leituras relacionadas (só no desktop largo) */}
+      <aside className="lateral lateral--apoio" aria-label={t("Fale com a Fast")}>
+        <div className="apoio">
+          <div className="apoio__contato">
+            <span className="lateral__rotulo lateral__rotulo--marca"><img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={18} height={18} className="logo-fast" />{t("Atendimento Fast")}</span>
+            <strong>{t("Conte com a experiência da Fast")}</strong>
+            <p>{t("Nossa equipe está preparada para orientar seu projeto.")}</p>
+            <button
+              type="button"
+              className="botao botao--primario"
+              onClick={() => openContactConversionPopup({ buttonId: "blog_lateral_especialista", section: "blog_artigo_lateral", label: "Fale com um especialista" })}
+            >
+              {t("Fale com um especialista")}
+            </button>
+          </div>
+          {relatedPosts.length > 0 && (
+            <div className="apoio__relacionados">
+              <span className="lateral__rotulo">{t("Leia também")}</span>
+              <ul>
+                {relatedPosts.slice(0, 3).map(traduzir).map((rp) => (
+                  <li key={rp.slug}>
+                    <Link href={rota(`/blog/${rp.slug}`)} className="relacionado">
+                      <span className="relacionado__capa">
+                        <PublicImage src={rp.coverImage} alt="" fill sizes="96px" loading="lazy" />
+                      </span>
+                      <span className="relacionado__texto">
+                        <span className="relacionado__categoria">{t(rp.category)}</span>
+                        <span className="relacionado__titulo">{rp.title}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </aside>
+      </ArticleBody>
+
+      <ArticleColumn>
+        <ContextualCta kind="shop" slot="after-article" />
+      </ArticleColumn>
 
       {/* Tags + Share */}
       <ArticleFooter>

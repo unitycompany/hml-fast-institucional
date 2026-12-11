@@ -15,6 +15,11 @@ export const BLOG_ES: Dicionario = {
   "Forros": "Cielorrasos",
   "Acústica": "Acústica",
   "Pisos": "Pisos",
+  // categorias dos artigos trazidos do blog da FAST Sistemas (11/12/2026)
+  "Materiais e Obra": "Materiales y obra",
+  "Sistema Drywall": "Sistema drywall",
+  "Acústica e Áreas Úmidas": "Acústica y áreas húmedas",
+  "Forros e Compra": "Cielorrasos y compras",
 
   // Página do artigo
   "Trilha de navegação": "Ruta de navegación",
@@ -39,4 +44,11 @@ export const BLOG_ES: Dicionario = {
   "Próximo artigo": "Artículo siguiente",
   "Ler artigo:": "Leer artículo:",
   "de leitura": "de lectura",
+  "Neste artigo": "En este artículo",
+  "Fale com a Fast": "Habla con Fast",
+  "Conte com a experiência da Fast": "Cuenta con la experiencia de Fast",
+  "Nossa equipe está preparada para orientar seu projeto.": "Nuestro equipo está preparado para orientar tu proyecto.",
+  "Fale com um especialista": "Hablar con un especialista",
+  "Leia também": "Lea también",
+  "Atendimento Fast": "Atención Fast",
 };

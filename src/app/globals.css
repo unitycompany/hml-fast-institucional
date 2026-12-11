@@ -11,6 +11,15 @@ body {
   text-size-adjust: 100%;
 }
 
+/* "clip" corta a sobra lateral como "hidden", mas sem transformar html/body em área de rolagem:
+   assim "position: sticky" funciona (ex.: laterais do artigo do blog). */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-fg);
@@ -963,6 +972,18 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     clip-path: inset(0 -100vmax);
 
     pointer-events: none;
+}
+
+/* Artigo do blog com laterais (desktop largo): a faixa do meio do texto fica só na coluna do texto,
+   sem fundo de ponta a ponta, para não passar por baixo do índice e do bloco de contato. */
+@media (min-width: 1200px) {
+    .app-shell .artigo-corpo .fast-cta-fullwidth {
+        padding: 28px 32px !important;
+    }
+    .app-shell .artigo-corpo .fast-cta-fullwidth::before {
+        box-shadow: none;
+        clip-path: none;
+    }
 }
 
 /* TIPOGRAFIA DA FAIXA */

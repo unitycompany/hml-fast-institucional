@@ -68,6 +68,7 @@ const routes: Array<{ path: string; priority?: number; changeFrequency?: Metadat
   { path: "/fast-homes-build", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contato", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/biblioteca", priority: 0.7, changeFrequency: "monthly" },
 
   // Políticas
   { path: "/politicas", priority: 0.3, changeFrequency: "yearly" },

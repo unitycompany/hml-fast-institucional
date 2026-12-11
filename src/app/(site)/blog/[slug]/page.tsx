@@ -3,6 +3,7 @@ import { absoluteUrl, jsonLdArticle, jsonLdBreadcrumbList, jsonLdWebPage } from 
 import { migalhasDaRota } from "@/app/_seo/breadcrumbs";
 import { postPeloSlug, todosOsPosts } from "../_data/posts";
 import BlogArticleClient from "./BlogArticleClient";
+import { comConteudo } from "../_data/artigos-fast/servidor";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,9 +27,9 @@ export default async function BlogArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await postPeloSlug(slug);
+  const encontrado = await postPeloSlug(slug);
 
-  if (!post) {
+  if (!encontrado) {
     return (
       <div style={{ padding: "96px 0", textAlign: "center" }}>
         <h1>Artigo não encontrado</h1>
@@ -37,6 +38,7 @@ export default async function BlogArticlePage({
     );
   }
 
+  const post = await comConteudo(encontrado);
   const url = absoluteUrl(`/blog/${post.slug}/`);
   // sem image: as capas em _data/posts.ts apontam para arquivos que não existem no repositório
   const jsonLd = [

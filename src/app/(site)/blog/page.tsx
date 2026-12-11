@@ -5,7 +5,7 @@ import { useState, useMemo, useEffect } from "react";
 import styled from "@emotion/styled";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CalendarBlankIcon, ClockIcon, ArrowRightIcon, FunnelIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { CalendarBlankIcon, ClockIcon, FunnelIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Text from "@/components/ui/Text";
 import PublicImage from "@/components/ui/PublicImage";
 import { useSectionMotion } from "@/utils/motion";
@@ -192,26 +192,15 @@ const FeaturedCard = styled(motion.article)`
     }
   }
 
+  /* "Ler artigo": botão principal do padrão do site (classe .botao em globals.css), sem seta */
   & .featured__read-more {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--color-dark);
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 42px;
+    padding: 12px 22px;
     margin-top: 8px;
-    transition: gap 0.2s ease;
-
-    & > svg {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.2s ease;
-    }
-  }
-
-  &:hover .featured__read-more > svg {
-    transform: translateX(4px);
   }
 `;
 
@@ -554,8 +543,8 @@ export default function BlogPage() {
                 {destaque.readingTime}
               </span>
             </div>
-            <span className="featured__read-more">
-              {t("Ler artigo")} <ArrowRightIcon aria-hidden="true" />
+            <span className="featured__read-more botao botao--primario">
+              {t("Ler artigo")}
             </span>
           </div>
         </FeaturedCard>

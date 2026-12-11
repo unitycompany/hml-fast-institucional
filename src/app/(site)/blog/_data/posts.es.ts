@@ -6,9 +6,12 @@
 
 import type { BlogPost } from "./posts";
 
-type ArtigoEs = Pick<BlogPost, "title" | "excerpt" | "summary" | "category" | "coverAlt" | "tags" | "content">;
+import { ARTIGOS_FAST_ES } from "./artigos-fast/lista.es";
 
-export const POSTS_ES: Record<string, ArtigoEs> = {
+/** Tradução de um artigo. Sem `content`: só os metadados (o texto vem da página do artigo, ver artigos-fast/servidor.ts). */
+export type ArtigoEs = Pick<BlogPost, "title" | "excerpt" | "summary" | "category" | "coverAlt" | "tags"> & Partial<Pick<BlogPost, "content">>;
+
+const POSTS_ES_DO_CODIGO: Record<string, ArtigoEs> = {
   "drywall-vantagens-na-construcao-moderna": {
     title: "Drywall: ventajas en la construcción moderna",
     excerpt:
@@ -257,10 +260,12 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
 };
 
 /** Devolve o artigo em espanhol quando houver tradução; senão, o próprio artigo em português. */
+export const POSTS_ES: Record<string, ArtigoEs> = { ...POSTS_ES_DO_CODIGO, ...ARTIGOS_FAST_ES };
+
 export function artigoEmEspanhol(post: BlogPost): BlogPost & { traduzido: boolean } {
   const es = POSTS_ES[post.slug];
   if (!es) return { ...post, traduzido: false };
-  return { ...post, ...es, summary: es.summary, traduzido: true };
+  return { ...post, ...es, summary: es.summary, content: es.content ?? post.content, traduzido: true };
 }
 
 /** Data por extenso em espanhol (ex.: "20 de febrero de 2026"). */

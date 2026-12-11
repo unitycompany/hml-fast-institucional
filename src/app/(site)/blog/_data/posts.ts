@@ -39,7 +39,10 @@ export type ContentBlock =
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "list"; ordered?: boolean; items: string[] }
   | { type: "quote"; text: string; cite?: string }
+  | { type: "table"; head: string[]; rows: string[][] }
   | { type: "divider" };
+
+import { ARTIGOS_FAST } from "./artigos-fast/lista";
 
 /* ── Helpers ────────────────────────────────────────────── */
 
@@ -413,6 +416,8 @@ const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  // artigos trazidos do blog da FAST Sistemas (texto completo em artigos-fast/conteudo)
+  ...ARTIGOS_FAST,
 ];
 
 export default BLOG_POSTS;

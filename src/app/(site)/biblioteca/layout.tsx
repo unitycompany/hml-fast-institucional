@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { metadataDaPagina } from "@/app/_seo/metadata";
 
-// Em preparação: noindex até o conteúdo entrar (depois tirar o `robots` e incluir no sitemap).
+// Biblioteca com conteúdo desde 11/12/2026: indexada e no sitemap.
 export const metadata = {
   ...metadataDaPagina({
     pathname: "/biblioteca",
     title: "Biblioteca Fast",
-    description: "Biblioteca Fast: materiais técnicos sobre construção a seco, drywall e steel frame.",
+    description: "Biblioteca Fast: guias por tema, normas técnicas do drywall, referências do setor e perguntas técnicas sobre construção a seco.",
   }),
-  robots: { index: false, follow: true },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

@@ -43,6 +43,7 @@ const BLOCK_LABELS: Record<ContentBlock["type"], string> = {
   image: "Imagem",
   list: "Lista",
   quote: "Citação",
+  table: "Tabela", // só leitura: vem dos artigos importados, não se cria por aqui
   divider: "Divisor",
 };
 
