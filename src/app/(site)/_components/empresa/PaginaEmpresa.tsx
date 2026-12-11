@@ -274,13 +274,9 @@ const Pagina = styled.div`
     & img { display: block; width: auto; height: 100%; max-width: 200px; object-fit: contain; object-position: left center; }
   }
 
-  /* Na faixa grafite o logo vai sobre uma plaquinha branca (canto chanfrado, como os botões) */
-  & .em__logo--placa {
-    align-self: start;
-    height: 72px;
-    padding: 12px 18px;
-    background: #ffffff;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  /* Na faixa grafite o logo aparece sozinho, sem fundo, em branco para ter contraste */
+  & .em__logo--escuro img {
+    filter: brightness(0) invert(1);
   }
 
   & .em__sr {
@@ -485,7 +481,7 @@ function Foto({ ctx, imagem, classe, sizes }: { ctx: Ctx; imagem: Imagem; classe
 }
 
 /* Logo oficial (com o nome como texto alternativo) ou, sem logo, o ícone + nome. */
-function MarcaItem({ ctx, logo, icon: Icone, titulo, placa }: { ctx: Ctx; logo?: Logo; icon: TipoIcone; titulo: string; placa?: boolean }) {
+function MarcaItem({ ctx, logo, icon: Icone, titulo, escuro }: { ctx: Ctx; logo?: Logo; icon: TipoIcone; titulo: string; escuro?: boolean }) {
   if (!logo) {
     return (
       <>
@@ -496,7 +492,7 @@ function MarcaItem({ ctx, logo, icon: Icone, titulo, placa }: { ctx: Ctx; logo?:
   }
   return (
     <>
-      <div className={`em__logo${placa ? " em__logo--placa" : ""}`}>
+      <div className={`em__logo${escuro ? " em__logo--escuro" : ""}`}>
         <PublicImage src={logo.src} alt={ctx.t(titulo)} width={logo.largura} height={logo.altura} sizes="200px" />
       </div>
       <h3 className="em__sr">{ctx.t(titulo)}</h3>
@@ -597,7 +593,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
               {secao.itens.map(({ icon, logo, titulo, texto }, i) => (
                 <li key={titulo}>
                   {!secao.semNumeros && <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>}
-                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} placa />
+                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} escuro />
                   <p>{t(texto)}</p>
                 </li>
               ))}
