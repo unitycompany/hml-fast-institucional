@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { CalendarBlankIcon, ClockIcon, FunnelIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Text from "@/components/ui/Text";
 import PublicImage from "@/components/ui/PublicImage";
+import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import { useSectionMotion } from "@/utils/motion";
 import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync, juntarPosts } from "./_data/posts";
 import { useArtigosDoCms } from "@/components/ConteudoCms";
@@ -282,9 +283,16 @@ const Filters = styled.div`
   margin-bottom: 32px;
   flex-wrap: wrap;
 
+  /* celular: os filtros ficam numa linha só, arrastando para o lado */
   @media (max-width: 768px) {
     margin-bottom: 24px;
     gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    &::-webkit-scrollbar { display: none; }
+    & > * { flex-shrink: 0; }
   }
 
   & .filters__icon {
@@ -330,12 +338,21 @@ const FilterButton = styled.button<{ $active?: boolean }>`
   }
 `;
 
-const Grid = styled.div`
+/* Lista de artigos: grade no PC, carrossel (padrão CarrosselMobile do site) no celular */
+const ListaDePosts = styled.div`
+  width: 100%;
+  padding-bottom: 64px;
+  @media (max-width: 768px) { padding-bottom: 48px; }
+`;
+
+const Grid = styled(CarrosselMobile)`
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  padding-bottom: 64px;
+
+  & > a { display: flex; }
+  & > a > article { flex: 1; }
 
   @media (max-width: 1024px) {
     grid-template-columns: repeat(2, 1fr);
@@ -344,7 +361,6 @@ const Grid = styled.div`
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding-bottom: 48px;
   }
 `;
 
@@ -600,7 +616,7 @@ export default function BlogPage() {
           </Text>
         </div>
       )}
-      {filteredPosts.length > 0 && <Grid>
+      {filteredPosts.length > 0 && <ListaDePosts><Grid ariaLabel={t("Artigos")}>
         {filteredPosts.map((post) => (
           <Link key={post.slug} href={rota(`/blog/${post.slug}`)} hrefLang={langDe(post)} style={{ textDecoration: "none" }}>
             <Card {...sectionMotion}>
@@ -629,7 +645,7 @@ export default function BlogPage() {
             </Card>
           </Link>
         ))}
-      </Grid>}
+      </Grid></ListaDePosts>}
     </BlogContainer>
   );
 }

@@ -51,4 +51,5 @@ export const BLOG_ES: Dicionario = {
   "Fale com um especialista": "Hablar con un especialista",
   "Leia também": "Lea también",
   "Atendimento Fast": "Atención Fast",
+  "Artigos": "Artículos",
 };
