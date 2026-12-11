@@ -1145,7 +1145,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
         <div className="cabecalho">
           <h2 className="titulo" id="maior-rede">{t("A maior rede de Steel Frame e Drywall do Brasil")}</h2>
           <p className="texto">
-            {t("No competitivo setor da construção civil, a Fast se destaca com mais de 25 anos de expertise, oferecendo um modelo de negócio inovador que permite um rápido retorno sobre o investimento.")}
+            {t("No competitivo setor da construção civil, a Fast se destaca com mais de 26 anos de expertise, oferecendo um modelo de negócio inovador que permite um rápido retorno sobre o investimento.")}
           </p>
           <p className="texto">
             {t("Como distribuidores das maiores fábricas do Brasil, garantimos um volume significativo de vendas de placas de Drywall.")}
@@ -1249,7 +1249,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
         </div>
         <div className="credibilidade">
           <p className="texto">
-            {t("Somos a 1ª Franqueadora de Steel Frame e Drywall do Brasil associada à ABF, a Associação Brasileira de Franchising. Com 25 anos de expertise, a Fast desenvolveu uma metodologia de trabalho baseada nos 4 pilares do sucesso do empreendedor, em que o empresário tem todo o apoio e o treinamento necessário para ter um negócio sólido.")}
+            {t("Somos a 1ª Franqueadora de Steel Frame e Drywall do Brasil associada à ABF, a Associação Brasileira de Franchising. Com mais de 26 anos de expertise, a Fast desenvolveu uma metodologia de trabalho baseada nos 4 pilares do sucesso do empreendedor, em que o empresário tem todo o apoio e o treinamento necessário para ter um negócio sólido.")}
           </p>
           <div className="destaque">
             <h3>{t("Homenagem da Saint-Gobain pelo nosso significativo desempenho de compras")}</h3>

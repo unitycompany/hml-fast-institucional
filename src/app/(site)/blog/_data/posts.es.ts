@@ -52,7 +52,7 @@ export const POSTS_ES: Record<string, ArtigoEs> = {
       { type: "heading", text: "Cuenta con Fast", level: 2 },
       {
         type: "paragraph",
-        text: "Con más de 25 años en el mercado y la mayor red de tiendas especializadas de Brasil, Fast Sistemas Construtivos ofrece todo el portafolio de productos y asistencia técnica para tu proyecto en drywall. Contáctanos y solicita un presupuesto.",
+        text: "Con más de 26 años en el mercado y la mayor red de tiendas especializadas de Brasil, Fast Sistemas Construtivos ofrece todo el portafolio de productos y asistencia técnica para tu proyecto en drywall. Contáctanos y solicita un presupuesto.",
       },
     ],
   },

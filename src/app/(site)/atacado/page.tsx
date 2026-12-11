@@ -28,7 +28,7 @@ export default function AtacadoPage() {
       productImage="/others/atacado-fast-sistemas-construtivos-1.webp"
       metrics={[
         {
-          number: '+25',
+          number: '+26',
           title: t('anos de história em Construção Leve')
         },
         {

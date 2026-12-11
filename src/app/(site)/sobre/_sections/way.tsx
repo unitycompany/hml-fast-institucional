@@ -468,7 +468,7 @@ export default function WaySection() {
         <WayContainer aria-label={t("Nossa trajetória")}>
             <header className="texts">
                 <Text as="h2" className="texts__title" id="way-title">
-                    {t("Há mais de 25 anos transformando inovação em construção")}
+                    {t("Há mais de 26 anos transformando inovação em construção")}
                 </Text>
                 <Text as="p" className="texts__description">
                     {t("Com tecnologia, engenharia e solidez, a Fast impulsiona a evolução da construção leve no Brasil.")}

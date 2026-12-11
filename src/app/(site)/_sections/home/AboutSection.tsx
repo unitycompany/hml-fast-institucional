@@ -129,7 +129,7 @@ export default function AboutSection() {
     return <AboutSectionContainer id="about" aria-label={t("Sobre a Fast Sistemas Construtivos")} {...sectionMotion}>
     <header className="texts">
         <Text as="h2" className="texts__title" id="about-title">
-            {t("Há mais de 20 anos transformando a construção no Brasil")}
+            {t("Há mais de 26 anos transformando a construção no Brasil")}
         </Text>
         <Text as="p" className="texts__description">
             {t("Do aço ao acabamento: integramos toda a cadeia produtiva em um só lugar. A segurança de uma gigante com a agilidade que a sua obra precisa.")}
@@ -176,7 +176,7 @@ export default function AboutSection() {
                 },
             }}
         >
-            <SwiperSlide aria-label={t("Taxa de recorrência: 31%")}>
+            <SwiperSlide aria-label={t("Mais de 1,5 milhão de m² de placas distribuídos todo mês")}>
                 <Text as="p" className="number" aria-hidden="true">
                     {t("+ 1.5 Mi")}
                 </Text>
@@ -184,7 +184,7 @@ export default function AboutSection() {
                     {t("M² de placas distribuídos todo mês")}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Anos de experiência: mais de 25")}>
+            <SwiperSlide aria-label={t("Mais de 20.000 pedidos entregues por ano")}>
                 <Text as="p" className="number" aria-hidden="true">
                     + 20.000
                 </Text>
@@ -192,7 +192,7 @@ export default function AboutSection() {
                     {t("Pedidos entregues por ano")}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Clientes atendidos: mais de 1 milhão")}>
+            <SwiperSlide aria-label={t("Mais de 45 unidades em todo o Brasil")}>
                 <Text as="p" className="number" aria-hidden="true">
                     + 45 
                 </Text>
@@ -200,9 +200,9 @@ export default function AboutSection() {
                     {t("Unidades em todo o Brasil")}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Taxa de satisfação: 96%")}>
+            <SwiperSlide aria-label={t("Mais de 26 anos de história e liderança de mercado")}>
                 <Text as="p" className="number" aria-hidden="true">
-                    {t("+ 20 anos")}
+                    {t("+26 anos")}
                 </Text>
                 <Text as="p" className="description">
                     {t("De história e liderança de mercado")}

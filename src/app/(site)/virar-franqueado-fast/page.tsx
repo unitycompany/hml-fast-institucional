@@ -98,7 +98,7 @@ const COMPARATIVO: { criterio: string; loja: string; conecta: string }[] = [
 
 const NUMEROS = [
   { valor: "+45", titulo: "unidades no Brasil", nota: "maior rede de construção a seco do país" },
-  { valor: "25", titulo: "anos de expertise", nota: "no setor de construção civil" },
+  { valor: "+26", titulo: "anos de expertise", nota: "no setor de construção civil" },
   { valor: "1,5 mi", titulo: "de m² de placas por mês", nota: "maior compradora de placas do Brasil" },
   { valor: "15", titulo: "meses de payback médio", nota: "com casos registrados em 6 meses" },
 ];

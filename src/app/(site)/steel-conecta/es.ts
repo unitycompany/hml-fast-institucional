@@ -19,7 +19,7 @@ export const STEEL_CONECTA_ES: Dicionario = {
   "A Steel Conecta em números": "Steel Conecta en cifras",
   "+24": "+24",
   "4": "4",
-  "25": "25",
+  "+26": "+26",
   "+45": "+45",
   "módulos de formação técnica na Fast Academy": "módulos de formación técnica en Fast Academy",
   "etapas de formação até a certificação": "etapas de formación hasta la certificación",
