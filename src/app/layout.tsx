@@ -12,7 +12,10 @@ import "@fontsource-variable/manrope";
 import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 import { absoluteUrl, jsonLdOrganization, jsonLdWebSite, SITE_URL } from "@/app/seo";
-import { GTM_HEAD_SCRIPT } from "@/utils/gtm";
+import { GTM_ID, gtmHeadScript } from "@/utils/gtm";
+import { artigosDoCms, gtmDoCms, paginaDoCms, siteDoCms } from "@/lib/cms";
+import { ConteudoProvider } from "@/components/ConteudoCms";
+import { postsDoCms } from "@/app/(site)/blog/_data/posts";
 
 const siteUrl = SITE_URL;
 const siteName = "Fast Sistemas Construtivos";
@@ -114,11 +117,13 @@ function JsonLd() {
   );
 }
 
-export default function RootLayout({
+// Lido na publicação: conteúdo, artigos e GTM do CMS FAST (ver src/lib/cms.ts).
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const [site, pagina, artigos] = await Promise.all([siteDoCms(), paginaDoCms(), artigosDoCms()]);
   return (
     // suppressHydrationWarning: nas páginas /es o lang é trocado no HTML final por scripts/idioma-html.mjs
     <html lang="pt-BR" suppressHydrationWarning>
@@ -127,7 +132,7 @@ export default function RootLayout({
         <script
           id="gtm-head"
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: GTM_HEAD_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: gtmHeadScript(gtmDoCms(site, GTM_ID)) }}
         />
         {/* Developed by Aleph Silva Ramos — Aleph Developer | https://github.com/alephsramosdev */}
         <JsonLd />
@@ -168,7 +173,9 @@ export default function RootLayout({
       </head>
       <body>
         <Suspense fallback={null}>
-          <AppShell>{children}</AppShell>
+          <ConteudoProvider cms={pagina} artigos={postsDoCms(artigos)}>
+            <AppShell>{children}</AppShell>
+          </ConteudoProvider>
         </Suspense>
       </body>
     </html>

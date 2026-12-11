@@ -4,6 +4,9 @@
    ──────────────────────────────────────────────────────── */
 
 import { supabase } from "@/lib/supabase";
+
+// Sem Supabase configurado (caso atual), as buscas devolvem vazio: o conteúdo vem do CMS FAST e do código.
+const semSupabase = !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 import type { BlogPost, ContentBlock } from "@/app/(site)/blog/_data/posts";
 import type { StoreUnit } from "@/app/(site)/lojas/_data/storesDb";
 
@@ -35,6 +38,7 @@ export interface SitePartner {
 /* ── Banners ─────────────────────────────────────────────── */
 
 export async function fetchSiteBanners(): Promise<SiteBanner[]> {
+  if (semSupabase) return [];
   const { data, error } = await supabase
     .from("hero_banners")
     .select("*")
@@ -55,6 +59,7 @@ export async function fetchSiteBanners(): Promise<SiteBanner[]> {
 /* ── Clients ─────────────────────────────────────────────── */
 
 export async function fetchSiteClients(): Promise<SiteClient[]> {
+  if (semSupabase) return [];
   const { data, error } = await supabase
     .from("clients")
     .select("*")
@@ -74,6 +79,7 @@ export async function fetchSiteClients(): Promise<SiteClient[]> {
 /* ── Partners ────────────────────────────────────────────── */
 
 export async function fetchSitePartners(): Promise<SitePartner[]> {
+  if (semSupabase) return [];
   const { data, error } = await supabase
     .from("partners")
     .select("*")
@@ -94,6 +100,7 @@ export async function fetchSitePartners(): Promise<SitePartner[]> {
 /* ── Blog Posts ──────────────────────────────────────────── */
 
 export async function fetchSiteBlogPosts(): Promise<BlogPost[]> {
+  if (semSupabase) return [];
   const { data, error } = await supabase
     .from("blog_posts")
     .select("*")
@@ -121,6 +128,7 @@ export async function fetchSiteBlogPosts(): Promise<BlogPost[]> {
 /* ── Store Units ─────────────────────────────────────────── */
 
 export async function fetchSiteStores(): Promise<StoreUnit[]> {
+  if (semSupabase) return [];
   const { data, error } = await supabase
     .from("store_units")
     .select("*")

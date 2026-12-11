@@ -20,6 +20,7 @@ type GtmWindow = Window & {
   dataLayer?: DataLayerItem[];
   gtag?: (...args: unknown[]) => void;
   __gtm_loaded?: boolean;
+  __gtm_id?: string;
 };
 
 function consentObject(state: ConsentState) {
@@ -31,8 +32,10 @@ function consentObject(state: ConsentState) {
   };
 }
 
-/** Script inline do <head>. Sem dependências: roda antes do React. */
-export const GTM_HEAD_SCRIPT = `(function(w,d){
+/** Script inline do <head>. Sem dependências: roda antes do React.
+    O ID pode vir do CMS FAST (Integrações → Google Tag); sem ele, vale GTM_ID. */
+export const gtmHeadScript = (id: string = GTM_ID) => `(function(w,d){
+w.__gtm_id=${JSON.stringify(id)};
 w.dataLayer=w.dataLayer||[];
 w.gtag=w.gtag||function(){w.dataLayer.push(arguments);};
 if(/(^|\\/)admin(\\/|$)/.test(w.location.pathname))return;
@@ -46,9 +49,10 @@ w.gtag('consent','update',granted);
 w.dataLayer.push({event:'consent_update',consent:granted});
 w.__gtm_loaded=true;
 w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';
+var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(w.__gtm_id);
 d.head.appendChild(s);
 })(window,document);`;
+export const GTM_HEAD_SCRIPT = gtmHeadScript();
 
 function gtmWindow(): GtmWindow | null {
   if (typeof window === "undefined") return null;
@@ -81,6 +85,6 @@ export function loadGTM(): void {
   w.dataLayer!.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   const script = document.createElement("script");
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(w.__gtm_id || GTM_ID)}`;
   document.head.appendChild(script);
 }

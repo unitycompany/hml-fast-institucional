@@ -2,6 +2,7 @@
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
+import { useConteudo } from "@/components/ConteudoCms";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { motion } from "framer-motion";
@@ -124,26 +125,27 @@ const Carousel = styled.div`
 export default function AboutSection() {
     const { t } = useIdioma();
     const sectionMotion = useSectionMotion();
-    const fachadaAlt = t("Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica");
+    const c = useConteudo().sobre;
+    const fachadaAlt = t(c.foto.alt);
 
     return <AboutSectionContainer id="about" aria-label={t("Sobre a Fast Sistemas Construtivos")} {...sectionMotion}>
     <header className="texts">
         <Text as="h2" className="texts__title" id="about-title">
-            {t("Há mais de 26 anos transformando a construção no Brasil")}
+            {t(c.titulo)}
         </Text>
         <Text as="p" className="texts__description">
-            {t("Do aço ao acabamento: integramos toda a cadeia produtiva em um só lugar. A segurança de uma gigante com a agilidade que a sua obra precisa.")}
+            {t(c.texto)}
         </Text>
     </header>
     <picture className="fachada">
         <source
             media="(max-width: 768px)"
-            srcSet="/others/fachada-loja-fast-mobile.webp"
+            srcSet={c.foto_mobile.url}
             width={828}
             height={1104}
         />
         <img
-            src="/others/fachada-loja-fast-desktop.webp"
+            src={c.foto.url}
             width={2000}
             height={663}
             alt={fachadaAlt}
@@ -176,36 +178,36 @@ export default function AboutSection() {
                 },
             }}
         >
-            <SwiperSlide aria-label={t("Mais de 1,5 milhão de m² de placas distribuídos todo mês")}>
+            <SwiperSlide aria-label={`${t(c.numero1)} ${t(c.texto1)}`}>
                 <Text as="p" className="number" aria-hidden="true">
-                    {t("+ 1.5 Mi")}
+                    {t(c.numero1)}
                 </Text>
                 <Text as="p" className="description">
-                    {t("M² de placas distribuídos todo mês")}
+                    {t(c.texto1)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Mais de 20.000 pedidos entregues por ano")}>
+            <SwiperSlide aria-label={`${t(c.numero2)} ${t(c.texto2)}`}>
                 <Text as="p" className="number" aria-hidden="true">
-                    + 20.000
+                    {t(c.numero2)}
                 </Text>
                 <Text as="p" className="description">
-                    {t("Pedidos entregues por ano")}
+                    {t(c.texto2)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Mais de 45 unidades em todo o Brasil")}>
+            <SwiperSlide aria-label={`${t(c.numero3)} ${t(c.texto3)}`}>
                 <Text as="p" className="number" aria-hidden="true">
-                    + 45 
+                    {t(c.numero3)}
                 </Text>
                 <Text as="p" className="description">
-                    {t("Unidades em todo o Brasil")}
+                    {t(c.texto3)}
                 </Text>
             </SwiperSlide>
-            <SwiperSlide aria-label={t("Mais de 26 anos de história e liderança de mercado")}>
+            <SwiperSlide aria-label={`${t(c.numero4)} ${t(c.texto4)}`}>
                 <Text as="p" className="number" aria-hidden="true">
-                    {t("+26 anos")}
+                    {t(c.numero4)}
                 </Text>
                 <Text as="p" className="description">
-                    {t("De história e liderança de mercado")}
+                    {t(c.texto4)}
                 </Text>
             </SwiperSlide>
         </Swiper>

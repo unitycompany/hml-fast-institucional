@@ -1,12 +1,12 @@
 import { metadataDaPagina } from "@/app/_seo/metadata";
 import { absoluteUrl, jsonLdArticle, jsonLdBreadcrumbList, jsonLdWebPage } from "@/app/seo";
 import { migalhasDaRota } from "@/app/_seo/breadcrumbs";
-import { getAllPosts, getPostBySlug } from "../_data/posts";
+import { postPeloSlug, todosOsPosts } from "../_data/posts";
 import BlogArticleClient from "./BlogArticleClient";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await postPeloSlug(slug);
   if (!post) return { title: "Artigo nao encontrado" };
   return metadataDaPagina({
     pathname: "/blog/" + post.slug,
@@ -15,8 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+// inclui os artigos publicados no CMS FAST (lidos na publicação)
+export async function generateStaticParams() {
+  return (await todosOsPosts()).map((post) => ({ slug: post.slug }));
 }
 
 export default async function BlogArticlePage({
@@ -25,7 +26,7 @@ export default async function BlogArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await postPeloSlug(slug);
 
   if (!post) {
     return (

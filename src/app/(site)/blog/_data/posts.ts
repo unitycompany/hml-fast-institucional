@@ -416,3 +416,67 @@ const BLOG_POSTS: BlogPost[] = [
 ];
 
 export default BLOG_POSTS;
+
+/* ── Artigos do CMS FAST ─────────────────────────────────
+   Publicados no painel do CMS e lidos na publicação do site. Entram junto com os posts acima;
+   se o slug coincidir, vale o post do código. O CMS guarda só título, data e texto (parágrafos
+   separados por linha em branco; linha começando com "## " vira subtítulo). */
+
+import type { CmsArtigo, CmsArtigoResumo } from "@/lib/cms";
+
+const CAPA_CMS = "/others/fachada-loja-fast-desktop.webp";
+
+function postDoCms(artigo: CmsArtigoResumo & { body?: string }): BlogPost {
+  const blocos: ContentBlock[] = (artigo.body ?? "")
+    .split(/\n\s*\n/)
+    .map((trecho) => trecho.trim())
+    .filter(Boolean)
+    .map((trecho) =>
+      /^##\s+/.test(trecho)
+        ? { type: "heading" as const, text: trecho.replace(/^##\s+/, ""), level: 2 as const }
+        : { type: "paragraph" as const, text: trecho });
+  const palavras = (artigo.body ?? artigo.summary).split(/\s+/).length;
+  return {
+    slug: artigo.slug,
+    title: artigo.title,
+    excerpt: artigo.summary,
+    category: "Novidades",
+    categoryColor: "#2E3338",
+    coverImage: CAPA_CMS,
+    coverAlt: artigo.title,
+    publishedAt: artigo.published_at.slice(0, 10),
+    readingTime: `${Math.max(1, Math.round(palavras / 200))} min`,
+    author: "Fast Sistemas Construtivos",
+    tags: [],
+    content: blocos,
+  };
+}
+
+/** Resumos do CMS no formato do blog (sem os posts do código com o mesmo slug). */
+export function postsDoCms(artigos: CmsArtigoResumo[]): BlogPost[] {
+  const doCodigo = new Set(BLOG_POSTS.map((p) => p.slug));
+  return artigos.filter((a) => !doCodigo.has(a.slug)).map(postDoCms);
+}
+
+/** Posts do código + do CMS, mais recentes primeiro (para gerar as páginas e o sitemap). */
+export async function todosOsPosts(): Promise<BlogPost[]> {
+  const { artigosDoCms } = await import("@/lib/cms");
+  return juntarPosts(getAllPosts(), postsDoCms(await artigosDoCms()));
+}
+
+/** Post do código ou, se não houver, o artigo completo do CMS. */
+export async function postPeloSlug(slug: string): Promise<BlogPost | undefined> {
+  const doCodigo = getPostBySlug(slug);
+  if (doCodigo) return doCodigo;
+  const { artigoDoCms } = await import("@/lib/cms");
+  const artigo: CmsArtigo | null = await artigoDoCms(slug);
+  return artigo ? postDoCms(artigo) : undefined;
+}
+
+/** Junta duas listas de posts sem repetir slug, mais recentes primeiro. */
+export function juntarPosts(a: BlogPost[], b: BlogPost[]): BlogPost[] {
+  const vistos = new Set<string>();
+  return [...a, ...b]
+    .filter((p) => (vistos.has(p.slug) ? false : (vistos.add(p.slug), true)))
+    .sort((x, y) => new Date(y.publishedAt).getTime() - new Date(x.publishedAt).getTime());
+}

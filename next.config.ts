@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// CMS FAST: um código por publicação, para o cache de buscas (que a Vercel guarda entre
+// publicações) não servir o conteúdo antigo do CMS. Os workers da build herdam o mesmo valor.
+process.env.CMS_BUILD_ID ||= String(Date.now());
+
 const githubPagesBasePath = (() => {
 	// Ex: "/i-fast-sistemas-construtivos"
 	const raw = process.env.NEXT_PUBLIC_BASE_PATH || "";
