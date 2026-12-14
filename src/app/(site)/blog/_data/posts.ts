@@ -34,8 +34,8 @@ export interface BlogPost {
 }
 
 export type ContentBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string; level: 2 | 3 | 4 }
+  | { type: "paragraph"; text: string; align?: "center" | "right" | "justify" }
+  | { type: "heading"; text: string; level: 2 | 3 | 4; align?: "center" | "right" | "justify" }
   | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "list"; ordered?: boolean; items: string[] }
   | { type: "quote"; text: string; cite?: string }
@@ -431,8 +431,49 @@ import type { CmsArtigo, CmsArtigoResumo } from "@/lib/cms";
 
 const CAPA_CMS = "/others/fachada-loja-fast-desktop.webp";
 
-function postDoCms(artigo: CmsArtigoResumo & { body?: string }): BlogPost {
-  const blocos: ContentBlock[] = (artigo.body ?? "")
+/* Texto formatado do CMS (body_html, já limpo pela API): cada bloco do topo vira um ContentBlock. */
+const TOPO = /<(\/?)(p|h2|h3|ul|ol|blockquote)(\s[^>]*)?>/g;
+const ITENS = /<(\/?)(li|ul|ol)(\s[^>]*)?>/g;
+
+function partesDoTopo(html: string, padrao: RegExp, nivel: string[]) {
+  const partes: { tag: string; attrs: string; dentro: string }[] = [];
+  let profundidade = 0, inicio = 0, tag = "", attrs = "";
+  for (const m of html.matchAll(padrao)) {
+    if (!m[1]) {
+      if (profundidade === 0 && nivel.includes(m[2])) { tag = m[2]; attrs = m[3] ?? ""; inicio = m.index! + m[0].length; }
+      profundidade++;
+    } else if (--profundidade === 0 && tag) {
+      partes.push({ tag, attrs, dentro: html.slice(inicio, m.index) });
+      tag = "";
+    }
+  }
+  return partes;
+}
+
+function textoPuro(html: string) {
+  return html.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+}
+
+function alinhamento(attrs: string) {
+  return (/text-align:\s*(center|right|justify)/.exec(attrs)?.[1] as "center" | "right" | "justify" | undefined);
+}
+
+function blocosDoHtml(html: string): ContentBlock[] {
+  return partesDoTopo(html, TOPO, ["p", "h2", "h3", "ul", "ol", "blockquote"]).flatMap((parte): ContentBlock[] => {
+    const align = alinhamento(parte.attrs);
+    if (parte.tag === "h2" || parte.tag === "h3")
+      return [{ type: "heading", text: textoPuro(parte.dentro), level: parte.tag === "h2" ? 2 : 3, ...(align ? { align } : {}) }];
+    if (parte.tag === "ul" || parte.tag === "ol")
+      return [{ type: "list", ordered: parte.tag === "ol",
+        items: partesDoTopo(parte.dentro, ITENS, ["li"]).map(li => li.dentro.replace(/<\/p>\s*<p>/g, "<br>").replace(/<\/?p>/g, "")) }];
+    if (parte.tag === "blockquote") return [{ type: "quote", text: textoPuro(parte.dentro.replace(/<\/p>\s*<p>/g, " ")) }];
+    return parte.dentro.trim() ? [{ type: "paragraph", text: parte.dentro, ...(align ? { align } : {}) }] : [];
+  });
+}
+
+function postDoCms(artigo: CmsArtigoResumo & { body?: string; body_html?: string }): BlogPost {
+  const blocos: ContentBlock[] = artigo.body_html ? blocosDoHtml(artigo.body_html) : (artigo.body ?? "")
     .split(/\n\s*\n/)
     .map((trecho) => trecho.trim())
     .filter(Boolean)

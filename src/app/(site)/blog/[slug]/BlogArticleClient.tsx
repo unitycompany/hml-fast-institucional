@@ -1052,13 +1052,13 @@ function renderBlock(block: ContentBlock, idx: number) {
   const el = (() => {
     switch (block.type) {
       case "paragraph":
-        return <Paragraph dangerouslySetInnerHTML={{ __html: block.text }} />;
+        return <Paragraph style={block.align ? { textAlign: block.align } : undefined} dangerouslySetInnerHTML={{ __html: block.text }} />;
 
       case "heading": {
         const Tag = `h${block.level}` as const;
         return (
           <Heading>
-            <Tag id={block.level === 2 ? `secao-${idx}` : undefined}>{block.text}</Tag>
+            <Tag id={block.level === 2 ? `secao-${idx}` : undefined} style={block.align ? { textAlign: block.align } : undefined}>{block.text}</Tag>
           </Heading>
         );
       }
