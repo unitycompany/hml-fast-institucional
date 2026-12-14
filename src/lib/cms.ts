@@ -16,6 +16,10 @@ const TEMPO_LIMITE_MS = 10000;
 // muda a cada publicação (next.config.ts): o cache de uma publicação não vale para a próxima
 const PUBLICACAO = process.env.CMS_BUILD_ID ?? "0";
 
+export function urlDoContadorCms() {
+  return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/visit` : "";
+}
+
 export type CmsSite = {
   name: string;
   domain: string;

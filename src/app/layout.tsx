@@ -13,7 +13,8 @@ import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 import { absoluteUrl, jsonLdOrganization, jsonLdWebSite, SITE_URL } from "@/app/seo";
 import { GTM_ID, gtmHeadScript } from "@/utils/gtm";
-import { artigosDoCms, gtmDoCms, paginaDoCms, siteDoCms } from "@/lib/cms";
+import { artigosDoCms, gtmDoCms, paginaDoCms, siteDoCms, urlDoContadorCms } from "@/lib/cms";
+import ContadorCms from "@/components/ContadorCms";
 import { ConteudoProvider } from "@/components/ConteudoCms";
 import { postsDoCms } from "@/app/(site)/blog/_data/posts";
 
@@ -172,6 +173,7 @@ export default async function RootLayout({
         <link rel="preload" as="image" type="image/webp" href="/logo-fast-sistemas-construtivos-2026.webp" />
       </head>
       <body>
+        <Suspense fallback={null}><ContadorCms endpoint={urlDoContadorCms()} /></Suspense>
         <Suspense fallback={null}>
           <ConteudoProvider cms={pagina} artigos={postsDoCms(artigos)}>
             <AppShell>{children}</AppShell>
