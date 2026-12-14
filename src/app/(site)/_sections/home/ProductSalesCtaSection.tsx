@@ -57,7 +57,7 @@ const ProductSalesContainer = styled(motion.section)`
       letter-spacing: -1px;
       color: var(--color-on-photo);
       font-family: var(--font-display);
-      max-width: 600px;
+      max-width: min(600px, 100%);
       text-align: center;
 
       @media (max-width: 768px) {
@@ -73,6 +73,7 @@ const ProductSalesContainer = styled(motion.section)`
       color: var(--color-muted-white);
       font-family: var(--font-display);
       width: 80%;
+      max-width: 100%;
       text-align: center;
 
       @media (max-width: 768px) {
@@ -85,9 +86,23 @@ const ProductSalesContainer = styled(motion.section)`
       align-items: center;
       justify-content: center;
       gap: 8px;
+      /* botões com texto do CMS: nunca passam da largura da faixa; texto longo quebra em linhas */
+      max-width: 100%;
 
       @media (max-width: 768px) {
         flex-direction: column;
+      }
+
+      & > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      & button {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
       }
     }
 

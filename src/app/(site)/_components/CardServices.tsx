@@ -123,13 +123,16 @@ const Card = styled.div`
         flex-direction: column;
         text-align: center;
         gap: 18px;
-        height: 260px;
-        padding: 0 48px;
+        /* altura mínima no lugar da fixa: título/descrição do CMS mais longos aumentam o cartão
+           (e o flex: 1 iguala os cartões vizinhos) */
+        min-height: 260px;
+        flex: 1 0 auto;
+        padding: 24px 48px;
         border-radius: 12px;
         background-color: var(--color-bg);
 
         @media (max-width: 768px) {
-            padding: 0 24px;
+            padding: 24px;
         }
 
         &-title {
@@ -138,9 +141,11 @@ const Card = styled.div`
             color: var(--color-dark);
             font-family: var(--font-display);
             letter-spacing: -1px;
+            max-width: 100%;
         }
 
         &-description {
+            max-width: 100%;
             font-size: 16px;
             font-weight: 300;
             color: var(--color-muted);

@@ -26,6 +26,7 @@ const ClientsContainer = styled(motion.section)`
       gap: 32px;
       flex: 1;
       flex-direction: row;
+      max-width: 100%;
 
       @media (max-width: 768px) {
           flex-direction: column;
@@ -39,7 +40,8 @@ const ClientsContainer = styled(motion.section)`
           letter-spacing: -1px;
           color: var(--color-dark);
           font-family: var(--font-display);
-          max-width: 600px;
+          max-width: min(600px, 100%);
+          min-width: 0;
           text-align: center;
 
           @media (max-width: 768px) {

@@ -38,6 +38,10 @@ body {
 
 .app-main {
   flex: 1;
+  /* Textos editáveis no CMS (e o resto do conteúdo): palavra que não cabe na linha quebra em vez de
+     vazar do container. Só age quando a palavra não cabe; com os textos atuais nada muda.
+     Ajustes de cada bloco (min-width: 0, max-width: 100%...) ficam nos componentes. */
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 768px) {

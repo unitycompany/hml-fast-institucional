@@ -117,6 +117,8 @@ const FeaturedCard = styled(motion.article)`
 
   & .featured__content {
     width: 45%;
+    /* título/resumo longos do CMS não alargam a coluna de texto */
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -348,14 +350,15 @@ const ListaDePosts = styled.div`
 const Grid = styled(CarrosselMobile)`
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, 1fr): título longo de um artigo do CMS não alarga a coluna nem desalinha os vizinhos */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 
-  & > a { display: flex; }
-  & > a > article { flex: 1; }
+  & > a { display: flex; min-width: 0; }
+  & > a > article { flex: 1; min-width: 0; }
 
   @media (max-width: 1024px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media (max-width: 768px) {

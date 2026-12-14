@@ -49,11 +49,19 @@ const Container = styled(motion.section)`
     gap: 18px;
     flex: 1;
     flex-direction: column;
+    /* texto longo do CMS não alarga a coluna nem empurra a grade de marcas */
+    min-width: 0;
 
     @media (max-width: 768px) {
       flex-direction: column;
       gap: 16px;
       width: 100%;
+    }
+
+    /* coluna alinhada à esquerda: título e texto do CMS não passam da largura dela */
+    &__title,
+    &__description {
+      max-width: 100%;
     }
 
     &__title {
@@ -105,6 +113,10 @@ const Container = styled(motion.section)`
         padding: 8px 12px;
         border-radius: 99px;
         width: max-content;
+        /* segmento do CMS mais longo: quebra em linhas dentro da coluna */
+        max-width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
         border: 1px solid var(--color-border);
 
         @media (max-width: 768px) {
@@ -137,6 +149,7 @@ const Container = styled(motion.section)`
 
   & .companies {
     width: 50%;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -206,7 +219,9 @@ const Container = styled(motion.section)`
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        /* descrição do CMS maior que o cartão: rola dentro dele em vez de ser cortada */
+        justify-content: safe center;
+        overflow-y: auto;
         padding: 14px 12px;
         gap: 10px;
         text-align: center;
@@ -229,6 +244,7 @@ const Container = styled(motion.section)`
 
       &-overlay-logo {
         width: 100%;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -245,6 +261,7 @@ const Container = styled(motion.section)`
       }
 
       &-overlay-desc {
+        max-width: 100%;
         font-family: var(--font-body);
         font-size: 11.5px;
         font-weight: 300;

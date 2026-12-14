@@ -32,6 +32,8 @@ const AboutSectionContainer = styled(motion.section)`
         gap: 260px;
         flex: 1;
         flex-direction: row;
+        /* textos do CMS: o bloco nunca passa da largura da seção */
+        max-width: 100%;
 
         @media (max-width: 768px) {
             flex-direction: column;
@@ -46,6 +48,8 @@ const AboutSectionContainer = styled(motion.section)`
             color: var(--color-dark);
             font-family: var(--font-display);
             flex: 1;
+            min-width: 0;
+            max-width: 100%;
 
             @media (max-width: 768px) {
                 font-size: 28px;
@@ -60,6 +64,8 @@ const AboutSectionContainer = styled(motion.section)`
             color: var(--color-muted);
             font-family: var(--font-display);
             flex: 1;
+            min-width: 0;
+            max-width: 100%;
 
             @media (max-width: 768px) {
                 font-size: 16px;
@@ -93,6 +99,12 @@ const Carousel = styled.div`
             align-items: flex-start;
             justify-content: center;
             gap: 12px;
+
+            /* número e texto do CMS ficam dentro do slide, mesmo mais longos */
+            & .number,
+            & .description {
+                max-width: 100%;
+            }
 
             & .number {
                 font-size: 62px;

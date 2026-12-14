@@ -41,6 +41,12 @@ const Carousel = styled.div`
       width: 100%;
   }
 
+  /* cartões lado a lado com a mesma altura, mesmo quando um texto do CMS é mais longo */
+  & .swiper-slide {
+      height: auto;
+      display: flex;
+  }
+
   & .controls {
     width: 100%;
     display: flex;

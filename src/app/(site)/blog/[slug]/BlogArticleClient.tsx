@@ -134,7 +134,8 @@ const HeroSection = styled(motion.header)`
     line-height: 105%;
     letter-spacing: -1.5px;
     color: var(--color-dark);
-    max-width: 820px;
+    /* título longo do CMS fica dentro da coluna (o cabeçalho alinha à esquerda, sem esticar) */
+    max-width: min(820px, 100%);
 
     @media (max-width: 768px) {
       font-size: 28px;
@@ -147,7 +148,7 @@ const HeroSection = styled(motion.header)`
     font-size: 18px;
     line-height: 155%;
     color: var(--color-muted);
-    max-width: 700px;
+    max-width: min(700px, 100%);
 
     @media (max-width: 768px) {
       font-size: 16px;
