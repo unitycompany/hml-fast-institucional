@@ -5,6 +5,7 @@
   "author": "Aleph Silva Ramos <alephdeveloper> (https://github.com/alephsramosdev)",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/blog-do-cms.mjs",
     "build": "next build && next-image-export-optimizer && node scripts/idioma-html.mjs",
     "start": "next start"
   },

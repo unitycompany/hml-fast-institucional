@@ -25,7 +25,9 @@ Ao criar ou alterar uma página, entregue junto a versão em espanhol:
 
 Sem exceções: Políticas (`src/app/es/politicas/...`, texto jurídico — mudanças passam pelo jurídico nos dois
 idiomas), páginas em construção e artigos do blog também têm versão em espanhol.
-Artigo novo do blog: acrescentar a tradução em `src/app/(site)/blog/_data/posts.es.ts` (mesmo slug).
+Artigos do blog: ficam no CMS FAST (Conteúdo → Artigos), com a versão em espanhol na aba Espanhol do artigo.
+`scripts/blog-do-cms.mjs` (prebuild) grava `blog/_data/artigos-fast/lista.json`, `lista.es.json`, `conteudo/<slug>.json`
+e as capas em `public/blog/cms/`. Não editar esses arquivos à mão: a próxima publicação sobrescreve.
 
 ## Forma de trabalho
 
