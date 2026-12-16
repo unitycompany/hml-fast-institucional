@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/blog-do-cms.mjs",
-    "build": "next build && next-image-export-optimizer && node scripts/idioma-html.mjs",
+    "build": "next build && next-image-export-optimizer && node scripts/idioma-html.mjs && node scripts/seo-cms.mjs out fastsistemasconstrutivos.com.br",
     "start": "next start"
   },
   "dependencies": {
