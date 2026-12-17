@@ -17,7 +17,6 @@ const REGIAO_POR_UF: Record<string, string> = {
     ES: "Sudeste", MG: "Sudeste", RJ: "Sudeste", SP: "Sudeste",
     PR: "Sul", RS: "Sul", SC: "Sul",
 };
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useIdioma } from "@/i18n/useIdioma";
 import { LOJAS_ES } from "./es";
@@ -125,7 +124,6 @@ const LojasContent = styled.main`
 export default function LojasClient() {
   const { t } = useIdioma(LOJAS_ES);
     const [selectedStoreId, setSelectedStoreId] = useState<string | null>(null);
-    const searchParams = useSearchParams();
     const autoSelectedRef = useRef<string | null>(null);
     const [storeUnits, setStoreUnits] = useState<StoreUnit[]>(STORE_UNITS_STATIC);
 
@@ -174,7 +172,9 @@ export default function LojasClient() {
     );
 
     useEffect(() => {
-        const fromQuery = searchParams.get("store");
+        // lido direto da URL (sem useSearchParams): assim a página inteira, com o H1 e as lojas,
+        // sai pronta no HTML do export estático em vez de aparecer só depois do JavaScript
+        const fromQuery = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("store") : null;
         const fromHash = typeof window !== "undefined"
             ? (window.location.hash?.match(/^#store-card-(.+)$/)?.[1] ?? null)
             : null;
@@ -184,7 +184,7 @@ export default function LojasClient() {
         if (autoSelectedRef.current === storeId) return;
         autoSelectedRef.current = storeId;
         handleSelectStore(storeId);
-    }, [handleSelectStore, searchParams]);
+    }, [handleSelectStore]);
 
     return (
         <LojasContent>

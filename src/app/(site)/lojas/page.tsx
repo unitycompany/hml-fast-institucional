@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import LojasClient from "./LojasClient";
 import { jsonLdLojas, lojasParaSeo } from "@/app/_seo/lojasSchema";
 
@@ -13,9 +12,7 @@ export default async function LojasPage() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLojas(lojas)) }}
       />
-      <Suspense fallback={null}>
-        <LojasClient />
-      </Suspense>
+      <LojasClient />
     </>
   );
 }
