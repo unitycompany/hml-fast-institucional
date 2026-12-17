@@ -14,23 +14,30 @@ const Container = styled(motion.section)`
     flex-direction: column;
     justify-content: center;
     height: 60svh;
+    /* texto centralizado na foto, que começa abaixo do cabeçalho */
+    padding-top: 88px;
     position: relative;
     overflow-x: visible;
     overflow-y: clip;
 
     @media (max-width: 768px) {
         height: 60svh;
+        padding-top: 8px;
     }
 
     & .bg {
         position: absolute;
-        top: 0;
+        /* começa abaixo do cabeçalho fixo (72px) para os cantos arredondados aparecerem */
+        top: 88px;
+        bottom: 0;
         left: 0;
-        width: 100vw;
-        left: 50%;
-        transform: translateX(-50%);
-        height: 100%;
+        width: 100%;
+
+        @media (max-width: 768px) {
+            top: 8px;
+        }
         overflow: hidden;
+        border-radius: var(--radius-imagem, 20px);
         z-index: -1;
         background-image: var(--hero-bg, none);
         background-size: cover;
@@ -124,7 +131,7 @@ const Container = styled(motion.section)`
     }
 
     & .hero__logo {
-        width: 100vw;
+        width: 100%;
         position: absolute;
         left: 50%;
         bottom: 0;

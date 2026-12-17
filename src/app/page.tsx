@@ -18,7 +18,7 @@ function HeroFallback() {
       className="hero-fallback"
       style={{
         width: "100%",
-        borderRadius: "24px",
+        borderRadius: "20px",
         position: "relative",
         overflow: "hidden",
       }}
@@ -36,10 +36,11 @@ function HeroFallback() {
 
 const Container = styled.div`
     width: 100%;
-    margin-top: 72px;
+    /* 72px do cabeçalho fixo + 16px de respiro acima do banner */
+    margin-top: 88px;
 
     @media (max-width: 768px) {
-        margin-top: 0!important;
+        margin-top: 16px!important;
     }
 `
 
@@ -87,7 +88,7 @@ export default function Home() {
         .hero-fallback__skeleton {
           width: 100%;
           height: 100%;
-          border-radius: 24px;
+          border-radius: 20px;
           border: 1px solid var(--color-border);
           background: linear-gradient(
             90deg,

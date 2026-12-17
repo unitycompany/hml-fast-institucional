@@ -75,8 +75,9 @@ const AboutSectionContainer = styled(motion.section)`
 
     & > .fachada {
         display: block;
-        width: 100vw;
-        margin-inline: calc(50% - 50vw);
+        width: 100%;
+        border-radius: var(--radius-imagem, 20px);
+        overflow: hidden;
 
         & > img {
             display: block;

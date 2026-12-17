@@ -11,8 +11,8 @@ import { motion } from "framer-motion";
 import { useMicroHover, useSectionMotion } from "@/utils/motion";
 
 const ProductSalesContainer = styled(motion.section)`
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  border-radius: var(--radius-imagem, 20px);
   position: relative;
   display: flex;
   align-items: center;

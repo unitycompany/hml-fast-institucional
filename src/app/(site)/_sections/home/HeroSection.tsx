@@ -12,9 +12,8 @@ import Link from "next/link";
 import { useConteudo } from "@/components/ConteudoCms";
 
 const HeroContainer = styled.section`
-  /* Banner de ponta a ponta: sai do container central e ocupa a largura da tela, sem cantos arredondados */
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  /* Banner na largura do conteúdo (não ocupa a tela inteira), com cantos arredondados */
+  width: 100%;
   position: relative;
 
   & .controls {
@@ -28,10 +27,14 @@ const HeroContainer = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    /* setas centralizadas na borda do banner */
+    left: -24px;
+    right: -24px;
+    padding: 0;
 
     @media (max-width: 768px) {
-      padding: 0 10px;
+      left: -20px;
+      right: -20px;
     }
 
     &__prev, &__next {
@@ -77,7 +80,7 @@ const HeroContainer = styled.section`
     padding: 0;
     z-index: 1;
     background: transparent!important;
-    border-radius: 0;
+    border-radius: var(--radius-imagem, 20px);
     overflow: hidden;
 
     @media (max-width: 768px) {
