@@ -134,7 +134,9 @@ const HeaderContainer = styled("header", {
 
         & .header__menu { display: none; }
         & .header__nav { display: flex; }
-        & .header__logo img { width: 168px; }
+        & .header__logo img { width: 210px; }
+        /* PC de tela estreita: logo um pouco menor para o menu caber */
+        @media (max-width: 1259px) { & .header__logo.header__logo img { width: 168px; } }
     }
 
     & .header__logo {
@@ -147,12 +149,12 @@ const HeaderContainer = styled("header", {
 
         & img {
             object-fit: contain;
-            width: 180px;
+            width: 210px;
             height: auto;
             cursor: pointer;
 
             @media (max-width: 768px) {
-                width: 140px;
+                width: 170px;
             }
         }
     }

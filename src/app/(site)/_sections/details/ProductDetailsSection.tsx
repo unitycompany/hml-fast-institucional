@@ -4,6 +4,7 @@ import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import { FreeMode, Grid } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
@@ -464,7 +465,7 @@ export default function ProductDetailsSection({
             <Text as="h1" className="product__header-title">
                 {title}
             </Text>
-            <Button variant="solid" className="product__header-button" onClick={() => openContactConversionPopup({ buttonId: "produto_detalhes_contato", section: "detalhes-produto", label: "Entrar em contato" })}>
+            <Button variant="solid" className="product__header-button btn-contato" onClick={() => openContactConversionPopup({ buttonId: "produto_detalhes_contato", section: "detalhes-produto", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </motion.div>
@@ -501,6 +502,43 @@ export default function ProductDetailsSection({
                         {descriptionProductFixed}
                     </Text>
                 </aside>
+            </motion.div>
+            <motion.div 
+                className="controls" 
+                aria-label={t("Controles do carrossel")}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.3 }}
+            >
+                <motion.div
+                    className="controls__prev"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t("Opção anterior")}
+                    onClick={() => swiperRef.current?.slidePrev()}
+                    onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
+                    }}
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.95 }}
+                >
+                    <ArrowLeftIcon aria-hidden="true" />
+                </motion.div>
+                <motion.div
+                    className="controls__next"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t("Próxima opção")}
+                    onClick={() => swiperRef.current?.slideNext()}
+                    onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
+                    }}
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.95 }}
+                >
+                    <ArrowRightIcon aria-hidden="true" />
+                </motion.div>
             </motion.div>
             <motion.aside 
                 className="product__container-carousel"
@@ -585,45 +623,9 @@ export default function ProductDetailsSection({
                             </motion.div>
                         </SwiperSlide>
                     ))}
+                  <PontosSwiper />
                 </Swiper>
             </motion.aside>
-            <motion.div 
-                className="controls" 
-                aria-label={t("Controles do carrossel")}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.3 }}
-            >
-                <motion.div
-                    className="controls__prev"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={t("Opção anterior")}
-                    onClick={() => swiperRef.current?.slidePrev()}
-                    onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
-                    }}
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                >
-                    <ArrowLeftIcon aria-hidden="true" />
-                </motion.div>
-                <motion.div
-                    className="controls__next"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={t("Próxima opção")}
-                    onClick={() => swiperRef.current?.slideNext()}
-                    onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
-                    }}
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                >
-                    <ArrowRightIcon aria-hidden="true" />
-                </motion.div>
-            </motion.div>
         </main>
     </Container>
 }

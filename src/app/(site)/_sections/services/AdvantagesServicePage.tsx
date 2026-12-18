@@ -5,6 +5,7 @@ import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
 import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import CardAdvantage from "./_components/CardAdvantage";
 import { motion } from "framer-motion";
 import { useSectionMotionOnce } from "@/utils/motion";
@@ -233,7 +234,7 @@ export default function AdvantagesServicePage({
                 {/* Cada página define o próprio título (antes estava fixo para todas) */}
                 {title || t("Parece mágica, mas é tecnologia")}
             </Text>
-            <Button variant="solid" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_vantagens_contato", section: "vantagens-servico", label: "Entrar em contato" })}>
+            <Button className="btn-contato" variant="solid" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_vantagens_contato", section: "vantagens-servico", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </header>
@@ -336,6 +337,7 @@ export default function AdvantagesServicePage({
                         />
                     </SwiperSlide>
                 ))}
+              <PontosSwiper />
             </Swiper>
         </div>
     </Container>;

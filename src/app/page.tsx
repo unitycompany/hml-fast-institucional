@@ -82,8 +82,8 @@ export default function Home() {
       {/* o banner principal é imagem (arte com texto): o H1 da home fica só para leitores de tela e buscadores */}
       <h1 className="sr-only">{t("Fast Sistemas Construtivos: construção a seco com Steel Frame, Drywall e Acústica")}</h1>
       <style>{`
-        .hero-fallback { height: 72svh; }
-        @media (max-width: 768px) { .hero-fallback { height: 62svh; } }
+        .hero-fallback { aspect-ratio: 2000 / 667; height: auto; }
+        @media (max-width: 768px) { .hero-fallback { aspect-ratio: 1000 / 667; } }
 
         .hero-fallback__skeleton {
           width: 100%;

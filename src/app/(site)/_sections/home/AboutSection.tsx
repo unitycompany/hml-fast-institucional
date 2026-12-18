@@ -4,6 +4,7 @@ import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
 import { useConteudo } from "@/components/ConteudoCms";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import "swiper/css";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
@@ -181,8 +182,10 @@ export default function AboutSection() {
                 nextSlideMessage: t('Próxima estatística'),
             }}
             breakpoints={{
+                /* no celular passa de 2 em 2: 4 números = 2 pontinhos (1-2 e 3-4) */
                 0: {
                     slidesPerView: 2,
+                    slidesPerGroup: 2,
                     spaceBetween: 16,
                 },
                 1024: {
@@ -223,6 +226,7 @@ export default function AboutSection() {
                     {t(c.texto4)}
                 </Text>
             </SwiperSlide>
+          <PontosSwiper />
         </Swiper>
     </Carousel>
   </AboutSectionContainer>

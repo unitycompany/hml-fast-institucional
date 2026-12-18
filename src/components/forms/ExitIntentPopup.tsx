@@ -314,7 +314,7 @@ export default function ExitIntentPopup() {
                             </ul>
 
                             <div className="exit__buttons">
-                                <Button variant="solid" onClick={handleContact}>
+                                <Button className="btn-contato" variant="solid" onClick={handleContact}>
                                     {t("Falar com especialista")}
                                 </Button>
                                 <Button variant="outline" onClick={handleLojas}>

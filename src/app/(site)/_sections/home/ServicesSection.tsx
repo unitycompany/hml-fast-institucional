@@ -5,6 +5,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { useConteudo } from "@/components/ConteudoCms";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import CardService from "../../_components/CardServices";
 import "swiper/css";
@@ -98,6 +99,28 @@ export default function ServicesSection() {
   return <ServicesSectionContainer aria-label={t("Nossos serviços")} {...sectionMotion}>
     <div className="bg" aria-hidden="true"></div>
     <Carousel role="region" aria-label={t("Carrossel de serviços")}>
+      <div className="controls" aria-label={t("Controles do carrossel")}>
+        <div 
+          className="controls__prev"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Serviço anterior")}
+          onClick={() => swiperRef.current?.slidePrev()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slidePrev(); }}
+        >
+          <ArrowLeftIcon aria-hidden="true" />
+        </div>
+        <div 
+          className="controls__next"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Próximo serviço")}
+          onClick={() => swiperRef.current?.slideNext()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slideNext(); }}
+        >
+          <ArrowRightIcon aria-hidden="true" />
+        </div>
+      </div>
       <Swiper
         modules={[Autoplay, A11y]}
         spaceBetween={8}
@@ -133,29 +156,8 @@ export default function ServicesSection() {
             </SwiperSlide>
           ))
         }
+        <PontosSwiper />
       </Swiper>
-      <div className="controls" aria-label={t("Controles do carrossel")}>
-        <div 
-          className="controls__prev"
-          role="button"
-          tabIndex={0}
-          aria-label={t("Serviço anterior")}
-          onClick={() => swiperRef.current?.slidePrev()}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slidePrev(); }}
-        >
-          <ArrowLeftIcon aria-hidden="true" />
-        </div>
-        <div 
-          className="controls__next"
-          role="button"
-          tabIndex={0}
-          aria-label={t("Próximo serviço")}
-          onClick={() => swiperRef.current?.slideNext()}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slideNext(); }}
-        >
-          <ArrowRightIcon aria-hidden="true" />
-        </div>
-      </div>
     </Carousel>
   </ServicesSectionContainer>;
 }

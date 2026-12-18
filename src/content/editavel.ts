@@ -42,13 +42,20 @@ const imagem = (url: string, alt = ""): Foto => ({ media_id: null, url, alt });
 
 /* ---------- padrões (o conteúdo do código) ---------- */
 
+/* Banners de 18/12/2026 (artes 2000×667, sem versão de celular: o celular mostra a arte inteira, menor). */
 export const BANNERS = [
-  { imagem: imagem("/banners/banner-03-desktop.webp"), imagem_mobile: imagem("/banners/banner-03-mobile.webp"),
-    alt: "Entre em contato com a Fast Sistemas Construtivos", link: "/sobre" },
-  { imagem: imagem("/banners/banner-02-desktop.webp"), imagem_mobile: imagem("/banners/banner-02-mobile.webp"),
-    alt: "Soluções em Acústica para ambientes residenciais e comerciais", link: "/atacado" },
-  { imagem: imagem("/banners/banner-01-desktop.webp"), imagem_mobile: imagem("/banners/banner-01-mobile.webp"),
-    alt: "Drywall, Acústica e Steel Frame — Fast Sistemas Construtivos", link: "https://shop.fastsistemasconstrutivos.com.br" },
+  { imagem: imagem("/banners/banner-grupo-fast-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "O maior ecossistema de construção a seco do Brasil — Grupo Fast", link: "/sobre" },
+  { imagem: imagem("/banners/banner-loja-fast-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "Sua obra começa na Loja FAST — acesse a loja online", link: "https://shop.fastsistemasconstrutivos.com.br" },
+  { imagem: imagem("/banners/banner-atacado-fast-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "Abasteça sua loja com o Atacado FAST", link: "/atacado" },
+  { imagem: imagem("/banners/banner-franquias-fast-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "Franquias do Grupo Fast: Fast Loja e Steel Conecta", link: "/virar-franqueado-fast" },
+  { imagem: imagem("/banners/banner-fast-homes-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "Fast Homes: casas e chalés pré-fabricados em steel frame", link: "/fast-homes-build" },
+  { imagem: imagem("/banners/banner-max-steel-desktop.webp"), imagem_mobile: imagem(""),
+    alt: "Max Steel: perfis para drywall e steel frame direto da fábrica", link: "/max-steel" },
 ];
 
 const SERVICOS = [

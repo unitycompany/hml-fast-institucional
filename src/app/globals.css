@@ -807,16 +807,23 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
    BOTÕES — PADRÃO "PERFIL DE AÇO"
    Linguagem de construção: cantos retos com um canto chanfrado (corte de perfil
    metálico), texto em caixa alta. Fonte única do estilo dos botões do site.
-   - Principal: grafite aço (#2E3338); hover grafite mais escuro (#1F2327).
-   - Secundário: branco com contorno grafite; hover grafite.
-   Sem vermelho nos botões (vermelho só como acento pontual da marca).
+   - Principal: vermelho escuro da marca (#7D1715); hover vermelho Fast (#A91918).
+   - Secundário: branco com contorno e texto pretos (#191A1A); hover preenchido.
+   - Contato: verde do WhatsApp (#128C3E), texto branco. Cores definidas nas variáveis logo abaixo.
    Para voltar ao padrão anterior: .claude-backup/2026-11-30-botoes-perfil-aco/globals.css
    ========================================== */
 
-/* Cores dos botões: grafite aço */
+/* Cores dos botões: paleta da marca Fast
+   - Principal: vermelho escuro Fast (#7D1715) com texto branco; hover vermelho Fast (#A91918).
+   - Secundário: contorno e texto pretos (#191A1A); hover preenchido. Sem azul-ardósia no site.
+   - Contato: verde (mais abaixo). O grafite continua nas faixas e detalhes (--btn-grafite). */
 .app-shell {
     --btn-grafite: #2E3338;
     --btn-grafite-hover: #1F2327;
+    --btn-principal: #7D1715;
+    --btn-principal-hover: #A91918;
+    --btn-principal-texto: #FFFFFF;
+    --btn-secundario: #191A1A;
 }
 
 .app-shell :is(
@@ -860,11 +867,11 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .franquia__perfil-acao,
     .form__enviar
 ) {
-    --btn-color: var(--btn-grafite) !important;
-    --btn-on: #FFFFFF !important;
-    background: var(--btn-grafite) !important;
-    color: #FFFFFF !important;
-    border: 1px solid var(--btn-grafite) !important;
+    --btn-color: var(--btn-principal) !important;
+    --btn-on: var(--btn-principal-texto) !important;
+    background: var(--btn-principal) !important;
+    color: var(--btn-principal-texto) !important;
+    border: 1px solid var(--btn-principal) !important;
 }
 
 .app-shell :is(
@@ -875,9 +882,9 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .form__enviar
 ):not(:disabled):not([aria-disabled="true"]):hover,
 .app-shell .franquia__perfil:hover .franquia__perfil-acao {
-    background: var(--btn-grafite-hover) !important;
-    border-color: var(--btn-grafite-hover) !important;
-    color: #FFFFFF !important;
+    background: var(--btn-principal-hover) !important;
+    border-color: var(--btn-principal-hover) !important;
+    color: var(--btn-principal-texto) !important;
 }
 
 /* ── Secundário: branco com contorno → preto ── */
@@ -887,13 +894,13 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .library-button,
     .botao:not(.botao--primario)
 ) {
-    --btn-color: var(--btn-grafite) !important;
+    --btn-color: var(--btn-secundario) !important;
     --btn-on: #FFFFFF !important;
-    color: var(--btn-grafite) !important;
-    border: 1.5px solid var(--btn-grafite) !important;
+    color: var(--btn-secundario) !important;
+    border: 1.5px solid var(--btn-secundario) !important;
     /* traço diagonal do chanfro (o contorno some no corte) */
     background:
-        linear-gradient(to top right, transparent calc(50% - 1px), var(--btn-grafite) calc(50% - 1px), var(--btn-grafite) calc(50% + 0.75px), transparent calc(50% + 0.75px))
+        linear-gradient(to top right, transparent calc(50% - 1px), var(--btn-secundario) calc(50% - 1px), var(--btn-secundario) calc(50% + 0.75px), transparent calc(50% + 0.75px))
         top right / var(--chanfro) var(--chanfro) no-repeat,
         #FFFFFF !important;
 }
@@ -904,8 +911,115 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .library-button,
     .botao:not(.botao--primario)
 ):not(:disabled):not([aria-disabled="true"]):hover {
-    background: var(--btn-grafite) !important;
-    border-color: var(--btn-grafite) !important;
+    background: var(--btn-secundario) !important;
+    border-color: var(--btn-secundario) !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Destaque de artigos do Blog (LibraryHighlight): "Ler artigo" e "Ver todos os artigos" como link de
+   texto preto, sem caixa (sem fundo, sem borda, sem chanfro); sublinhado no hover ── */
+.app-shell :is(.library-read, .library-button).library-read,
+.app-shell :is(.library-read, .library-button).library-button {
+    background: none !important;
+    border: 0 !important;
+    clip-path: none !important;
+    padding: 6px 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    color: #191A1A !important;
+}
+
+/* (com os mesmos :not da regra geral de hover dos botões, para vencê-la: sem fundo preto ao passar o mouse) */
+.app-shell :is(.library-read, .library-button).library-read:not(:disabled):not([aria-disabled="true"]):hover,
+.app-shell :is(.library-read, .library-button).library-button:not(:disabled):not([aria-disabled="true"]):hover {
+    background: none !important;
+    color: #191A1A !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+/* ── Neutro: branco com contorno e texto pretos; hover preenchido (ex.: os 3 cards da Home) ── */
+.app-shell .btn-neutro.btn-neutro.btn-neutro {
+    --btn-color: #191A1A !important;
+    --btn-on: #FFFFFF !important;
+    color: #191A1A !important;
+    border: 1.5px solid #191A1A !important;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1px), #191A1A calc(50% - 1px), #191A1A calc(50% + 0.75px), transparent calc(50% + 0.75px))
+        top right / var(--chanfro) var(--chanfro) no-repeat,
+        #FFFFFF !important;
+}
+
+.app-shell .btn-neutro.btn-neutro.btn-neutro:not(:disabled):not([aria-disabled="true"]):hover {
+    background: #191A1A !important;
+    border-color: #191A1A !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Contato: verde do botão do WhatsApp (#128C3E), texto branco (botões de "Entrar em contato", "Fale com um especialista", "Falar sobre minha obra"...) ──
+   Mesmo formato dos outros botões, só a cor muda. Usar a classe "btn-contato" junto do botão.
+   (seletor repetido para vencer as regras de principal/secundário acima) */
+.app-shell .btn-contato.btn-contato.btn-contato {
+    --btn-color: #128C3E !important;
+    --btn-on: #FFFFFF !important;
+    background: #128C3E !important;
+    color: #FFFFFF !important;
+    border: 1px solid #128C3E !important;
+}
+
+.app-shell .btn-contato.btn-contato.btn-contato:not(:disabled):not([aria-disabled="true"]):hover {
+    background: #0E7A34 !important;
+    border-color: #0E7A34 !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Faixa "Conheça as soluções do Grupo Fast": vermelho escuro da marca (#7D1715), texto branco ── */
+.app-shell .btn-grupo.btn-grupo.btn-grupo {
+    --btn-color: #7D1715 !important;
+    --btn-on: #FFFFFF !important;
+    background: #7D1715 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #7D1715 !important;
+}
+
+.app-shell .btn-grupo.btn-grupo.btn-grupo:not(:disabled):not([aria-disabled="true"]):hover {
+    background: #A91918 !important;
+    border-color: #A91918 !important;
+    color: #FFFFFF !important;
+}
+
+/* ── Loja online: vermelho forte da marca (#D21217), texto branco ──
+   Todo botão que leva à loja online (shop.fastsistemasconstrutivos.com.br) ou tem a classe "btn-loja".
+   "btn-forte": mesmo vermelho em outros botões de destaque.
+   Mesmo formato dos outros botões; vale também para os secundários (contorno) que levam à loja. */
+.app-shell :is(
+    .ui-button--solid,
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-read,
+    .library-button,
+    .card__acao,
+    .botao
+):is([href*="shop.fastsistemasconstrutivos"], .btn-loja, .btn-forte) {
+    --btn-color: #D21217 !important;
+    --btn-on: #FFFFFF !important;
+    background: #D21217 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #D21217 !important;
+}
+
+.app-shell :is(
+    .ui-button--solid,
+    .ui-button--outline,
+    .fast-cta-action,
+    .library-read,
+    .library-button,
+    .card__acao,
+    .botao
+):is([href*="shop.fastsistemasconstrutivos"], .btn-loja, .btn-forte):not(:disabled):not([aria-disabled="true"]):hover {
+    background: #A91918 !important;
+    border-color: #A91918 !important;
     color: #FFFFFF !important;
 }
 
@@ -994,17 +1108,32 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 
 .app-shell .fast-cta-fullwidth .fast-cta-title {
     font-family: var(--font-body);
-    font-size: clamp(22px, 2vw, 28px);
-    font-weight: 600;
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 700;
+    color: #191A1A;
     letter-spacing: -0.6px;
     line-height: 1.3;
 }
 
 .app-shell .fast-cta-fullwidth .fast-cta-description {
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.5;
-    color: var(--color-muted);
+    color: #4A4F54;
+}
+
+/* carrinho no botão da loja */
+.app-shell .fast-cta-action .fast-cta-carrinho {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+/* mais altura no computador; texto e botão nas bordas do conteúdo, alinhados com o resto da página */
+@media (min-width: 1000px) {
+    .app-shell .fast-cta-fullwidth {
+        padding: 56px 0 !important;
+    }
 }
 
 .app-shell .fast-cta-fullwidth .fast-cta-actions {
@@ -1111,6 +1240,40 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 }
 
 .app-shell .carrossel-mobile__seta { display: none; }
+/* as setas ficam posicionadas pelo wrap (nas laterais) */
+.app-shell .carrossel-mobile__setas { display: contents; }
+
+/* Pontinhos do carrossel (padrão do site, só no celular): CarrosselMobile e carrosséis Swiper */
+.app-shell .carrossel-pontos { display: none; }
+@media (max-width: 768px) {
+    .app-shell .carrossel-pontos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 16px;
+
+        & > span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #C9CDD1;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        & > span.ativo { background: var(--btn-grafite, #2E3338); }
+        & > span.pequeno { transform: scale(0.6); }
+    }
+    /* depois do trilho do CarrosselMobile (que tem respiro de 20px embaixo) */
+    .app-shell .carrossel-mobile + .carrossel-pontos { margin-top: 28px; }
+}
+
+@media (max-width: 768px) {
+    .app-shell .carrossel-mobile__seta--prev { left: -22px; }
+    .app-shell .carrossel-mobile__seta--next { right: -22px; }
+    /* com pontinhos embaixo, o meio do card fica um pouco acima do meio do bloco */
+    .app-shell .carrossel-mobile-wrap:has(> .carrossel-pontos) .carrossel-mobile__seta { top: calc(50% - 21px); }
+}
+
 
 @media (max-width: 768px) {
     .app-shell .carrossel-mobile {
@@ -1140,6 +1303,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
         scroll-snap-align: start;
     }
 
+    /* setas nas laterais do card, na altura do meio (descontando os pontinhos embaixo) */
     .app-shell .carrossel-mobile__seta {
         position: absolute;
         top: 50%;
@@ -1162,8 +1326,6 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
         &:focus-visible { outline: 2px solid var(--color-dark); outline-offset: 2px; }
     }
 
-    .app-shell .carrossel-mobile__seta--prev { left: -22px; }
-    .app-shell .carrossel-mobile__seta--next { right: -22px; }
 }
 
 /* Contador do carrossel (<CarrosselMobile mostrarContagem>): "1 de 41" + barra de progresso, só no celular */
@@ -1222,7 +1384,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
         scroll-snap-align: start;
     }
 
-    .app-shell .carrossel-sempre > .carrossel-mobile__seta {
+    .app-shell .carrossel-sempre .carrossel-mobile__seta {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
@@ -1245,10 +1407,101 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
         &:focus-visible { outline: 2px solid var(--color-dark); outline-offset: 2px; }
     }
 
-    .app-shell .carrossel-sempre > .carrossel-mobile__seta--prev { left: -22px; }
-    .app-shell .carrossel-sempre > .carrossel-mobile__seta--next { right: -22px; }
+    .app-shell .carrossel-sempre .carrossel-mobile__seta--prev { left: -22px; }
+    .app-shell .carrossel-sempre .carrossel-mobile__seta--next { right: -22px; }
 }
 
 @media (min-width: 769px) and (max-width: 1100px) {
     .app-shell .carrossel-sempre > .carrossel-mobile > * { flex-basis: calc((100% - 32px) / 3); }
+}
+
+/* ==========================================
+   RÓTULOS DE SEÇÃO (texto pequeno em caixa alta acima dos títulos)
+   Padrão do site: símbolo da Fast antes do texto, texto em vermelho Fast (#A91918).
+   Vale para todas as páginas, num lugar só. Rótulo novo: incluir a classe na lista abaixo.
+   Em faixa escura (grafite) o texto fica claro, porque o vermelho não teria contraste.
+   ========================================== */
+.app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px !important;
+    color: var(--rotulo-vermelho, #A91918) !important;
+}
+
+/* símbolo da Fast (a Biblioteca já traz o símbolo como imagem no próprio rótulo) */
+.app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo):not(:has(.logo-fast))::before {
+    content: "";
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: url("/icon-fast-sistemas-construtivos.svg") center / contain no-repeat;
+}
+
+/* no celular um pouco menor, para rótulos longos caberem numa linha */
+@media (max-width: 640px) {
+    .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
+        font-size: 15px !important;
+        gap: 10px;
+    }
+    .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo):not(:has(.logo-fast))::before {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.app-shell :is(.em__faixa .em__rotulo, .sc__faixa .sc__rotulo) {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ==========================================
+   ÍCONES DOS CARDS COLORIDOS
+   Ícones de linha no topo dos cards (Para quem é, Como comprar, Apoio, Vantagens...) ganham cor,
+   seguindo a paleta abaixo na ordem dos cards. Sem vermelho (fica para os rótulos e a marca).
+   Card com tema próprio: --cor-icone no próprio card (ex.: dourado na Fidelidade Fast).
+   Ícone novo de card: incluir o seletor nas listas abaixo.
+   ========================================== */
+.app-shell {
+    --icone-1: #1F5FAD; /* azul */
+    --icone-2: #E07B00; /* laranja */
+    --icone-3: #2E7D32; /* verde */
+    --icone-4: #B8860B; /* dourado */
+}
+
+.app-shell :is(.em__icone, .sc__apoio-item, .sc__outro):nth-child(4n+1),
+.app-shell article:nth-child(4n+1) > * > .card__header,
+.app-shell .swiper-slide:nth-child(4n+1) .card__header,
+.app-shell .step:nth-child(4n+1 of .step) > .step__icon { --cor-icone-ordem: var(--icone-1); }
+.app-shell :is(.em__icone, .sc__apoio-item, .sc__outro):nth-child(4n+2),
+.app-shell article:nth-child(4n+2) > * > .card__header,
+.app-shell .swiper-slide:nth-child(4n+2) .card__header,
+.app-shell .step:nth-child(4n+2 of .step) > .step__icon { --cor-icone-ordem: var(--icone-2); }
+.app-shell :is(.em__icone, .sc__apoio-item, .sc__outro):nth-child(4n+3),
+.app-shell article:nth-child(4n+3) > * > .card__header,
+.app-shell .swiper-slide:nth-child(4n+3) .card__header,
+.app-shell .step:nth-child(4n+3 of .step) > .step__icon { --cor-icone-ordem: var(--icone-3); }
+.app-shell :is(.em__icone, .sc__apoio-item, .sc__outro):nth-child(4n+4),
+.app-shell article:nth-child(4n+4) > * > .card__header,
+.app-shell .swiper-slide:nth-child(4n+4) .card__header,
+.app-shell .step:nth-child(4n+4 of .step) > .step__icon { --cor-icone-ordem: var(--icone-4); }
+
+.app-shell :is(.em__icone > svg, .sc__apoio-item svg, .sc__outro svg, .card__header > svg, .step__icon svg) {
+    color: var(--cor-icone, var(--cor-icone-ordem, var(--icone-1))) !important;
+}
+
+
+/* ==========================================
+   TÍTULOS DE ARTIGOS EM AZUL (como nos resultados do Google)
+   Vale para todo card/lista que leva a um artigo do Blog (Home, páginas de produto, Blog, Biblioteca, relacionados).
+   ========================================== */
+.app-shell :is(a[href*="/blog/"] :is(h2, h3, h4), .library-article-title) {
+    color: #1A0DAB !important;
+}
+/* Cards do destaque de artigos (Home e páginas de produto): título em preto forte, não azul */
+.app-shell .library-card h3.library-article-title,
+.app-shell .library-card h3.library-article-title a { color: #0B0B0B !important; font-weight: 700; }
+.app-shell .library-article-link { color: inherit; text-decoration: none; }
+.app-shell :is(a[href*="/blog/"]:hover :is(h2, h3, h4), .library-article-link:hover) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

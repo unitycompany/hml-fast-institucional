@@ -388,7 +388,7 @@ export default function HeroAtacadoSection({
                 >
                     <ButtonLink
                         variant="solid"
-                        className="content__left-texts-button"
+                        className="content__left-texts-button btn-contato"
                         href={contatoHref}
                         data-cta="hero_atacado_cta"
                         onClick={() => trackCta("atacado_hero_contato", contatoHref, "hero-atacado", t("Entrar em contato"))}

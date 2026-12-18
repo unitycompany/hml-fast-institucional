@@ -147,7 +147,7 @@ export default function ProductSalesCtaSection() {
           <Button
             type="button"
             id="button_contact-us"
-            className="content__button-contact"
+            className="content__button-contact btn-contato"
             variant="solid"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {

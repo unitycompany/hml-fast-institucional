@@ -5,6 +5,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { A11y, Autoplay, EffectCreative } from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import "swiper/css";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRef } from "react";
@@ -76,21 +77,31 @@ const HeroContainer = styled.section`
 
   & .swiper {
     width: 100%;
-    height: 72svh;
+    /* altura vem da arte (proporção do .banner__frame), não fixa */
+    height: auto;
     padding: 0;
     z-index: 1;
     background: transparent!important;
     border-radius: var(--radius-imagem, 20px);
-    overflow: hidden;
 
-    @media (max-width: 768px) {
-      height: 62svh;
+    /* pontinhos sobre o banner, embaixo (no celular) */
+    & > .carrossel-pontos {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      z-index: 10;
+      margin: 0;
+
+      & > span { background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
+      & > span.ativo { background: #fff; }
     }
+    overflow: hidden;
 
     & .swiper-slide {
       width: 100%;
       padding: 0;
-      height: 100%;
+      height: auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -103,19 +114,22 @@ const HeroContainer = styled.section`
         display: block;
       }
 
+      /* altura na proporção das artes (2000×667): a arte aparece inteira, sem cortar o texto */
       & .banner__frame {
         width: 100%;
-        height: 72svh;
-        min-height: 72svh;
-        max-height: 72svh;
+        aspect-ratio: 2000 / 667;
+        height: auto;
         position: relative;
         overflow: hidden;
+      }
 
-        @media (max-width: 768px) {
-          height: 62svh;
-          min-height: 62svh;
-          max-height: 62svh;
-        }
+      /* celular sem arte própria: mostra a metade esquerda da arte (logo, título e botão) em tamanho legível */
+      @media (max-width: 768px) {
+        & .banner__frame { aspect-ratio: 1000 / 667; }
+        & .banner__frame:not(:has(.banner__image--mobile)) .banner__image { object-position: left center; }
+
+        /* banner com arte própria de celular: mantém a altura de antes */
+        & .banner__frame:has(.banner__image--mobile) { aspect-ratio: auto; height: 62svh; }
       }
 
       & .banner__image {
@@ -226,6 +240,7 @@ export default function HeroSection() {
           </SwiperSlide>
         ))
       }
+      <PontosSwiper />
     </Swiper>
     <div className="controls">
       <div

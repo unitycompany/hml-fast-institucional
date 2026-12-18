@@ -7,6 +7,7 @@ import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import styled from "@emotion/styled";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
@@ -89,6 +90,7 @@ export function Carrossel({
                 a11y={{ enabled: true, prevSlideMessage: t("Anterior"), nextSlideMessage: t("Próximo") }}
             >
                 {itens.map((item, i) => <SwiperSlide key={i}>{item}</SwiperSlide>)}
+              <PontosSwiper />
             </Swiper>
             <div className="controles">
                 <div className="botoes">
@@ -157,6 +159,7 @@ export function CarrosselAutomatico({
                 a11y={{ enabled: true, prevSlideMessage: t("Anterior"), nextSlideMessage: t("Próximo") }}
             >
                 {itens.map((item, i) => <SwiperSlide key={i}>{item}</SwiperSlide>)}
+              <PontosSwiper />
             </Swiper>
             <div className="controles">
                 <div className="botoes">

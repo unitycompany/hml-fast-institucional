@@ -6,6 +6,7 @@ import styled from "@emotion/styled";
 import { motion } from "framer-motion";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
@@ -290,6 +291,24 @@ export default function RecentArticles() {
       </div>
 
       <CarouselWrapper>
+        <div className="mobile-controls" aria-label={t("Controles do carrossel")}>
+          <button
+            className="mobile-controls__btn"
+            type="button"
+            aria-label={t("Artigo anterior")}
+            onClick={() => swiperRef.current?.slidePrev()}
+          >
+            <ArrowLeftIcon aria-hidden="true" />
+          </button>
+          <button
+            className="mobile-controls__btn"
+            type="button"
+            aria-label={t("Próximo artigo")}
+            onClick={() => swiperRef.current?.slideNext()}
+          >
+            <ArrowRightIcon aria-hidden="true" />
+          </button>
+        </div>
         <Swiper
           modules={[Autoplay, A11y]}
           spaceBetween={12}
@@ -350,26 +369,9 @@ export default function RecentArticles() {
             </a>
           </SwiperSlide>
         ))}
+          <PontosSwiper />
         </Swiper>
 
-        <div className="mobile-controls" aria-label={t("Controles do carrossel")}>
-          <button
-            className="mobile-controls__btn"
-            type="button"
-            aria-label={t("Artigo anterior")}
-            onClick={() => swiperRef.current?.slidePrev()}
-          >
-            <ArrowLeftIcon aria-hidden="true" />
-          </button>
-          <button
-            className="mobile-controls__btn"
-            type="button"
-            aria-label={t("Próximo artigo")}
-            onClick={() => swiperRef.current?.slideNext()}
-          >
-            <ArrowRightIcon aria-hidden="true" />
-          </button>
-        </div>
       </CarouselWrapper>
     </Section>
   );

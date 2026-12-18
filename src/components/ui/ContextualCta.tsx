@@ -6,6 +6,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { LINKS_GRUPO, PAGINA_FRANQUEADO } from "@/components/layout/_data/menuPrincipal";
 import { slugRastreio, trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
+import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 
 type Copy = readonly [string, string];
 
@@ -362,7 +363,7 @@ export default function ContextualCta({
               <button
                 key={action.key}
                 type="button"
-                className="fast-cta-action"
+                className="fast-cta-action btn-contato"
                 onClick={() => {
                   // cta_click é registrado dentro de openContactConversionPopup
                   openContactConversionPopup({
@@ -385,7 +386,8 @@ export default function ContextualCta({
           return (
             <a
               key={action.key}
-              className="fast-cta-action"
+              /* faixa "Grupo Fast": botões no vermelho escuro da marca */
+              className={kind === "ecosystem" ? "fast-cta-action btn-grupo" : "fast-cta-action"}
               href={url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
@@ -394,6 +396,8 @@ export default function ContextualCta({
               }}
             >
               {label}
+              {/* carrinho só nos botões que levam à loja online */}
+              {action.key === "shop" && <ShoppingCartSimpleIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
             </a>
           );
         })}

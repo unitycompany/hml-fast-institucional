@@ -321,7 +321,7 @@ export default function PartnershipsSection() {
         </ul>
         <motion.div {...microHover} style={{ display: "inline-flex" }}>
           <Button
-            className="texts__button"
+            className="texts__button btn-contato"
             type="button"
             id="contact-us-button"
             variant="solid"

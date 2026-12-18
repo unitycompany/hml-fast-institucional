@@ -40,13 +40,22 @@ e as capas em `public/blog/cms/`. Não editar esses arquivos à mão: a próxima
 
 - Botões — padrão "perfil de aço" (linguagem de construção), definido num lugar só em `src/app/globals.css`:
   cantos retos com um canto chanfrado, texto em caixa alta.
-  Principal = grafite aço (#2E3338, variável `--btn-grafite`), hover grafite mais escuro (#1F2327).
-  Secundário = branco com contorno grafite, hover grafite. Sem vermelho nos botões.
+  Cores da paleta da marca (variáveis no bloco de botões do `globals.css`):
+  Principal = vermelho escuro Fast #7D1715 com texto branco, hover vermelho Fast #A91918.
+  Secundário = branco com contorno e texto pretos #191A1A, hover preenchido. Sem azul-ardósia/roxo no site.
+  Loja online (todo botão que leva a shop.fastsistemasconstrutivos.com.br, ou classe `btn-loja`): vermelho forte
+  #D21217 com texto branco, hover #A91918.
+  Contato ("Entrar em contato", "Fale com um especialista", "Falar sobre minha obra"): verde do WhatsApp #128C3E com texto
+  branco, mesmo formato — classe `btn-contato` junto do botão (definida no bloco de botões do `globals.css`).
   "Loja online" do cabeçalho fica fora desse padrão: link de texto com o carrinho à direita, sem fundo e sem
   borda, ao lado do seletor de idioma (só no desktop; no celular fica no menu lateral) — em `Header.tsx`.
   Botão novo: usar `<Button variant="solid|outline">` ou incluir a classe na lista do bloco de botões do
   `globals.css` — não criar estilo de botão próprio (nada de pílula arredondada). Exceção: WhatsApp.
 - Faixas de CTA: fundo cinza-claro de ponta a ponta, sem borda vermelha lateral e sem cantos arredondados externos.
+- Carrosséis no celular: setas redondas nas laterais do card (na altura do meio) e pontinhos embaixo.
+  Cards → `<CarrosselMobile>`; Swiper → `<PontosSwiper />` dentro do `<Swiper>`.
+- Títulos de artigos do Blog em cards/listas: azul #1A0DAB (como no Google), clicáveis (link para o artigo),
+  sublinhado no hover — regra no `globals.css`. Exceção: os cards do destaque (`LibraryHighlight`, Home e páginas de produto) têm capa, símbolo Fast ao lado da categoria e título em preto forte #0B0B0B. "Ler artigo"/"Ver todos os artigos" do destaque (`LibraryHighlight`): link de texto preto, sem caixa.
 - Sem cores pastel de "categoria" e sem visual genérico; vermelho só como acento pontual.
 
 ## Rastreamento

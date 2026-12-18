@@ -9,6 +9,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import {
@@ -1423,7 +1424,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
             <p>{t("Nossa equipe está preparada para orientar seu projeto.")}</p>
             <button
               type="button"
-              className="botao botao--primario"
+              className="botao botao--primario btn-contato"
               onClick={() => openContactConversionPopup({ buttonId: "blog_lateral_especialista", section: "blog_artigo_lateral", label: "Fale com um especialista" })}
             >
               {t("Fale com um especialista")}
@@ -1627,6 +1628,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
                 </Link>
               </SwiperSlide>
             ))}
+              <PontosSwiper />
             </Swiper>
           </CarouselWrapper>
         </RelatedSection>

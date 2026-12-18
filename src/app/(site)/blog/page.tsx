@@ -518,7 +518,7 @@ export default function BlogPage() {
   return (
     <BlogContainer>
       <Hero {...sectionMotion}>
-        <Text as="span" className="hero__badge">Blog</Text>
+        <Text as="span" className="hero__badge rotulo">Blog</Text>
         <Text as="h1" className="hero__title">
           {t("Notícias e Artigos")}
         </Text>

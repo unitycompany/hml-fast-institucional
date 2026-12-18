@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import PerguntasFrequentes from "@/components/ui/PerguntasFrequentes";
 import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import PublicImage from "@/components/ui/PublicImage";
+import { BandeiraParaguai } from "@/components/layout/Bandeiras";
 import { openWithUtm } from "@/components/utm/UtmPersist";
 import { ehExterno } from "@/components/layout/_data/menuPrincipal";
 import type { Dicionario } from "@/i18n/es";
@@ -263,6 +264,12 @@ const Pagina = styled.div`
 
     & > svg { width: 30px; height: 30px; }
     & h3 { font-size: 19px; }
+
+    /* bandeira no lugar do ícone (Loja Fast Paraguai) */
+    & .em__bandeira {
+      display: inline-flex;
+      & .bandeira { width: 42px; height: 30px; border: 1px solid var(--color-border); }
+    }
   }
 
   /* ── Logo oficial no lugar do ícone ── */
@@ -457,7 +464,11 @@ function propsLink(ctx: Ctx, href: string, id: string, local: string, label: str
 function Botao({ ctx, acao, local, variante }: { ctx: Ctx; acao: Acao; local: string; variante?: "solid" | "outline" }) {
   const label = ctx.t(acao.label);
   return (
-    <ButtonLink variant={acao.variante ?? variante ?? "solid"} {...propsLink(ctx, acao.href, acao.id, local, label)}>
+    <ButtonLink
+      variant={acao.variante ?? variante ?? "solid"}
+      className={acao.href.startsWith("/contato") ? "btn-contato" : undefined}
+      {...propsLink(ctx, acao.href, acao.id, local, label)}
+    >
       {label}
     </ButtonLink>
   );
@@ -569,9 +580,16 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
         <section className="em__largura em__secao" id={secao.id} aria-labelledby={idTitulo}>
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
           <CarrosselMobile className="em__icones">
-            {secao.itens.map(({ icon, logo, titulo, texto, href, linkLabel }) => (
-              <article className="em__icone" key={titulo}>
-                <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} />
+            {secao.itens.map(({ icon, logo, bandeira, cor, titulo, texto, href, linkLabel }) => (
+              <article className="em__icone" key={titulo} style={cor ? { ["--cor-icone" as string]: cor } : undefined}>
+                {bandeira === "paraguai" ? (
+                  <>
+                    <span className="em__bandeira"><BandeiraParaguai /></span>
+                    <h3>{t(titulo)}</h3>
+                  </>
+                ) : (
+                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} />
+                )}
                 <p className="em__texto-muted">{t(texto)}</p>
                 {href && (
                   <div className="em__card-acao">

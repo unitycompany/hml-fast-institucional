@@ -681,7 +681,7 @@ export default function SteelConectaPage() {
   const franquia = rota(PAGINA_FRANQUEADO);
 
   const botaoContato = (id: string, local: string) => (
-    <ButtonLink
+    <ButtonLink className="btn-contato"
       variant="solid"
       href={contato}
       data-cta={id}

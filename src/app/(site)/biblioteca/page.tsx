@@ -887,7 +887,7 @@ export default function BibliotecaPage() {
                     </Link>
                     <Link
                         href={contato}
-                        className="botao"
+                        className="botao btn-contato"
                         data-cta="biblioteca_contato"
                         onClick={() => trackCta("biblioteca_contato", contato, "biblioteca", "Falar com a equipe")}
                     >

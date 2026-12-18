@@ -6,6 +6,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
 
@@ -148,19 +149,24 @@ const RoutesContainer = styled(motion.section)`
     z-index: 10;
     display: none;
 
-    /* No celular as setas ficam abaixo dos cards (antes cobriam o texto do card) */
+    /* No celular as setas ficam nas laterais do card, na altura do meio (padrão dos carrosséis do site);
+       os pontinhos ficam embaixo. */
     @media (max-width: 768px) {
       display: flex;
-      position: static;
-      transform: none;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 16px;
+      top: calc(50% - 16px);
+      left: -22px;
+      right: -22px;
+      width: auto;
       padding: 0;
+      transform: translateY(-50%);
+      pointer-events: none;
 
       & .controls__prev,
       & .controls__next {
         position: static;
+        width: 44px;
+        height: 44px;
+        pointer-events: auto;
       }
     }
 
@@ -209,6 +215,8 @@ const RoutesContainer = styled(motion.section)`
       border: 1px solid var(--color-border);
       border-radius: 16px;
       background-color: var(--color-bg);
+      /* o card inteiro leva ao destino (o botão continua sendo o caminho pelo teclado) */
+      cursor: pointer;
 
       @media (max-width: 768px) {
         padding: 24px;
@@ -306,20 +314,21 @@ export default function RoutesSection() {
     franchiseModalRef.current?.close();
   }, []);
 
+  // loja online primeiro
   const cards = [
-    {
-      image: '/logo-fast-homes.webp',
-      alt: 'Fast Homes',
-      text: 'Seu lar com tecnologia e sofisticação',
-      textButton: 'Fast Homes',
-      link: 'https://fasthomes.com.br',
-    },
     {
       image: '/icon-fast-sistemas-construtivos.svg',
       alt: 'Fast Sistemas Construtivos',
       text: 'Tudo para sua obra a um clique',
       textButton: 'Compre Online',
       link: 'https://shop.fastsistemasconstrutivos.com.br',
+    },
+    {
+      image: '/logo-fast-homes.webp',
+      alt: 'Fast Homes',
+      text: 'Seu lar com tecnologia e sofisticação',
+      textButton: 'Fast Homes',
+      link: 'https://fasthomes.com.br',
     },
     {
       image: '/icon-hands-to-work.webp',
@@ -394,6 +403,32 @@ export default function RoutesSection() {
       </div> 
     </FranchiseModal>
 
+    <div className="controls" aria-label={t("Controles do carrossel")}>
+        <div
+          className="controls__prev"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Opção anterior")}
+          onClick={() => swiperRef.current?.slidePrev()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
+          }}
+        >
+          <ArrowLeftIcon aria-hidden="true" />
+        </div>
+        <div
+          className="controls__next"
+          role="button"
+          tabIndex={0}
+          aria-label={t("Próxima opção")}
+          onClick={() => swiperRef.current?.slideNext()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
+          }}
+        >
+          <ArrowRightIcon aria-hidden="true" />
+        </div>
+      </div>
     <Swiper
       modules={[Autoplay, A11y]}
       autoplay={{ delay: 3000, pauseOnMouseEnter: true, disableOnInteraction: true }}
@@ -430,7 +465,16 @@ export default function RoutesSection() {
     >
       {
         cards.map((card, index) => (
-          <SwiperSlide key={index} role="article" aria-label={t(card.alt)}>
+          <SwiperSlide
+            key={index}
+            role="article"
+            aria-label={t(card.alt)}
+            onClick={(e) => {
+              // clique no botão já é tratado por ele (evita abrir duas vezes e contar dois cliques)
+              if ((e.target as HTMLElement).closest('button')) return;
+              abrirCard(card);
+            }}
+          >
             <figure className="card__logo">
               <img 
                 src={card.image} 
@@ -450,7 +494,7 @@ export default function RoutesSection() {
             <button
               type="button"
               id={`button_${card.alt.replace(/\s+/g, '-').toLowerCase()}`}
-              className="card__acao"
+              className="card__acao btn-neutro"
               aria-label={`${t(card.textButton)} - ${t(card.alt)}`}
               onClick={() => abrirCard(card)}
             >
@@ -459,32 +503,7 @@ export default function RoutesSection() {
           </SwiperSlide>
         ))
       }
+      <PontosSwiper />
     </Swiper>
-    <div className="controls" aria-label={t("Controles do carrossel")}>
-        <div
-          className="controls__prev"
-          role="button"
-          tabIndex={0}
-          aria-label={t("Opção anterior")}
-          onClick={() => swiperRef.current?.slidePrev()}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
-          }}
-        >
-          <ArrowLeftIcon aria-hidden="true" />
-        </div>
-        <div
-          className="controls__next"
-          role="button"
-          tabIndex={0}
-          aria-label={t("Próxima opção")}
-          onClick={() => swiperRef.current?.slideNext()}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
-          }}
-        >
-          <ArrowRightIcon aria-hidden="true" />
-        </div>
-      </div>
   </RoutesContainer>
 }

@@ -156,14 +156,14 @@ export const FAST_SISTEMAS: ConteudoEmpresa = {
           linkLabel: "Conhecer o atacado",
         },
         {
-          icon: GlobeHemisphereWestIcon,
+          bandeira: "paraguai", icon: GlobeHemisphereWestIcon,
           titulo: "Loja Fast Paraguai",
           texto: "A Fast também tem loja no Paraguai.",
           href: "/es/tiendas",
           linkLabel: "Ver a loja no Paraguai",
         },
         {
-          icon: GiftIcon,
+          cor: "#B8860B", icon: GiftIcon,
           titulo: "Fidelidade Fast",
           texto: "Cadastre-se, compre nas lojas Fast e ganhe pontos para trocar por benefícios e prêmios.",
           href: "/fidelidade-fast",

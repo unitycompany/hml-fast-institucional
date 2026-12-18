@@ -5,6 +5,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { motion } from "framer-motion";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperClass } from "swiper";
 import "swiper/css";
 import CardCases from "./_components/CardCases";
@@ -220,6 +221,7 @@ function CasesServicePage({
                         />
                     </SwiperSlide>
                 ))}
+              <PontosSwiper />
             </Swiper>
         </motion.section>
 

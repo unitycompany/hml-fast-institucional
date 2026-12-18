@@ -9,6 +9,7 @@ import { artigoEmEspanhol, formatDateES } from "@/app/(site)/blog/_data/posts.es
 import { BLOG_ES } from "@/app/(site)/blog/es";
 import { trackCta } from "@/utils/cta";
 import CarrosselMobile from "@/components/ui/CarrosselMobile";
+import PublicImage from "@/components/ui/PublicImage";
 
 const Section = styled.section`
     width: 100%;
@@ -56,23 +57,96 @@ const Section = styled.section`
         gap: 20px;
     }
 
-    /* Card estático (sem efeito ao passar o mouse); a ação fica só no botão */
+    /* Card com capa; o card inteiro leva ao artigo (o link do título cobre o card) */
     & .library-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        height: 100%;
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    & .library-card:hover {
+        transform: translateY(-3px);
+        border-color: #BCBCBC;
+        box-shadow: 0 10px 24px rgba(25, 26, 26, 0.08);
+    }
+
+    & .library-capa {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #EAEAEA;
+        overflow: hidden;
+
+        & img { object-fit: cover; transition: transform 300ms ease; }
+    }
+
+    & .library-card:hover .library-capa img { transform: scale(1.03); }
+
+    & .library-corpo {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-        min-width: 0;
-        padding: 28px;
-        background: var(--color-bg);
-        border: 1px solid var(--color-border);
-        border-radius: 16px;
+        flex: 1;
+        padding: 22px 26px 24px;
+    }
+
+    /* link do título cobre o card todo */
+    & .library-article-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    & .library-read {
+        position: relative;
+        z-index: 2;
     }
 
     & .library-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
         font-size: 13px;
         line-height: 1.4;
         color: var(--color-muted);
+    }
+
+    & .library-simbolo {
+        width: 22px;
+        height: 22px;
+        flex: none;
+    }
+
+    & .library-categoria-linha {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    & .library-categoria {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #717578;
+    }
+
+    /* "Ver todos os artigos": no topo no computador; no celular vai para baixo dos cards */
+    & .library-ver-todos--baixo { display: none; }
+
+    @media (max-width: 768px) {
+        & .library-heading .library-button { display: none; }
+        & .library-ver-todos--baixo { display: flex; justify-content: center; }
     }
 
     & .library-article-title {
@@ -163,16 +237,20 @@ const Section = styled.section`
         }
 
         /* respiro lateral para as setas do carrossel não encostarem no texto */
-        & .library-card {
-            padding: 24px 30px;
+        & .library-corpo {
+            padding: 20px 30px 22px;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
         & .library-button,
-        & .library-read {
+        & .library-read,
+        & .library-card,
+        & .library-capa img {
             transition: none;
         }
+        & .library-card:hover { transform: none; }
+        & .library-card:hover .library-capa img { transform: none; }
     }
 `;
 
@@ -267,14 +345,43 @@ export default function LibraryHighlight({
                             className="library-card"
                             lang={lang}
                         >
+                            <div className="library-capa">
+                                <PublicImage
+                                    src={post.coverImage}
+                                    alt={post.coverAlt}
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                                    loading="lazy"
+                                />
+                            </div>
+
+                            <div className="library-corpo">
                             <p className="library-meta">
-                                {es ? formatDateES(post.publishedAt) : formatDateBR(post.publishedAt)}
-                                {" · "}
-                                {post.readingTime} {t("de leitura")}
+                                <span className="library-categoria-linha">
+                                        <img className="library-simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={22} height={22} />
+                                        {post.category && <span className="library-categoria">{t(post.category)}</span>}
+                                    </span>
+                                <span>
+                                    {es ? formatDateES(post.publishedAt) : formatDateBR(post.publishedAt)}
+                                    {" · "}
+                                    {post.readingTime} {t("de leitura")}
+                                </span>
                             </p>
 
                             <h3 className="library-article-title">
-                                {post.title}
+                                <Link
+                                    href={href}
+                                    hrefLang={lang}
+                                    className="library-article-link"
+                                    onClick={() => trackCta(
+                                        "biblioteca_destaque_" + sectionId + "_titulo_" + post.slug,
+                                        href,
+                                        "biblioteca-artigos",
+                                        post.title
+                                    )}
+                                >
+                                    {post.title}
+                                </Link>
                             </h3>
 
                             <p className="library-excerpt">
@@ -295,10 +402,27 @@ export default function LibraryHighlight({
                             >
                                 {t("Ler artigo")}
                             </Link>
+                            </div>
                         </article>
                     );
                 })}
             </CarrosselMobile>
+
+            {/* no celular, "Ver todos os artigos" fica aqui, abaixo dos cards */}
+            <div className="library-ver-todos--baixo">
+                <Link
+                    className="library-button"
+                    href={libraryUrl}
+                    onClick={() => trackCta(
+                        "biblioteca_destaque_" + sectionId + "_baixo",
+                        libraryUrl,
+                        "biblioteca",
+                        "Ver todos os artigos"
+                    )}
+                >
+                    {es ? "Ver todos los artículos" : "Ver todos os artigos"}
+                </Link>
+            </div>
         </Section>
     );
 }

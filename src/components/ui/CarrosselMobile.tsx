@@ -1,7 +1,8 @@
 "use client";
 
 /* Carrossel no celular (padrão do site): um card por vez, arrastando para o lado,
-   com setas redondas nas laterais (mesmo visual do carrossel de Soluções da Home).
+   com as setas redondas nas laterais e pontinhos embaixo mostrando em qual card a pessoa está
+   (no lugar dos pontinhos, "1 de 41" + barra quando mostrarContagem).
    No PC as setas somem e o container segue o grid/flex da seção (className).
    Estilos em src/app/globals.css (bloco "CARROSSEL NO CELULAR"). */
 
@@ -37,7 +38,7 @@ export default function CarrosselMobile({
     // posição atual = card mais à esquerda visível; recalcula ao rolar e quando a lista muda (filtros)
     useEffect(() => {
         const el = trilho.current;
-        if (!el || !mostrarContagem) return;
+        if (!el) return;
         const medir = () => {
             const primeiro = el.firstElementChild as HTMLElement | null;
             const passo = primeiro ? primeiro.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth;
@@ -46,7 +47,7 @@ export default function CarrosselMobile({
         medir();
         el.addEventListener("scroll", medir, { passive: true });
         return () => el.removeEventListener("scroll", medir);
-    }, [mostrarContagem, total]);
+    }, [total]);
 
     const mover = (dir: 1 | -1) => {
         const el = trilho.current;
@@ -60,15 +61,20 @@ export default function CarrosselMobile({
 
     const carrossel = (
         <div className={`carrossel-mobile-wrap${tambemNoPc ? " carrossel-sempre" : ""}`}>
+            {total > 1 && (
+                <div className="carrossel-mobile__setas">
+                    <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--prev" aria-label={t("Item anterior")} onClick={() => mover(-1)}>
+                        <ArrowLeftIcon aria-hidden="true" />
+                    </button>
+                    <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--next" aria-label={t("Próximo item")} onClick={() => mover(1)}>
+                        <ArrowRightIcon aria-hidden="true" />
+                    </button>
+                </div>
+            )}
             <Tag ref={trilho} className={`${className ?? ""} carrossel-mobile`.trim()} style={style} aria-label={ariaLabel}>
                 {children}
             </Tag>
-            <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--prev" aria-label={t("Item anterior")} onClick={() => mover(-1)}>
-                <ArrowLeftIcon aria-hidden="true" />
-            </button>
-            <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--next" aria-label={t("Próximo item")} onClick={() => mover(1)}>
-                <ArrowRightIcon aria-hidden="true" />
-            </button>
+            {!mostrarContagem && total > 1 && <Pontos total={total} atual={atual} />}
         </div>
     );
 
@@ -87,4 +93,17 @@ export default function CarrosselMobile({
             </div>
         </>
     );
+}
+
+/* Pontinhos (como nas fotos do Instagram): no máximo 7 visíveis, os das pontas menores quando há mais */
+const MAX_PONTOS = 7;
+export function Pontos({ total, atual }: { total: number; atual: number }) {
+    const inicio = total <= MAX_PONTOS ? 0 : Math.min(Math.max(atual - 3, 0), total - MAX_PONTOS);
+    const fim = Math.min(total, inicio + MAX_PONTOS);
+    const pontos = [];
+    for (let i = inicio; i < fim; i++) {
+        const ponta = (i === inicio && inicio > 0) || (i === fim - 1 && fim < total);
+        pontos.push(<span key={i} className={`${i === atual ? "ativo" : ""}${ponta ? " pequeno" : ""}`.trim() || undefined} />);
+    }
+    return <div className="carrossel-pontos" aria-hidden="true">{pontos}</div>;
 }

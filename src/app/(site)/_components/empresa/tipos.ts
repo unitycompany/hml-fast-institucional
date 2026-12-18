@@ -50,7 +50,18 @@ export type Secao =
       rotulo: string;
       titulo: string;
       intro?: string;
-      itens: { icon: Icone; logo?: Logo; titulo: string; texto: string; href?: string; linkLabel?: string }[];
+      itens: {
+        icon: Icone;
+        logo?: Logo;
+        /** Bandeira no lugar do ícone (ex.: loja no Paraguai) */
+        bandeira?: "paraguai";
+        /** Cor do ícone quando o tema pede uma cor própria (ex.: dourado na Fidelidade); sem ela, segue a paleta do site */
+        cor?: string;
+        titulo: string;
+        texto: string;
+        href?: string;
+        linkLabel?: string;
+      }[];
     }
   /** Faixa grafite com etapas numeradas */
   | {

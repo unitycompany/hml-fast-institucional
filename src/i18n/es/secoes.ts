@@ -69,6 +69,12 @@ export const SECOES_ES: Record<string, string> = {
   "Entre em contato com a Fast Sistemas Construtivos": "Ponte en contacto con Fast Sistemas Construtivos",
   "Soluções em Acústica para ambientes residenciais e comerciais": "Soluciones en acústica para ambientes residenciales y comerciales",
   "Drywall, Acústica e Steel Frame — Fast Sistemas Construtivos": "Drywall, acústica y steel frame - Fast Sistemas Construtivos",
+  "O maior ecossistema de construção a seco do Brasil — Grupo Fast": "El mayor ecosistema de construcción en seco de Brasil - Grupo Fast",
+  "Sua obra começa na Loja FAST — acesse a loja online": "Tu obra empieza en la Tienda FAST - accede a la tienda en línea",
+  "Abasteça sua loja com o Atacado FAST": "Abastece tu tienda con el Mayorista FAST",
+  "Franquias do Grupo Fast: Fast Loja e Steel Conecta": "Franquicias del Grupo Fast: Fast Loja y Steel Conecta",
+  "Fast Homes: casas e chalés pré-fabricados em steel frame": "Fast Homes: casas y chalés prefabricados en steel frame",
+  "Max Steel: perfis para drywall e steel frame direto da fábrica": "Max Steel: perfiles para drywall y steel frame directo de fábrica",
 
   // Home: parcerias
   "Nossas parcerias": "Nuestras alianzas",
