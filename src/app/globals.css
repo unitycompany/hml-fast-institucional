@@ -1122,6 +1122,17 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     color: #4A4F54;
 }
 
+/* símbolo da Fast antes da frase, na mesma linha do título */
+.app-shell .fast-cta-fullwidth .fast-cta-title::before {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-right: 0.35em;
+    vertical-align: -0.08em;
+    background: url("/icon-fast-sistemas-construtivos.svg") center / contain no-repeat;
+}
+
 /* carrinho no botão da loja */
 .app-shell .fast-cta-action .fast-cta-carrinho {
     width: 18px;
