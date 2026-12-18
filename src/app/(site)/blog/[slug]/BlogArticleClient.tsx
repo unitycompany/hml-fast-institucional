@@ -1419,7 +1419,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
       <aside className="lateral lateral--apoio" aria-label={t("Fale com a Fast")}>
         <div className="apoio">
           <div className="apoio__contato">
-            <span className="lateral__rotulo lateral__rotulo--marca"><img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={18} height={18} className="logo-fast" />{t("Atendimento Fast")}</span>
+            <span className="lateral__rotulo lateral__rotulo--marca">{t("Atendimento Fast")}</span>
             <strong>{t("Conte com a experiência da Fast")}</strong>
             <p>{t("Nossa equipe está preparada para orientar seu projeto.")}</p>
             <button

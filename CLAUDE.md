@@ -43,8 +43,8 @@ e as capas em `public/blog/cms/`. Não editar esses arquivos à mão: a próxima
   Cores da paleta da marca (variáveis no bloco de botões do `globals.css`):
   Principal = vermelho escuro Fast #7D1715 com texto branco, hover vermelho Fast #A91918.
   Secundário = branco com contorno e texto pretos #191A1A, hover preenchido. Sem azul-ardósia/roxo no site.
-  Loja online (todo botão que leva a shop.fastsistemasconstrutivos.com.br, ou classe `btn-loja`): vermelho forte
-  #D21217 com texto branco, hover #A91918.
+  Loja online (todo botão que leva a shop.fastsistemasconstrutivos.com.br, ou classe `btn-loja`): cinza
+  #717578 com texto branco, hover grafite #3C3C3B.
   Contato ("Entrar em contato", "Fale com um especialista", "Falar sobre minha obra"): verde do WhatsApp #128C3E com texto
   branco, mesmo formato — classe `btn-contato` junto do botão (definida no bloco de botões do `globals.css`).
   "Loja online" do cabeçalho fica fora desse padrão: link de texto com o carrinho à direita, sem fundo e sem

@@ -145,40 +145,50 @@ export default function Home() {
       </div>
       <Range />
 
-      {/* Seções abaixo do fold: só montam ao se aproximarem do viewport */}
-      <LazySection minHeight="400px">
-        <RoutesSection />
-      </LazySection>
+      {/* Seções abaixo do fold: só montam ao se aproximarem do viewport.
+          Ordem conta uma história: quem é a Fast → o que faz → com quais marcas → onde comprar →
+          o grupo por trás → por onde começar → quem confia → chamada final → conteúdo. */}
 
-      <LibraryHighlight />
-
-<ContextualCta kind="shop" slot="after-routes" />
+      {/* 1. Quem é a Fast (história e números) */}
       <LazySection minHeight="500px">
         <AboutSection />
       </LazySection>
 
-      <LazySection minHeight="600px">
-        <EcosystemSection />
-      </LazySection>
-
-<ContextualCta kind="ecosystem" slot="after-ecosystem" />
-      <LazySection minHeight="300px">
-        <LazyPartnershipsSection />
-      </LazySection>
-
+      {/* 2. O que a Fast faz (Drywall, Steel Frame, Acústica, Forros) */}
       <LazySection minHeight="500px">
         <ServicesSection />
       </LazySection>
 
-      <LazySection minHeight="400px">
-        <ProductSalesCtaSection />
+      {/* 3. Com quais marcas */}
+      <LazySection minHeight="300px">
+        <LazyPartnershipsSection />
       </LazySection>
 
+      {/* 4. Onde comprar (slot mantido para não quebrar os relatórios do GTM) */}
+      <ContextualCta kind="shop" slot="after-routes" />
+
+      {/* 5. O grupo por trás */}
+      <LazySection minHeight="600px">
+        <EcosystemSection />
+      </LazySection>
+
+      {/* 6. Por onde começar com o grupo (loja, Fast Homes, franquia) */}
+      <LazySection minHeight="400px">
+        <RoutesSection />
+      </LazySection>
+
+      {/* 7. Quem já confia */}
       <LazySection minHeight="200px">
         <ClientsSection />
       </LazySection>
 
+      {/* 8. Chamada final */}
+      <LazySection minHeight="400px">
+        <ProductSalesCtaSection />
+      </LazySection>
 
+      {/* 9. Conteúdo */}
+      <LibraryHighlight />
 
       <Range />
     </Container>

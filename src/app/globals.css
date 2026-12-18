@@ -989,9 +989,9 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     color: #FFFFFF !important;
 }
 
-/* ── Loja online: vermelho forte da marca (#D21217), texto branco ──
+/* ── Loja online: cinza da paleta (#717578), texto branco; hover grafite #3C3C3B ──
    Todo botão que leva à loja online (shop.fastsistemasconstrutivos.com.br) ou tem a classe "btn-loja".
-   "btn-forte": mesmo vermelho em outros botões de destaque.
+   "btn-forte": mesmo cinza em outros botões de destaque.
    Mesmo formato dos outros botões; vale também para os secundários (contorno) que levam à loja. */
 .app-shell :is(
     .ui-button--solid,
@@ -1002,11 +1002,11 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .card__acao,
     .botao
 ):is([href*="shop.fastsistemasconstrutivos"], .btn-loja, .btn-forte) {
-    --btn-color: #D21217 !important;
+    --btn-color: #717578 !important;
     --btn-on: #FFFFFF !important;
-    background: #D21217 !important;
+    background: #717578 !important;
     color: #FFFFFF !important;
-    border: 1px solid #D21217 !important;
+    border: 1px solid #717578 !important;
 }
 
 .app-shell :is(
@@ -1018,8 +1018,8 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .card__acao,
     .botao
 ):is([href*="shop.fastsistemasconstrutivos"], .btn-loja, .btn-forte):not(:disabled):not([aria-disabled="true"]):hover {
-    background: #A91918 !important;
-    border-color: #A91918 !important;
+    background: #3C3C3B !important;
+    border-color: #3C3C3B !important;
     color: #FFFFFF !important;
 }
 
@@ -1120,17 +1120,6 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     font-size: 17px;
     line-height: 1.5;
     color: #4A4F54;
-}
-
-/* símbolo da Fast antes da frase, na mesma linha do título */
-.app-shell .fast-cta-fullwidth .fast-cta-title::before {
-    content: "";
-    display: inline-block;
-    width: 0.85em;
-    height: 0.85em;
-    margin-right: 0.35em;
-    vertical-align: -0.08em;
-    background: url("/icon-fast-sistemas-construtivos.svg") center / contain no-repeat;
 }
 
 /* carrinho no botão da loja */
@@ -1428,7 +1417,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 
 /* ==========================================
    RÓTULOS DE SEÇÃO (texto pequeno em caixa alta acima dos títulos)
-   Padrão do site: símbolo da Fast antes do texto, texto em vermelho Fast (#A91918).
+   Padrão do site: símbolo da Fast antes do texto, texto em preto #191A1A (o símbolo vermelho fica em destaque).
    Vale para todas as páginas, num lugar só. Rótulo novo: incluir a classe na lista abaixo.
    Em faixa escura (grafite) o texto fica claro, porque o vermelho não teria contraste.
    ========================================== */
@@ -1437,16 +1426,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     align-items: center;
     gap: 12px;
     font-size: 18px !important;
-    color: var(--rotulo-vermelho, #A91918) !important;
-}
-
-/* símbolo da Fast (a Biblioteca já traz o símbolo como imagem no próprio rótulo) */
-.app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo):not(:has(.logo-fast))::before {
-    content: "";
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    background: url("/icon-fast-sistemas-construtivos.svg") center / contain no-repeat;
+    color: #191A1A !important;
 }
 
 /* no celular um pouco menor, para rótulos longos caberem numa linha */
@@ -1454,10 +1434,6 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
         font-size: 15px !important;
         gap: 10px;
-    }
-    .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo):not(:has(.logo-fast))::before {
-        width: 22px;
-        height: 22px;
     }
 }
 

@@ -1,5 +1,4 @@
 "use client";
-import PublicImage from "@/components/ui/PublicImage";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
@@ -269,10 +268,5 @@ export default function HeroServicePage({
                 {description}
             </Text>
         </header>
-        <div className="hero__logo" aria-hidden="true">
-            <div className="hero__logo-div">
-                <PublicImage src="/icon-fast-sistemas-construtivos.svg" alt="" title={t("Ícone Fast")} />
-            </div>
-        </div>
     </Container>
 }

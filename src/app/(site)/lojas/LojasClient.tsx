@@ -56,17 +56,6 @@ const LojasContent = styled.main`
             text-align: center;
             width: 50%;
 
-            /* símbolo da Fast ao lado do título (decorativo) */
-            &::before {
-                content: "";
-                display: inline-block;
-                vertical-align: -0.1em;
-                width: 0.9em;
-                height: 0.9em;
-                margin-right: 0.3em;
-                background: url("/icon-fast-sistemas-construtivos.svg") center / contain no-repeat;
-            }
-
             @media (max-width: 768px) {
                 font-size: 28px;
                 width: 100%;

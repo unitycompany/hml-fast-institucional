@@ -128,7 +128,7 @@ export const CAMPOS: { version: 1; sections: Secao[] } = {
       ],
     },
     {
-      key: "parceiros", label: "Parcerias", help: "Texto e marcas parceiras da seção \"A Força das Melhores Marcas\".",
+      key: "parceiros", label: "Parcerias", help: "Marcas parceiras da seção \"A força das melhores marcas\". O título e o texto dessa seção ficam fixos no site (não mudam por aqui).",
       fields: [
         texto("titulo", "Título", "A Força das Melhores Marcas na Sua Obra", { max: 120 }),
         paragrafo("texto", "Texto", "Para entregar a melhor solução, nos unimos aos melhores. Do Drywall Placo às soluções Quartzolit, trazemos a tecnologia dos líderes mundiais para garantir segurança técnica e performance em projetos de qualquer porte", { max: 500 }),

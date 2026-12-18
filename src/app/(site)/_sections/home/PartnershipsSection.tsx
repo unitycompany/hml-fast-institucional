@@ -21,6 +21,10 @@ interface PartnerItem {
 
 // Marcas: lista "Marcas parceiras" do CMS FAST (padrão em src/content/editavel.ts)
 
+// Título e texto fixos no código (pedido da Fast): o que vier do CMS para esses dois campos não é usado.
+const TITULO = "A força das melhores marcas na sua obra";
+const TEXTO = "Para entregar a melhor solução, nos unimos aos melhores. Do Drywall Placo às soluções Quartzolit, trazemos a tecnologia dos líderes mundiais para garantir segurança técnica e performance em projetos de qualquer porte";
+
 /* ── Styles ─────────────────────────────────────────────── */
 
 const Container = styled(motion.section)`
@@ -66,10 +70,10 @@ const Container = styled(motion.section)`
 
     &__title {
       font-size: 38px;
-      line-height: 100%;
-      font-weight: 500;
+      line-height: 1.1;
+      font-weight: 600;
       letter-spacing: -1px;
-      color: var(--color-dark);
+      color: #191A1A;
       font-family: var(--font-display);
 
       @media (max-width: 768px) {
@@ -79,10 +83,10 @@ const Container = styled(motion.section)`
 
     &__description {
       font-size: 18px;
-      line-height: 120%;
+      line-height: 1.45;
       font-weight: 400;
-      letter-spacing: -0.5px;
-      color: var(--color-muted);
+      letter-spacing: -0.2px;
+      color: #4A4F54;
       font-family: var(--font-display);
 
       @media (max-width: 768px) {
@@ -110,6 +114,7 @@ const Container = styled(motion.section)`
         font-size: 16px;
         color: var(--color-muted);
         font-family: var(--font-display);
+        min-height: 40px;
         padding: 8px 12px;
         border-radius: 99px;
         width: max-content;
@@ -139,7 +144,12 @@ const Container = styled(motion.section)`
       }
     }
 
+    /* mesma altura das pílulas de segmento */
     &__button {
+      min-height: 40px;
+      height: 40px;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
       --btn-color: var(--color-dark);
       --btn-on: var(--color-bg);
     }
@@ -176,10 +186,20 @@ const Container = styled(motion.section)`
         min-height: 132px;
         cursor: default;
         position: relative;
-        border: 1px solid var(--color-border);
+        border: 1px solid #EFEFEF;
         border-radius: 4px;
         background: var(--color-bg);
         overflow: hidden;
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+
+        &:hover {
+          border-color: #BCBCBC;
+          box-shadow: 0 6px 16px rgba(25, 26, 26, 0.06);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
 
         @media (max-width: 768px) {
           min-height: 62px;
@@ -200,13 +220,15 @@ const Container = styled(motion.section)`
           padding: 12px;
         }
 
+        /* logos com a mesma altura visual e mais respiro na caixa */
         & > img {
-          width: 100%;
-          height: 96px;
+          width: 82%;
+          height: 48px;
           object-fit: contain;
 
           @media (max-width: 768px) {
-            height: 38px;
+            width: 80%;
+            height: 30px;
           }
         }
       }
@@ -295,11 +317,12 @@ export default function PartnershipsSection() {
   return (
     <Container aria-label={t("Nossas parcerias")} {...sectionMotion}>
       <article className="texts">
+        <Text as="span" className="rotulo">{t("Parcerias")}</Text>
         <Text as="h2" className="texts__title" id="partnerships-title">
-          {t(c.titulo)}
+          {t(TITULO)}
         </Text>
         <Text as="p" className="texts__description">
-          {t(c.texto)}
+          {t(TEXTO)}
         </Text>
         <ul className="texts__list" aria-label={t("Nossos segmentos")}>
           <li className="texts__list-item">

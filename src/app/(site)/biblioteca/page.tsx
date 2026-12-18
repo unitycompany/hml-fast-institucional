@@ -602,7 +602,7 @@ export default function BibliotecaPage() {
             <header className="conteiner topo">
                 <div className="topo__grade">
                     <div className="topo__texto">
-                        <span className="rotulo"><img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={18} height={18} className="logo-fast" />{t("Biblioteca Fast")}</span>
+                        <span className="rotulo">{t("Biblioteca Fast")}</span>
                         <h1>{t("Materiais técnicos sobre construção a seco, em um só lugar.")}</h1>
                         <p>{t("Guias por tema, as normas técnicas do drywall, referências de associações e órgãos do setor e respostas para as dúvidas mais comuns. Tudo reunido a partir dos artigos do Blog da Fast.")}</p>
                     </div>

@@ -78,7 +78,9 @@ export const SECOES_ES: Record<string, string> = {
 
   // Home: parcerias
   "Nossas parcerias": "Nuestras alianzas",
+  "Parcerias": "Alianzas",
   "A Força das Melhores Marcas na Sua Obra": "La fuerza de las mejores marcas en tu obra",
+  "A força das melhores marcas na sua obra": "La fuerza de las mejores marcas en tu obra",
   "Para entregar a melhor solução, nos unimos aos melhores. Do Drywall Placo às soluções Quartzolit, trazemos a tecnologia dos líderes mundiais para garantir segurança técnica e performance em projetos de qualquer porte":
     "Para entregar la mejor solución, nos unimos a los mejores. Del drywall Placo a las soluciones Quartzolit, traemos la tecnología de los líderes mundiales para garantizar seguridad técnica y rendimiento en proyectos de cualquier tamaño",
   "Nossos segmentos": "Nuestros segmentos",
