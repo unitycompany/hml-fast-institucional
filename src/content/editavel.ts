@@ -58,22 +58,23 @@ export const BANNERS = [
     alt: "Max Steel: perfis para drywall e steel frame direto da fábrica", link: "/max-steel" },
 ];
 
+// Fotos dos produtos (fundo transparente), mostradas inteiras sobre fundo cinza-claro no card da Home.
 const SERVICOS = [
   { id: "steel-frame", titulo: "Steel Frame", link: "/steel-frame/",
     descricao: "A evolução da obra. Construa até 4x mais rápido com estruturas de aço leve, sem desperdício e com alta resistência.",
-    foto: imagem("/others/cenario-de-steel-frame-fast-sistemas-construtivos.webp") },
+    foto: imagem("/products/perfil-de-steel-frame.webp") },
   { id: "drywall", titulo: "Drywall", link: "/drywall/",
     descricao: "Paredes e forros com acabamento liso e perfeito. A solução ideal para reformar ou dividir ambientes com pouca sujeira.",
-    foto: imagem("/others/cenario-com-uso-de-drywall-fast-sistemas-construtivos.webp") },
+    foto: imagem("/products/placa-de-drywall.webp") },
   { id: "forros-acusticos", titulo: "Forros Acústicos", link: "/forros-acusticos/",
     descricao: "Design sofisticado que elimina o eco e o barulho. Une beleza e silêncio para escritórios, lojas e ambientes modernos.",
-    foto: imagem("/others/cenario-com-uso-de-forros-acusticos-fast-sistemas-construtivos.webp") },
+    foto: imagem("/products/forro-perfurado.webp") },
   { id: "acustica", titulo: "Acústica", link: "/acustica/",
     descricao: "Sua casa fresca e silenciosa. O 'recheio' indispensável da parede para bloquear temperaturas extremas e ruídos externos.",
-    foto: imagem("/others/tratamento-acustico-fast-sistemas-construtivos.webp") },
+    foto: imagem("/products/la-de-vidro.webp") },
   { id: "forros-removiveis", titulo: "Forros Removíveis", link: "/forros-removiveis/",
     descricao: "Praticidade total. Fáceis de instalar, limpar e dar manutenção. O melhor custo-benefício para comércios e áreas de serviço.",
-    foto: imagem("/others/cenario-com-uso-de-forros-removiveis-fast-sistemas-construtivos.webp") },
+    foto: imagem("/products/forro-mineral.webp") },
 ];
 
 const PARCEIROS = [

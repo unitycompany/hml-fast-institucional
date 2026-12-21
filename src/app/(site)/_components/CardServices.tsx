@@ -68,10 +68,16 @@ const Card = styled.div`
         }
     }
 
+    /* Foto do produto inteira, centralizada sobre fundo cinza-claro (fotos com fundo transparente) */
+    & .card__image {
+        background-color: #F0F0EC;
+    }
+
     & .card__image-img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        padding: 36px 48px 48px;
+        object-fit: contain;
         object-position: center;
     }
 
