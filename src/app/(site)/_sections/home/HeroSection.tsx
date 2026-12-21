@@ -123,12 +123,10 @@ const HeroContainer = styled.section`
         overflow: hidden;
       }
 
-      /* celular sem arte própria: mostra a metade esquerda da arte (logo, título e botão) em tamanho legível */
+      /* Celular sem arte própria: mostra a arte deitada inteira (mesma proporção do computador).
+         Celular com arte própria (em pé, 750×1200 — campo "Arte para celular" do CMS ou imagem_mobile
+         em src/content/editavel.ts): banner alto, como nos banners antigos. */
       @media (max-width: 768px) {
-        & .banner__frame { aspect-ratio: 1000 / 667; }
-        & .banner__frame:not(:has(.banner__image--mobile)) .banner__image { object-position: left center; }
-
-        /* banner com arte própria de celular: mantém a altura de antes */
         & .banner__frame:has(.banner__image--mobile) { aspect-ratio: auto; height: 62svh; }
       }
 

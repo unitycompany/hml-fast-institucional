@@ -3,13 +3,9 @@ import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
 import { useConteudo } from "@/components/ConteudoCms";
-import { Swiper, SwiperSlide } from "swiper/react";
-import PontosSwiper from "@/components/ui/PontosSwiper";
-import "swiper/css";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
 
-import { A11y, Autoplay } from "swiper/modules";
 import { openLightbox } from "@/components/ui/Lightbox";
 
 const AboutSectionContainer = styled(motion.section)`
@@ -85,53 +81,84 @@ const AboutSectionContainer = styled(motion.section)`
             width: 100%;
             height: auto;
             cursor: zoom-in;
+
+            /* no celular a foto fica um pouco menor (quadrada em vez de 3:4), centrada na fachada */
+            @media (max-width: 768px) {
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+                object-position: center 55%;
+            }
         }
     }
 `
 
-const Carousel = styled.div`
+/* Números: 4 lado a lado no computador; no celular grade 2×2 em quadrados, com linhas entre eles (sem carrossel) */
+const Numeros = styled.ul`
     width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px;
 
-    .swiper {
-        width: 100%;
+    @media (max-width: 1023px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
 
-        &-slide {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 12px;
+    @media (max-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+    }
 
-            /* número e texto do CMS ficam dentro do slide, mesmo mais longos */
-            & .number,
-            & .description {
-                max-width: 100%;
-            }
+    & > li {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
 
-            & .number {
-                font-size: 62px;
-                line-height: 100%;
-                font-weight: 400;
-                letter-spacing: -2px;
-                font-family: var(--font-display);
+        @media (max-width: 768px) {
+            gap: 2px;
+            justify-content: flex-start;
+            padding: 10px 12px;
 
-                @media (max-width: 768px) {
-                    font-size: 36px;
-                }
-            }
+            /* linha vertical entre as colunas e horizontal entre as linhas */
+            &:nth-of-type(odd) { border-right: 1px solid var(--color-border); }
+            &:nth-of-type(-n + 2) { border-bottom: 1px solid var(--color-border); }
+        }
+    }
 
-            & .description {
-                font-size: 18px;
-                line-height: 120%;
-                font-weight: 400;
-                letter-spacing: -0.5px;
-                color: var(--color-muted);
-                font-family: var(--font-display);
+    /* número e texto do CMS ficam dentro do item, mesmo mais longos */
+    & .number,
+    & .description {
+        max-width: 100%;
+    }
 
-                @media (max-width: 768px) {
-                    font-size: 16px;
-                }
-            }
+    & .number {
+        font-size: 62px;
+        line-height: 100%;
+        font-weight: 400;
+        letter-spacing: -2px;
+        font-family: var(--font-display);
+
+        @media (max-width: 768px) {
+            font-size: 28px;
+            letter-spacing: -1.2px;
+        }
+    }
+
+    & .description {
+        font-size: 18px;
+        line-height: 120%;
+        font-weight: 400;
+        letter-spacing: -0.5px;
+        color: var(--color-muted);
+        font-family: var(--font-display);
+
+        @media (max-width: 768px) {
+            font-size: 13px;
         }
     }
 `
@@ -167,67 +194,18 @@ export default function AboutSection() {
             onClick={({ currentTarget }) => openLightbox(currentTarget.currentSrc || currentTarget.src, fachadaAlt)}
         />
     </picture>
-    <Carousel role="region" aria-label={t("Estatísticas da empresa")}>
-        <Swiper
-            spaceBetween={32}
-            slidesPerView={2}
-            autoplay={{
-                delay: 2000,
-                disableOnInteraction: false,
-            }}
-            modules={[Autoplay, A11y]}
-            a11y={{
-                enabled: true,
-                prevSlideMessage: t('Estatística anterior'),
-                nextSlideMessage: t('Próxima estatística'),
-            }}
-            breakpoints={{
-                /* no celular passa de 2 em 2: 4 números = 2 pontinhos (1-2 e 3-4) */
-                0: {
-                    slidesPerView: 2,
-                    slidesPerGroup: 2,
-                    spaceBetween: 16,
-                },
-                1024: {
-                    slidesPerView: 4,
-                    spaceBetween: 48,
-                },
-            }}
-        >
-            <SwiperSlide aria-label={`${t(c.numero1)} ${t(c.texto1)}`}>
-                <Text as="p" className="number" aria-hidden="true">
-                    {t(c.numero1)}
-                </Text>
-                <Text as="p" className="description">
-                    {t(c.texto1)}
-                </Text>
-            </SwiperSlide>
-            <SwiperSlide aria-label={`${t(c.numero2)} ${t(c.texto2)}`}>
-                <Text as="p" className="number" aria-hidden="true">
-                    {t(c.numero2)}
-                </Text>
-                <Text as="p" className="description">
-                    {t(c.texto2)}
-                </Text>
-            </SwiperSlide>
-            <SwiperSlide aria-label={`${t(c.numero3)} ${t(c.texto3)}`}>
-                <Text as="p" className="number" aria-hidden="true">
-                    {t(c.numero3)}
-                </Text>
-                <Text as="p" className="description">
-                    {t(c.texto3)}
-                </Text>
-            </SwiperSlide>
-            <SwiperSlide aria-label={`${t(c.numero4)} ${t(c.texto4)}`}>
-                <Text as="p" className="number" aria-hidden="true">
-                    {t(c.numero4)}
-                </Text>
-                <Text as="p" className="description">
-                    {t(c.texto4)}
-                </Text>
-            </SwiperSlide>
-          <PontosSwiper />
-        </Swiper>
-    </Carousel>
+    <Numeros aria-label={t("Estatísticas da empresa")}>
+        {[
+            [c.numero1, c.texto1],
+            [c.numero2, c.texto2],
+            [c.numero3, c.texto3],
+            [c.numero4, c.texto4],
+        ].map(([numero, texto], i) => (
+            <li key={i}>
+                <Text as="p" className="number">{t(numero)}</Text>
+                <Text as="p" className="description">{t(texto)}</Text>
+            </li>
+        ))}
+    </Numeros>
   </AboutSectionContainer>
 }

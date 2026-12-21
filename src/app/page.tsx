@@ -83,7 +83,6 @@ export default function Home() {
       <h1 className="sr-only">{t("Fast Sistemas Construtivos: construção a seco com Steel Frame, Drywall e Acústica")}</h1>
       <style>{`
         .hero-fallback { aspect-ratio: 2000 / 667; height: auto; }
-        @media (max-width: 768px) { .hero-fallback { aspect-ratio: 1000 / 667; } }
 
         .hero-fallback__skeleton {
           width: 100%;

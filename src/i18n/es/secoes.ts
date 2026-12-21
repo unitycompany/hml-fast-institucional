@@ -130,6 +130,16 @@ export const SECOES_ES: Record<string, string> = {
   "Compre Online": "Compra en línea",
   "Invista no futuro da construção": "Invierte en el futuro de la construcción",
   "Seja um Franqueado": "Sé un franquiciado",
+  "Grupo Fast": "Grupo Fast",
+  "Por onde você quer começar?": "¿Por dónde quieres empezar?",
+  "Monte seu carrinho online e finalize o pedido direto no WhatsApp com nossos consultores.":
+    "Arma tu carrito en línea y finaliza el pedido directo por WhatsApp con nuestros consultores.",
+  "Casas e chalés pré-fabricados em steel frame.": "Casas y chalés prefabricados en steel frame.",
+  "Fast Loja para vender material ou Steel Conecta para executar projetos.":
+    "Fast Loja para vender material o Steel Conecta para ejecutar proyectos.",
+  "Comprar na loja online": "Comprar en la tienda en línea",
+  "Conhecer a Fast Homes": "Conocer Fast Homes",
+  "Quero ser franqueado": "Quiero ser franquiciado",
 
   // Home: serviços
   "Nossos serviços": "Nuestros servicios",

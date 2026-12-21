@@ -137,6 +137,33 @@ const RoutesContainer = styled(motion.section)`
     z-index: -1;
   }
 
+  /* Cabeçalho da seção: diz o que são os cards */
+  & .rotas__cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  & .rotas__titulo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    color: var(--color-dark);
+
+    @media (max-width: 768px) {
+      font-size: 24px;
+    }
+  }
+
+  /* setas e cards num bloco próprio: as setas ficam no meio dos cards, não da seção */
+  & .rotas__carrossel {
+    position: relative;
+  }
+
    & .controls {
     width: 100%;
     align-items: center;
@@ -263,40 +290,59 @@ const RoutesContainer = styled(motion.section)`
         color: var(--color-dark);
       }
 
-      /* Botão em pílula com contorno preto e texto normal (pedido para estes 3 cards; fica fora do
+      & .card__descricao {
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--color-muted);
+      }
+
+      /* Botão em pílula preenchido no vermelho #D21217 (hover mais escuro #A91918), com seta (pedido para estes 3 cards; fica fora do
          padrão "perfil de aço" do globals.css de propósito — por isso a classe não é card__acao). */
       & .rota__acao {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 10px;
         height: 48px;
         margin-top: 4px;
-        padding: 0 24px;
-        border: 1.5px solid #191A1A;
+        padding: 0 22px 0 24px;
+        border: 1.5px solid #D21217;
         border-radius: 999px;
-        background: #FFFFFF;
-        color: #191A1A;
+        background: #D21217;
+        color: #FFFFFF;
+        box-shadow: 0 6px 16px rgba(210, 18, 23, 0.25);
         font-family: var(--font-display);
         font-size: 16px;
-        font-weight: 500;
-        letter-spacing: -0.3px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
         line-height: 1;
         text-transform: none;
         cursor: pointer;
-        transition: background-color 160ms ease, color 160ms ease;
+        transition: background-color 160ms ease, border-color 160ms ease;
+
+        & > svg {
+          width: 18px;
+          height: 18px;
+          flex-shrink: 0;
+          transition: transform 160ms ease;
+        }
 
         &:hover {
-          background: #191A1A;
-          color: #FFFFFF;
+          background: #A91918;
+          border-color: #A91918;
+
+          & > svg { transform: translateX(3px); }
         }
 
         &:focus-visible {
-          outline: 2px solid #191A1A;
+          outline: 2px solid #D21217;
           outline-offset: 3px;
         }
 
         @media (prefers-reduced-motion: reduce) {
           transition: none;
+          & > svg { transition: none; }
         }
       }
     }
@@ -318,27 +364,30 @@ export default function RoutesSection() {
     franchiseModalRef.current?.close();
   }, []);
 
-  // loja online primeiro
+  // loja online primeiro; descrições tiradas de textos já publicados no site
   const cards = [
     {
       image: '/icon-fast-sistemas-construtivos.svg',
       alt: 'Fast Sistemas Construtivos',
       text: 'Tudo para sua obra a um clique',
-      textButton: 'Compre Online',
+      descricao: 'Monte seu carrinho online e finalize o pedido direto no WhatsApp com nossos consultores.',
+      textButton: 'Comprar na loja online',
       link: 'https://shop.fastsistemasconstrutivos.com.br',
     },
     {
       image: '/logo-fast-homes.webp',
       alt: 'Fast Homes',
       text: 'Seu lar com tecnologia e sofisticação',
-      textButton: 'Fast Homes',
+      descricao: 'Casas e chalés pré-fabricados em steel frame.',
+      textButton: 'Conhecer a Fast Homes',
       link: 'https://fasthomes.com.br',
     },
     {
       image: '/icon-hands-to-work.webp',
       alt: 'Franquias Fast',
       text: 'Invista no futuro da construção',
-      textButton: 'Seja um Franqueado',
+      descricao: 'Fast Loja para vender material ou Steel Conecta para executar projetos.',
+      textButton: 'Quero ser franqueado',
       link: '/virar-franqueado-fast',
     },
   ]
@@ -407,6 +456,12 @@ export default function RoutesSection() {
       </div> 
     </FranchiseModal>
 
+    <div className="rotas__cabecalho">
+      <Text as="span" className="rotulo">{t("Grupo Fast")}</Text>
+      <Text as="h2" className="rotas__titulo">{t("Por onde você quer começar?")}</Text>
+    </div>
+
+    <div className="rotas__carrossel">
     <div className="controls" aria-label={t("Controles do carrossel")}>
         <div
           className="controls__prev"
@@ -493,6 +548,7 @@ export default function RoutesSection() {
               <Text as="p" className="card__text">
                 {t(card.text)}
               </Text>
+              <p className="card__descricao">{t(card.descricao)}</p>
             </div>
             {/* botão nativo: Enter e Espaço já acionam o clique (antes disparava duas vezes) */}
             <button
@@ -503,11 +559,13 @@ export default function RoutesSection() {
               onClick={() => abrirCard(card)}
             >
               {t(card.textButton)}
+              <ArrowRightIcon aria-hidden="true" weight="bold" />
             </button>
           </SwiperSlide>
         ))
       }
       <PontosSwiper />
     </Swiper>
+    </div>
   </RoutesContainer>
 }
