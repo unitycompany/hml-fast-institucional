@@ -198,10 +198,15 @@ const Menu = styled("button", {
         letter-spacing: -1px;
     }
 
+    /* Só o ícone (hambúrguer / X), sem texto; área de toque de 44px */
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+
     & .menu__icon {
         position: relative;
-        width: 20px;
-        height: 20px;
+        width: 32px;
+        height: 32px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -210,6 +215,9 @@ const Menu = styled("button", {
             position: absolute;
             inset: 0;
             margin: auto;
+            width: 32px;
+            height: 32px;
+            color: var(--color-dark);
             transition:
                 opacity var(--dur-normal) var(--ease-standard),
                 transform var(--dur-slow) var(--ease-standard);
@@ -224,31 +232,6 @@ const Menu = styled("button", {
         & .icon--close {
             opacity: ${(props) => (props.$isSidebarOpen ? 1 : 0)};
             transform: ${(props) => (props.$isSidebarOpen ? "rotate(0deg) scale(1)" : "rotate(90deg) scale(0.85)")};
-        }
-    }
-
-    & .menu__label {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 64px;
-
-        & > span {
-            transition: opacity var(--dur-normal) var(--ease-standard), transform var(--dur-slow) var(--ease-standard);
-            will-change: opacity, transform;
-        }
-
-        & .label--menu {
-            opacity: ${(props) => (props.$isSidebarOpen ? 0 : 1)};
-            transform: ${(props) => (props.$isSidebarOpen ? "translateY(-2px)" : "translateY(0)")};
-            position: ${(props) => (props.$isSidebarOpen ? "absolute" : "static")};
-        }
-
-        & .label--close {
-            opacity: ${(props) => (props.$isSidebarOpen ? 1 : 0)};
-            transform: ${(props) => (props.$isSidebarOpen ? "translateY(0)" : "translateY(2px)")};
-            position: ${(props) => (props.$isSidebarOpen ? "static" : "absolute")};
         }
     }
 `
@@ -273,10 +256,6 @@ export default function Header({ onMenuClick, isSidebarOpen = false }: HeaderPro
             <span className="menu__icon" aria-hidden="true">
                 <ListIcon className="icon--bars" />
                 <XIcon className="icon--close" />
-            </span>
-            <span className="menu__label" aria-hidden="true">
-                <Text as="span" className="label--menu">{t("Menu")}</Text>
-                <Text as="span" className="label--close">{t("Fechar")}</Text>
             </span>
         </Menu>
 
