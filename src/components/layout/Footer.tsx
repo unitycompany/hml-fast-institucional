@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import Text from "../ui/Text";
 import Input from "../forms/Input";
-import { EnvelopeIcon, StarFourIcon, TrophyIcon } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeIcon, EnvelopeSimpleIcon, PaperPlaneTiltIcon, StarFourIcon, TrophyIcon } from "@phosphor-icons/react/dist/ssr";
 import Button from "../ui/Button";
 import ExportedImage from "next-image-export-optimizer";
 import Icon from "../icons/Icon";
@@ -817,6 +817,176 @@ const Franchising = styled.div`
     }
 `
 
+/* Newsletter em faixa: fundo cinza-claro, símbolos Fast grandes e apagados nas laterais, rótulo
+   "Newsletter Fast", título em preto e campo de e-mail com o botão colado à direita. */
+const NewsletterFaixa = styled.section`
+    position: relative;
+    /* de uma borda à outra da tela e descendo até encostar na linha divisória */
+    width: 100vw;
+    max-width: none;
+    flex: none;
+    align-self: center;
+    margin: 32px calc(50% - 50vw) 0;
+    padding: 30px 24px 34px;
+    background: #ECECEC;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+
+    /* símbolos e diagonais decorativos nas laterais */
+    & .nl-deco {
+        position: absolute;
+        top: 50%;
+        width: 300px;
+        height: 300px;
+        transform: translateY(-50%);
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.09;
+        filter: grayscale(1) brightness(0.6);
+    }
+    & .nl-deco--esq { left: -70px; }
+    & .nl-deco--dir { right: -70px; }
+
+    & .nl-linha {
+        position: absolute;
+        top: -20%;
+        width: 1.5px;
+        height: 140%;
+        background: rgba(255, 255, 255, 0.9);
+        z-index: -1;
+        pointer-events: none;
+    }
+    & .nl-linha--e1 { left: 250px; transform: rotate(-35deg); }
+    & .nl-linha--e2 { left: 268px; transform: rotate(35deg); }
+    & .nl-linha--d1 { right: 250px; transform: rotate(35deg); }
+    & .nl-linha--d2 { right: 268px; transform: rotate(-35deg); }
+
+    & .nl-rotulo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #3C3C3B;
+
+        & img { width: 20px; height: 20px; }
+    }
+
+    & .nl-titulo {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(24px, 2.6vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        line-height: 1.15;
+        color: #191A1A;
+    }
+
+    & .nl-form {
+        display: flex;
+        align-items: stretch;
+        width: min(420px, 100%);
+        margin-top: 6px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    & .nl-campo {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        min-height: 46px;
+        background: #FFFFFF;
+        border: 1px solid transparent;
+        border-right: none;
+        border-radius: 4px 0 0 4px;
+        transition: border-color 160ms ease;
+
+        &:focus-within { border-color: #191A1A; }
+
+        & svg { width: 18px; height: 18px; flex: none; color: #191A1A; }
+
+        & input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: #191A1A;
+
+            &::placeholder { color: #6B6B6B; }
+        }
+    }
+
+    & .nl-botao {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 22px;
+        min-height: 46px;
+        border: none;
+        cursor: pointer;
+        color: #FFFFFF;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        background:
+            linear-gradient(115deg, transparent 0 68%, #4A4A49 68% 76%, #575756 76%),
+            #3C3C3B;
+        clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+        transition: filter 160ms ease;
+
+        &:hover { filter: brightness(1.15); }
+        &:focus-visible { outline: 2px solid #191A1A; outline-offset: 2px; }
+
+        & svg { width: 18px; height: 18px; flex: none; }
+    }
+
+    /* celular/tablet: pedaços do símbolo só nos cantos (em cima à esquerda e embaixo à direita) */
+    @media (max-width: 900px) {
+        & .nl-linha { display: none; }
+        & .nl-deco {
+            width: 140px;
+            height: 140px;
+            transform: none;
+        }
+        & .nl-deco--esq { top: -62px; left: -62px; }
+        & .nl-deco--dir { top: auto; bottom: -62px; right: -62px; }
+
+        /* título em duas linhas equilibradas ("Receba as ofertas / da Fast por e-mail") */
+        & .nl-titulo { max-width: 280px; font-size: 26px; text-wrap: balance; }
+    }
+
+    @media (max-width: 480px) {
+        padding: 26px 16px 28px;
+
+        /* celular: campo em cima e botão embaixo, os dois na largura toda */
+        & .nl-form { flex-direction: column; gap: 8px; box-shadow: none; }
+        & .nl-campo {
+            padding: 0 14px;
+            min-height: 48px;
+            border-right: 1px solid transparent;
+            border-radius: 4px;
+        }
+        & .nl-botao { justify-content: center; min-height: 48px; }
+    }
+`
+
 const Newsletter = styled.div`
     display: flex;
     align-items: center;
@@ -1425,17 +1595,26 @@ export default function Footer() {
                 </div>
             </article>
         </Franchising> */}
-        <Newsletter>
-            <div className="newsletter__wrapper">
-                <Text as="h2" className="newsletter__title" id="newsletter-heading">
-                    {t("Fique por dentro")}
-                </Text>
-                <Text as="p" className="newsletter__description" id="newsletter-description">
-                    {t("Cadastre o seu e-mail e receba novidades e promoções exclusivas.")}
-                </Text>
-            </div>
+        <NewsletterFaixa aria-labelledby="newsletter-heading">
+            <img className="nl-deco nl-deco--esq" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" />
+            <img className="nl-deco nl-deco--dir" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" />
+            <span className="nl-linha nl-linha--e1" aria-hidden="true" />
+            <span className="nl-linha nl-linha--e2" aria-hidden="true" />
+            <span className="nl-linha nl-linha--d1" aria-hidden="true" />
+            <span className="nl-linha nl-linha--d2" aria-hidden="true" />
+
+            <span className="nl-rotulo">
+                <img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={16} height={16} />
+                {t("Newsletter Fast")}
+            </span>
+            <h2 className="nl-titulo" id="newsletter-heading">
+                {t("Receba as ofertas da Fast por e-mail")}
+            </h2>
+            <p className="sr-only" id="newsletter-description">
+                {t("Cadastre o seu e-mail e receba novidades e promoções exclusivas.")}
+            </p>
             <form
-                className="newsletter__form"
+                className="nl-form"
                 aria-labelledby="newsletter-heading"
                 aria-describedby="newsletter-description"
                 onSubmit={(e) => {
@@ -1444,29 +1623,31 @@ export default function Footer() {
                     setIsNewsletterConsentOpen(true);
                 }}
             >
-                <Input
-                    type="email"
-                    placeholder={t("Digite seu e-mail...")}
-                    id="newsletter-email"
-                    name="newsletter-email"
-                    autoComplete="email"
-                    icon={EnvelopeIcon}
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.currentTarget.value)}
-                    required
-                    aria-label={t("Seu e-mail para newsletter")}
-                />
-                <Button
-                    className="newsletter__button btn-neutro"
+                <label className="nl-campo">
+                    <EnvelopeSimpleIcon aria-hidden="true" />
+                    <input
+                        type="email"
+                        placeholder={t("Digite seu e-mail")}
+                        id="newsletter-email"
+                        name="newsletter-email"
+                        autoComplete="email"
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.currentTarget.value)}
+                        required
+                        aria-label={t("Seu e-mail para newsletter")}
+                    />
+                </label>
+                <button
+                    className="nl-botao"
                     type="submit"
                     id="newsletter-submit"
-                    variant="solid"
                     aria-label={t("Enviar e-mail para cadastro na newsletter")}
                 >
-                    {t("Enviar")}
-                </Button>
+                    {t("Cadastrar e-mail")}
+                    <PaperPlaneTiltIcon weight="bold" aria-hidden="true" />
+                </button>
             </form>
-        </Newsletter>
+        </NewsletterFaixa>
         <div className="line" role="separator" aria-hidden="true"></div>
         <Navegation aria-label={t("Links do rodapé")}>
             <div className="navegation__company">

@@ -41,11 +41,12 @@ export function openContactConversionPopup(source?: ContactConversionSource) {
     window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: source }));
 }
 
+/* Pop-up de contato / WhatsApp — modelo "Faixa Fast": faixa vermelha no topo (diagonais da marca),
+   rótulo "Atendimento Fast", título branco; corpo branco com campos rotulados; botão verde do
+   WhatsApp (ou vermelho principal quando é só contato). */
 const Container = styled.dialog`
     display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    padding: 0;
     border: none;
     background-color: transparent;
     position: fixed;
@@ -53,192 +54,247 @@ const Container = styled.dialog`
     top: 50%;
     transform: translate(-50%, -50%);
     z-index: 999;
+    overflow: visible;
+    max-height: calc(100dvh - 24px);
 
     &[open] {
         display: flex;
     }
 
     &::backdrop {
-        background: rgba(0, 0, 0, 0.2);
+        background: rgba(10, 10, 10, 0.45);
     }
 
     & .close {
         position: absolute;
-        top: 28px;
-        right: 28px;
+        top: 16px;
+        right: 16px;
+        z-index: 2;
+        width: 32px;
+        height: 32px;
         cursor: pointer;
-        padding: 6px;
-        border: 4px solid var(--color-gray-surface);
         border-radius: 99px;
         display: flex;
         align-items: center;
         justify-content: center;
+        background: rgba(255, 255, 255, 0.18);
+        color: #FFFFFF;
+        transition: background-color 160ms ease;
 
-        @media (max-width: 768px) {
-            top: 28px;
-            right: 28px;
-        }
+        &:hover { background: rgba(255, 255, 255, 0.3); }
+        &:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
         & svg {
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            height: 16px;
         }
     }
 
     & > form {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 32px;
-        width: min(420px, calc(100vw - 48px));
-        max-width: 420px;
-        min-height: min(420px, calc(100vh - 160px));
-        padding: 24px;
-        border-radius: var(--radius-imagem);
-        background-color: var(--color-bg);
-        border: 6px solid var(--color-gray-surface);
+        width: min(440px, calc(100vw - 32px));
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        border-radius: 14px;
+        background-color: #FFFFFF;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    /* faixa vermelha do topo */
+    & .form__faixa {
+        position: relative;
+        padding: 22px 64px 26px 24px;
+        color: #FFFFFF;
+        background:
+            linear-gradient(118deg, transparent 0 58%, rgba(255, 255, 255, 0.07) 58% 64%, transparent 64% 70%, rgba(255, 255, 255, 0.07) 70% 73%, transparent 73%),
+            linear-gradient(118deg, #7D1715 0%, #A91918 55%, #D21217 100%);
+    }
+
+    & .form__rotulo-faixa {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.92);
+
+        & img {
+            width: 16px;
+            height: 16px;
+            filter: brightness(0) invert(1);
+        }
+    }
+
+    & .form__title {
+        font-size: 28px;
+        line-height: 1.05;
+        font-weight: 600;
+        letter-spacing: -0.8px;
+        color: #FFFFFF;
+        font-family: var(--font-display);
+        max-width: 320px;
 
         @media (max-width: 768px) {
-            padding: 22px;
-            gap: 14px!important;
-            min-height: auto;
+            font-size: 25px;
+        }
+    }
+
+    /* corpo */
+    & .form__corpo {
+        padding: 22px 24px 24px;
+
+        @media (max-width: 768px) {
+            padding: 18px 18px 20px;
+        }
+    }
+
+    & .form__step {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    & .form__campos {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    & .form__campo {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+    }
+
+    & .form__legenda {
+        font-size: 12px;
+        font-weight: 600;
+        color: #191A1A;
+        letter-spacing: 0.1px;
+    }
+
+    & .form__input {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 8px;
+        border-color: #D9D9D9;
+        background: #FFFFFF;
+
+        &:focus-within {
+            outline: none;
+            border-color: #191A1A;
         }
 
-        & .form__step {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 32px;
-
-            @media (max-width: 768px) {
-                gap: 26px!important;
-            }
+        & > input::placeholder {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1;
         }
 
-        & .form__title {
-            font-size: 28px;
-            line-height: 100%;
-            font-weight: 500;
-            letter-spacing: -1px;
-            color: var(--color-dark);
-            font-family: var(--font-display);
-
-            @media (max-width: 768px) {
-                font-size: 24px;
-                margin-bottom: 8px;
-            }
+        & > svg {
+            width: 18px;
+            height: 18px;
+            color: #6B6B6B;
+            fill: #6B6B6B;
         }
+    }
 
-        & > [role="group"],
-        & .form__step > [role="group"] {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-direction: column;
+    & .form__privacy-policy {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
 
-            & .form__input {
-                width: 100%;
+        & > p {
+            font-size: 12px;
+            line-height: 1.4;
+            font-weight: 400;
+            letter-spacing: -0.2px;
+            color: var(--color-muted);
 
-                & > input {
-                    &::placeholder {
-                        font-size: 16px;
-                        font-weight: 300;
-                        line-height: 1;
-                    }
+            & label > a {
+                color: #191A1A;
+                font-weight: 600 !important;
+                text-decoration: underline;
+                text-underline-offset: 2px;
+
+                &:hover {
+                    color: #A91918;
                 }
             }
         }
+    }
 
-        & > div,
-        & .form__step > div {
+    & .form__buttons {
+        display: flex;
+        width: 100%;
+
+        & #submit_contact_form {
             width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
+            max-width: none;
+            min-height: 52px;
+            gap: 10px;
         }
 
-        & .form__privacy-policy {
+        & #submit_contact_form .fast-contact-icon {
+            width: 20px;
+            height: 20px;
+            flex: none;
+        }
+    }
+
+    & .form__feedback {
+        width: 100%;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+
+        & .feedback__icon {
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
-            justify-content: flex-start;
-            gap: 8px;
+            justify-content: center;
 
-
-
-            & > p {
-                font-size: 12px;
-                line-height: 120%;
-                font-weight: 300;
-                letter-spacing: -0.5px;
-                color: var(--color-muted);
-
-                & label > a {
-                    color: var(--color-dark);
-                    font-weight: 500 !important;
-
-                    &:hover {
-                        color: var(--color-link);
-                    }
-                }
+            & svg {
+                width: 26px;
+                height: 26px;
             }
+        }
+
+        & .feedback__spinner {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            border: 6px solid var(--color-gray-surface);
+            border-top-color: #A91918;
+            animation: spin 0.9s linear infinite;
+        }
+
+        & .feedback__text {
+            font-size: 14px;
+            line-height: 1.2;
+            font-weight: 400;
+            letter-spacing: -0.4px;
+            color: var(--color-muted);
+            font-family: var(--font-alt);
         }
 
         & .form__buttons {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            width: 100%;
-
-            & #submit_contact_form {
-                width: 100%;
-            }
-        }
-
-        & .form__feedback {
-            width: 100%;
-            min-height: 220px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
-            gap: 10px;
-            text-align: center;
-
-            & .feedback__icon {
-                width: 38px;
-                height: 38px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-
-                & svg {
-                    width: 26px;
-                    height: 26px;
-                }
-            }
-
-            & .feedback__spinner {
-                width: 20px;
-                height: 20px;
-                border-radius: 999px;
-                border: 6px solid var(--color-gray-surface);
-                border-top-color: var(--color-dark);
-                animation: spin 0.9s linear infinite;
-            }
-
-            & .feedback__text {
-                font-size: 14px;
-                line-height: 1.2;
-                font-weight: 300;
-                letter-spacing: -0.4px;
-                color: var(--color-muted);
-                font-family: var(--font-alt);
-            }
+            margin-top: 8px;
         }
     }
 
@@ -252,7 +308,6 @@ const Container = styled.dialog`
             animation: none;
         }
     }
-
 `
 
 type ContactSubmitState = "form" | "loading" | "success" | "error";
@@ -465,6 +520,18 @@ export default function ContactConversionFormPopup() {
                     }
                 }}
             >
+                {/* faixa vermelha do topo (fica visível também durante o envio) */}
+                <header className="form__faixa">
+                    <span className="form__rotulo-faixa">
+                        <img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={16} height={16} />
+                        {t("Atendimento Fast")}
+                    </span>
+                    <Text as="h1" className="form__title" id="contact-form-title">
+                        {t("Fale com a gente pelo WhatsApp")}
+                    </Text>
+                </header>
+
+                <div className="form__corpo">
                 <AnimatePresence mode="wait" initial={false}>
                     {submitState === "form" ? (
                         <motion.div
@@ -475,38 +542,43 @@ export default function ContactConversionFormPopup() {
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
                         >
-                            <Text as="h1" className="form__title" id="contact-form-title">
-                                {t(conversionSource?.whatsappUrl ? "Antes de ir para o WhatsApp..." : "Entrar em contato")}
-                            </Text>
                             <p className="sr-only" id="contact-form-description">
                                 {t("Preencha o formulário com seu nome, e-mail e WhatsApp para entrar em contato conosco.")}
                             </p>
 
-                            <div role="group" aria-label={t("Campos do formulário")}>
+                            <div className="form__campos" role="group" aria-label={t("Campos do formulário")}>
+                                <div className="form__campo">
+                                <span className="form__legenda" aria-hidden="true">{t("Nome completo")}</span>
                                 <Input
                                     className="form__input"
                                     type="text"
                                     id="name"
                                     name="name"
-                                    placeholder={t("Digite seu nome...")}
+                                    placeholder={t("Digite seu nome")}
                                     icon={User}
                                     value={name}
                                     onChange={(e) => { trackStart(); setName(e.currentTarget.value); }}
                                     aria-label={t("Seu nome completo")}
                                     aria-required="true"
                                 />
+                                </div>
+                                <div className="form__campo">
+                                <span className="form__legenda" aria-hidden="true">{t("E-mail")}</span>
                                 <Input
                                     className="form__input"
                                     type="email"
                                     id="email"
                                     name="email"
-                                    placeholder={t("Qual seu melhor e-mail?")}
+                                    placeholder={t("voce@exemplo.com")}
                                     icon={EnvelopeIcon}
                                     value={email}
                                     onChange={(e) => { trackStart(); setEmail(e.currentTarget.value); }}
                                     aria-label={t("Seu melhor e-mail")}
                                     aria-required="true"
                                 />
+                                </div>
+                                <div className="form__campo">
+                                <span className="form__legenda" aria-hidden="true">WhatsApp</span>
                                 <Input
                                     className="form__input"
                                     type="tel"
@@ -527,6 +599,7 @@ export default function ContactConversionFormPopup() {
                                     aria-label={t("Seu número de WhatsApp com DDD")}
                                     aria-required="true"
                                 />
+                                </div>
                             </div>
 
                             <div className="form__privacy-policy">
@@ -546,9 +619,10 @@ export default function ContactConversionFormPopup() {
                             </div>
 
                             <div className="form__buttons">
-                                <Button 
-                                    type="submit" 
-                                    id="submit_contact_form" 
+                                <Button
+                                    type="submit"
+                                    id="submit_contact_form"
+                                    variant="contact"
                                     aria-disabled={!isValid}
                                     onClick={(e) => {
                                         if (!isValid) {
@@ -556,7 +630,7 @@ export default function ContactConversionFormPopup() {
                                         }
                                     }}
                                 >
-                                    {t(conversionSource?.whatsappUrl ? "Ir para o WhatsApp" : "Enviar formulário")}
+                                    {t("Ir para o WhatsApp")}
                                 </Button>
                             </div>
                         </motion.div>
@@ -607,12 +681,13 @@ export default function ContactConversionFormPopup() {
                                 <XIcon />
                             </div>
                             <Text as="p" className="feedback__text">{submitError ?? t("Não foi possível enviar. Tente novamente.")}</Text>
-                            <div className="form__buttons" style={{ justifyContent: "center", marginTop: 8 }}>
+                            <div className="form__buttons">
                                 <Button type="button" variant="solid" onClick={() => setSubmitState("form")}>{t("Tentar novamente")}</Button>
                             </div>
                         </motion.div>
                     ) : null}
                 </AnimatePresence>
+                </div>
             </form>
         </Container>
     );

@@ -143,8 +143,20 @@ export default function Range() {
 
     let raf = 0;
     let lastTs = performance.now();
+    // só anima enquanto a faixa está na tela (fora dela, nenhum trabalho a cada quadro)
+    let visivel = true;
+    const io = new IntersectionObserver(([entry]) => {
+      const estava = visivel;
+      visivel = entry.isIntersecting;
+      if (visivel && !estava) {
+        lastTs = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    });
+    if (marqueeRef.current) io.observe(marqueeRef.current);
 
     const tick = (ts: number) => {
+      if (!visivel) return;
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
 
@@ -163,7 +175,10 @@ export default function Range() {
     };
 
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, [groupWidth]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

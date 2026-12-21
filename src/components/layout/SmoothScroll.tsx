@@ -4,6 +4,16 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
+/**
+ * Rolagem "suave" do Lenis na roda do mouse: DESLIGADA (21/12/2026).
+ * Com o Lenis, cada giro da roda vira uma animação feita em JavaScript, quadro a quadro; qualquer
+ * trabalho da página no mesmo momento (imagens, carrosséis, React) faz a rolagem engasgar.
+ * Com a rolagem nativa do navegador, o movimento roda fora do JavaScript e não trava.
+ * O ScrollTrigger (GSAP) das páginas de serviço continua funcionando com a rolagem nativa.
+ * Para religar: true.
+ */
+const ROLAGEM_SUAVE_LIGADA = false;
+
 interface SmoothScrollProps {
   paused?: boolean;
 }
@@ -17,7 +27,7 @@ export default function SmoothScroll({ paused = false }: SmoothScrollProps) {
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReducedMotion || isCoarsePointer) return;
+    if (!ROLAGEM_SUAVE_LIGADA || prefersReducedMotion || isCoarsePointer) return;
 
     const lenis = new Lenis({
       duration: 0.9,

@@ -16,9 +16,12 @@ const Label = styled.label`
     border-radius: var(--radius-field);
     background-color: var(--color-surface);
 
+    /* foco: só a borda escurece (sem o contorno vermelho por cima do campo) */
+    transition: border-color 160ms ease;
+
     &:focus-within {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 2px;
+        outline: none;
+        border-color: #191A1A;
     }
 
     & > input {

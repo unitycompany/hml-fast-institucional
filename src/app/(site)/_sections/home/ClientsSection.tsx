@@ -2,9 +2,6 @@
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
-import { A11y, Autoplay, FreeMode } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
 import PublicImage from "@/components/ui/PublicImage";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
@@ -51,36 +48,63 @@ const ClientsContainer = styled(motion.section)`
   }
 `
 
-const Carousel = styled.div`
+/* Faixa contínua de logos (só CSS, com transform): roda sem parar, sem trancos de autoplay e sem
+   trabalho de JavaScript durante a rolagem da página. Pausa ao passar o mouse. */
+const Faixa = styled.div`
   width: 100%;
+  overflow: hidden;
+  position: relative;
 
-  & .swiper {
-      width: 100%;
+  & .faixa__trilho {
+      display: flex;
+      width: max-content;
+      animation: clientesFaixa var(--dur-pc) linear infinite;
+      will-change: transform;
+      backface-visibility: hidden;
 
-      & .swiper-slide {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: 1px solid var(--color-border);
-          border-radius: 4px;
-          height: 180px;
-
-          @media (max-width: 768px) {
-            height: 120px;
-          }
-          
-          & .carousel_image {
-            width: 120px;
-            height: 120px;
-            object-fit: contain;
-            object-position: center;
-
-            @media (max-width: 768px) {
-              width: 72px;
-              height: 72px;
-            }
-          }
+      @media (max-width: 768px) {
+          animation-duration: var(--dur-cel);
       }
+  }
+
+  &:hover .faixa__trilho { animation-play-state: paused; }
+
+  & .faixa__item {
+      flex: 0 0 230px;
+      height: 180px;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: #FFFFFF;
+
+      @media (max-width: 768px) {
+          flex-basis: 110px;
+          height: 120px;
+      }
+  }
+
+  & .carousel_image {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      object-position: center;
+
+      @media (max-width: 768px) {
+          width: 72px;
+          height: 72px;
+      }
+  }
+
+  @keyframes clientesFaixa {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      & .faixa__trilho { animation: none; }
   }
 `
 
@@ -98,36 +122,33 @@ export default function ClientsSection() {
         {t(conteudo.clientes.titulo)}
       </Text>
     </header>
-    <Carousel role="region" aria-labelledby="clients-title">
-      <Swiper
-        spaceBetween={8}
-        slidesPerView={2}
-        modules={[Autoplay, FreeMode, A11y]}
-        freeMode={false}
-        autoplay={{ delay: 1100, disableOnInteraction: false }}
-        speed={500}
-        a11y={{
-          enabled: true,
-          prevSlideMessage: t('Cliente anterior'),
-          nextSlideMessage: t('Próximo cliente'),
-        }}
-        breakpoints={{
-          0: {
-            slidesPerView: 3,
-          },
-          768: {
-            slidesPerView: 6,
-            spaceBetween: 8,
-          },
-        }}
-      >
-        {clients.map((client) => (
-          <SwiperSlide key={client.id} aria-label={`Cliente: ${client.name}`}>
-            <PublicImage src={client.logoUrl} alt={`${t("Logo")} ${client.name}`} title={client.name} loading="lazy" className="carousel_image"/>
-          </SwiperSlide>
+    <Faixa
+      role="region"
+      aria-labelledby="clients-title"
+      style={{
+        // velocidade: ~1,6 s por logo no computador e ~1,1 s no celular
+        ["--dur-pc" as string]: `${Math.max(clients.length, 1) * 1.6}s`,
+        ["--dur-cel" as string]: `${Math.max(clients.length, 1) * 1.1}s`,
+      }}
+    >
+      <ul className="faixa__trilho" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        {[...clients, ...clients].map((client, i) => (
+          <li
+            key={`${client.id}-${i}`}
+            className="faixa__item"
+            aria-hidden={i >= clients.length ? true : undefined}
+          >
+            <PublicImage
+              src={client.logoUrl}
+              alt={i >= clients.length ? "" : `${t("Logo")} ${client.name}`}
+              title={client.name}
+              loading="eager"
+              className="carousel_image"
+            />
+          </li>
         ))}
-      </Swiper>
-    </Carousel>
+      </ul>
+    </Faixa>
 
   </ClientsContainer>;
 }
