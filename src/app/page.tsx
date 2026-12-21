@@ -145,49 +145,47 @@ export default function Home() {
       </div>
       <Range />
 
+      {/* Logo após os banners: por onde começar com o grupo (loja, Fast Homes, franquia) */}
+      <RoutesSection />
+
       {/* Seções abaixo do fold: só montam ao se aproximarem do viewport.
-          Ordem conta uma história: quem é a Fast → o que faz → com quais marcas → onde comprar →
-          o grupo por trás → por onde começar → quem confia → chamada final → conteúdo. */}
+          Ordem conta uma história: quem é a Fast → o grupo por trás → o que faz → com quais marcas →
+          onde comprar → quem confia → chamada final → conteúdo. */}
 
       {/* 1. Quem é a Fast (história e números) */}
       <LazySection minHeight="500px">
         <AboutSection />
       </LazySection>
 
-      {/* 2. O que a Fast faz (Drywall, Steel Frame, Acústica, Forros) */}
-      <LazySection minHeight="500px">
-        <ServicesSection />
-      </LazySection>
-
-      {/* 3. Com quais marcas */}
-      <LazySection minHeight="300px">
-        <LazyPartnershipsSection />
-      </LazySection>
-
-      {/* 4. Onde comprar (slot mantido para não quebrar os relatórios do GTM) */}
-      <ContextualCta kind="shop" slot="after-routes" />
-
-      {/* 5. O grupo por trás */}
+      {/* 2. O grupo por trás (logo após os números) */}
       <LazySection minHeight="600px">
         <EcosystemSection />
       </LazySection>
 
-      {/* 6. Por onde começar com o grupo (loja, Fast Homes, franquia) */}
-      <LazySection minHeight="400px">
-        <RoutesSection />
+      {/* 3. O que a Fast faz (Drywall, Steel Frame, Acústica, Forros) */}
+      <LazySection minHeight="500px">
+        <ServicesSection />
       </LazySection>
 
-      {/* 7. Quem já confia */}
+      {/* 4. Com quais marcas */}
+      <LazySection minHeight="300px">
+        <LazyPartnershipsSection />
+      </LazySection>
+
+      {/* 5. Onde comprar (slot mantido para não quebrar os relatórios do GTM) */}
+      <ContextualCta kind="shop" slot="after-routes" />
+
+      {/* 6. Quem já confia */}
       <LazySection minHeight="200px">
         <ClientsSection />
       </LazySection>
 
-      {/* 8. Chamada final */}
+      {/* 7. Chamada final */}
       <LazySection minHeight="400px">
         <ProductSalesCtaSection />
       </LazySection>
 
-      {/* 9. Conteúdo */}
+      {/* 8. Conteúdo */}
       <LibraryHighlight />
 
       <Range />

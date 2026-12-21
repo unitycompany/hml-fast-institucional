@@ -1446,7 +1446,7 @@ export default function Footer() {
                     aria-label={t("Seu e-mail para newsletter")}
                 />
                 <Button
-                    className="newsletter__button"
+                    className="newsletter__button btn-neutro"
                     type="submit"
                     id="newsletter-submit"
                     variant="solid"

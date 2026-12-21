@@ -939,21 +939,19 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     text-underline-offset: 4px;
 }
 
-/* ── Neutro: branco com contorno e texto pretos; hover preenchido (ex.: os 3 cards da Home) ── */
+/* ── Neutro: preto (#191A1A) com texto branco; hover grafite (#3C3C3B) (o "Enviar" da newsletter no rodapé) ──
+   Os 3 cards da Home (RoutesSection) usam pílula com contorno, definida no próprio componente (.rota__acao). */
 .app-shell .btn-neutro.btn-neutro.btn-neutro {
     --btn-color: #191A1A !important;
     --btn-on: #FFFFFF !important;
-    color: #191A1A !important;
-    border: 1.5px solid #191A1A !important;
-    background:
-        linear-gradient(to top right, transparent calc(50% - 1px), #191A1A calc(50% - 1px), #191A1A calc(50% + 0.75px), transparent calc(50% + 0.75px))
-        top right / var(--chanfro) var(--chanfro) no-repeat,
-        #FFFFFF !important;
+    color: #FFFFFF !important;
+    border: 1px solid #191A1A !important;
+    background: #191A1A !important;
 }
 
 .app-shell .btn-neutro.btn-neutro.btn-neutro:not(:disabled):not([aria-disabled="true"]):hover {
-    background: #191A1A !important;
-    border-color: #191A1A !important;
+    background: #3C3C3B !important;
+    border-color: #3C3C3B !important;
     color: #FFFFFF !important;
 }
 
@@ -1416,17 +1414,22 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 }
 
 /* ==========================================
-   RÓTULOS DE SEÇÃO (texto pequeno em caixa alta acima dos títulos)
-   Padrão do site: símbolo da Fast antes do texto, texto em preto #191A1A (o símbolo vermelho fica em destaque).
+   RÓTULOS DE SEÇÃO (texto pequeno acima dos títulos, ex.: "Blog Fast", "Parcerias")
+   Padrão do site: escrita normal (sem caixa alta), vermelho Fast #A91918, todos do mesmo tamanho e peso.
    Vale para todas as páginas, num lugar só. Rótulo novo: incluir a classe na lista abaixo.
    Em faixa escura (grafite) o texto fica claro, porque o vermelho não teria contraste.
+   Padrão anterior (preto, caixa alta em alguns): .claude-backup/2026-12-21-rotulos-vermelhos/globals.css
    ========================================== */
 .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
     display: inline-flex !important;
     align-items: center;
     gap: 12px;
     font-size: 18px !important;
-    color: #191A1A !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #A91918 !important;
 }
 
 /* no celular um pouco menor, para rótulos longos caberem numa linha */

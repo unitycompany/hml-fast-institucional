@@ -263,31 +263,35 @@ const RoutesContainer = styled(motion.section)`
         color: var(--color-dark);
       }
 
-      & .card__acao {
+      /* Botão em pílula com contorno preto e texto normal (pedido para estes 3 cards; fica fora do
+         padrão "perfil de aço" do globals.css de propósito — por isso a classe não é card__acao). */
+      & .rota__acao {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        height: 40px;
+        height: 48px;
         margin-top: 4px;
-        padding: 0 20px;
-        border: 1px solid #050505;
+        padding: 0 24px;
+        border: 1.5px solid #191A1A;
         border-radius: 999px;
-        background: #050505;
-        color: #ffffff;
-        font-family: var(--font-body);
-        font-size: 14px;
+        background: #FFFFFF;
+        color: #191A1A;
+        font-family: var(--font-display);
+        font-size: 16px;
         font-weight: 500;
+        letter-spacing: -0.3px;
         line-height: 1;
+        text-transform: none;
         cursor: pointer;
-        transition: background-color 160ms ease, border-color 160ms ease;
+        transition: background-color 160ms ease, color 160ms ease;
 
         &:hover {
-          background: #2e2e2e;
-          border-color: #2e2e2e;
+          background: #191A1A;
+          color: #FFFFFF;
         }
 
         &:focus-visible {
-          outline: 2px solid #050505;
+          outline: 2px solid #191A1A;
           outline-offset: 3px;
         }
 
@@ -494,7 +498,7 @@ export default function RoutesSection() {
             <button
               type="button"
               id={`button_${card.alt.replace(/\s+/g, '-').toLowerCase()}`}
-              className="card__acao btn-neutro"
+              className="rota__acao"
               aria-label={`${t(card.textButton)} - ${t(card.alt)}`}
               onClick={() => abrirCard(card)}
             >
