@@ -14,13 +14,13 @@ const Container = styled.div`
     flex-direction: column;
     padding: 24px 26px;
     position: relative;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     overflow: hidden;
 
     @media (max-width: 768px) {
         height: 220px;
         padding: 16px 8px;
-        border-radius: 12px;
+        border-radius: var(--radius-card);
     }
 
     & .bg {

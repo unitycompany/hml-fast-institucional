@@ -1,0 +1,93 @@
+/* Site público. A margem externa vem de .container, inclusive nas páginas em espanhol. */
+.app-main {
+  --fast-top: 88px;
+  --fast-section-space: clamp(48px, 6vw, 88px);
+  --fast-page-size: clamp(2rem, 4vw, 3rem);
+  --fast-section-size: clamp(1.75rem, 3.1vw, 2.375rem);
+  --fast-lead-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    /* O espaço do cabeçalho fixo já é reservado pelo AppShell. */
+    --fast-top: var(--space-4);
+  }
+}
+
+/* Títulos dentro de fotos e faixas herdam a cor do componente. */
+.app-main > .container h1:not(.sr-only),
+.app-main > .container .fast-section-title,
+.app-main .fast-page-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fast-page-size);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.app-main > .container .fast-section-title {
+  font-size: var(--fast-section-size);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.app-main > .container .fast-lead {
+  font-family: var(--font-body);
+  font-size: var(--fast-lead-size);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.app-main .fast-media {
+  overflow: hidden;
+  border-radius: var(--radius-imagem);
+}
+
+.app-main .fast-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.app-main .fast-card-cover {
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+}
+
+/* Campos de texto. Checkboxes, busca, filtros e menus abertos mantêm seu próprio desenho. */
+.app-main :is(.contactForm__input, .contactForm__textarea, .form__campo, .policy-form, .fast-field) {
+  font-family: var(--font-body);
+}
+
+.app-main :is(.form__campo, .policy-form) :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea),
+.app-main .fast-field {
+  min-height: var(--control-height);
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--radius-field);
+  font: 400 1rem/1.4 var(--font-body);
+}
+
+.app-main :is(.form__campo, .policy-form) :is(input, select, textarea):focus-visible,
+.app-main .fast-field:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Páginas de produtos ainda sem catálogo. */
+.app-main .fast-placeholder {
+  margin-block: var(--fast-top) var(--fast-section-space);
+  padding: var(--fast-section-space) var(--space-5);
+  border-radius: var(--radius-imagem);
+  background: var(--color-gray-surface);
+  text-align: center;
+}
+
+.fast-placeholder h1 { color: var(--color-dark); }
+.fast-placeholder p { margin-top: var(--space-4); color: var(--color-muted); }
+

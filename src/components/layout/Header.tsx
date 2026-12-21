@@ -59,6 +59,8 @@ const HeaderContainer = styled("header", {
         opacity: ${(props) => (props.$isSidebarOpen ? 0 : 1)};
     }
 
+    /* Só a camada ::before desfoca o fundo: duas camadas com blur(40px) eram refeitas a cada
+       quadro da rolagem (custo dobrado). A ::after mantém só a cor com o degradê. */
     &::after {
         content: '';
         position: absolute;
@@ -66,8 +68,6 @@ const HeaderContainer = styled("header", {
         left: 0;
         width: 100%;
         height: 100%;
-        backdrop-filter: blur(40px);
-        -webkit-backdrop-filter: blur(40px);
         mask-image: linear-gradient(to bottom, rgba(255, 252, 225, 1) 0%, transparent 100%);
         -webkit-mask-image: linear-gradient(to bottom, rgba(255, 252, 225, 1) 0%, transparent 100%);
         pointer-events: none;

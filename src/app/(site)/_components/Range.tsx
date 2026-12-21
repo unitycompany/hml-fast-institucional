@@ -17,6 +17,8 @@ const RangeContainer = styled(motion.section)`
   cursor: grab;
 
   @media (max-width: 768px) {
+    width: 100%;
+    margin-inline: 0;
     padding: 24px 0;
   }
 
@@ -201,7 +203,7 @@ export default function Range() {
   };
 
   return (
-    <RangeContainer 
+    <RangeContainer
       {...sectionMotion}
       initial={initial}
       aria-label={t("Destaques da Fast Sistemas Construtivos")}

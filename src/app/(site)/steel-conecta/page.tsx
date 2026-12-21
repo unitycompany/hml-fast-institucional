@@ -155,7 +155,7 @@ const Pagina = styled.div`
   }
 
   & .sc__secao {
-    padding-top: clamp(64px, 8vw, 112px);
+    padding-top: var(--fast-section-space);
   }
 
   & .sc__rotulo {
@@ -189,16 +189,13 @@ const Pagina = styled.div`
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 72px);
-    padding-top: clamp(96px, 12vw, 152px);
+    padding-top: var(--fast-top);
 
     @media (max-width: 860px) {
       grid-template-columns: 1fr;
     }
 
     /* No celular o .app-main já desconta a altura do cabeçalho */
-    @media (max-width: 768px) {
-      padding-top: 32px;
-    }
   }
 
   & .sc__hero h1 {
@@ -489,7 +486,7 @@ const Pagina = styled.div`
 
   /* ── Formação (faixa grafite) ── */
   & .sc__faixa {
-    margin-top: clamp(64px, 8vw, 112px);
+    margin-top: var(--fast-section-space);
     padding: clamp(56px, 7vw, 96px) 0;
     background: var(--btn-grafite, #2e3338);
     color: #ffffff;
@@ -642,7 +639,7 @@ const Pagina = styled.div`
 
   /* ── Chamada final (faixa cinza-claro de ponta a ponta) ── */
   & .sc__cta {
-    margin-top: clamp(64px, 8vw, 112px);
+    margin-top: var(--fast-section-space);
     padding: clamp(48px, 6vw, 72px) 0;
     background: var(--color-gray-surface, #f2f3f5);
     box-shadow: 0 0 0 100vmax var(--color-gray-surface, #f2f3f5);
@@ -681,8 +678,8 @@ export default function SteelConectaPage() {
   const franquia = rota(PAGINA_FRANQUEADO);
 
   const botaoContato = (id: string, local: string) => (
-    <ButtonLink className="btn-contato"
-      variant="solid"
+    <ButtonLink
+      variant="contact"
       href={contato}
       data-cta={id}
       onClick={() => trackCta(id, contato, local, t("Falar sobre minha obra"))}
@@ -701,7 +698,7 @@ export default function SteelConectaPage() {
           </div>
           <p className="sc__rotulo">{t("Mão de obra especializada")}</p>
           <h1 id="sc-titulo">{t("Mão de obra qualificada para sua obra")}</h1>
-          <p className="sc__hero-lead">
+          <p className="sc__hero-lead fast-lead">
             {t("A Steel Conecta é a rede do Grupo Fast que conecta clientes a profissionais franqueados com formação técnica para executar obras e reformas em construção a seco. Quem executa a sua obra foi treinado, certificado e trabalha com o apoio de todo o grupo.")}
           </p>
           <ul className="sc__garantias">
@@ -721,7 +718,7 @@ export default function SteelConectaPage() {
             </ButtonLink>
           </div>
         </div>
-        <div className="sc__hero-imagem">
+        <div className="sc__hero-imagem fast-media">
           <PublicImage
             src="/others/obra-de-steel-frame.webp"
             alt={t("Estrutura em Steel Frame durante uma obra")}
@@ -749,14 +746,14 @@ export default function SteelConectaPage() {
 
       <section className="sc__largura sc__secao" id="servicos" aria-labelledby="sc-servicos">
         <p className="sc__rotulo">{t("Serviços")}</p>
-        <h2 className="sc__titulo" id="sc-servicos">{t("Da obra nova à manutenção, em construção a seco")}</h2>
-        <p className="sc__intro">
+        <h2 className="sc__titulo fast-section-title" id="sc-servicos">{t("Da obra nova à manutenção, em construção a seco")}</h2>
+        <p className="sc__intro fast-lead">
           {t("A rede Steel Conecta executa obras em Steel Frame, Drywall e fachadas, de reformas e ampliações à obra completa, e também atende consultoria, manutenção e retrofit.")}
         </p>
         <CarrosselMobile className="sc__obras">
           {OBRAS.map((o) => (
-            <article className="sc__obra" key={o.titulo}>
-              <div className="sc__obra-imagem">
+            <article className="sc__obra fast-card" key={o.titulo}>
+              <div className="sc__obra-imagem fast-card-cover">
                 <PublicImage src={o.imagem.src} alt={t(o.imagem.alt)} fill sizes="(max-width: 860px) 100vw, 33vw" />
               </div>
               <div className="sc__obra-texto">
@@ -780,8 +777,8 @@ export default function SteelConectaPage() {
       <section className="sc__faixa" aria-labelledby="sc-formacao">
         <div className="sc__largura">
           <p className="sc__rotulo">{t("Formação")}</p>
-          <h2 className="sc__titulo" id="sc-formacao">{t("Profissionais formados e certificados pelo Grupo Fast")}</h2>
-          <p className="sc__intro">
+          <h2 className="sc__titulo fast-section-title" id="sc-formacao">{t("Profissionais formados e certificados pelo Grupo Fast")}</h2>
+          <p className="sc__intro fast-lead">
             {t("Todo profissional da rede passa pela formação do Grupo Fast, do método ensinado em aula à obra acompanhada em campo. É assim que o mesmo padrão chega a cada obra.")}
           </p>
           <CarrosselMobile as="ol" className="sc__etapas">
@@ -800,8 +797,8 @@ export default function SteelConectaPage() {
       <section className="sc__largura sc__secao sc__padrao" aria-labelledby="sc-padrao">
         <div>
           <p className="sc__rotulo">{t("Padrão de obra")}</p>
-          <h2 className="sc__titulo" id="sc-padrao">{t("Sua obra organizada do orçamento à entrega")}</h2>
-          <p className="sc__intro">
+          <h2 className="sc__titulo fast-section-title" id="sc-padrao">{t("Sua obra organizada do orçamento à entrega")}</h2>
+          <p className="sc__intro fast-lead">
             {t("Os profissionais Steel Conecta trabalham com o mesmo método e os mesmos documentos em todas as obras. Você sabe o que vai ser feito, acompanha o andamento e recebe a obra com tudo registrado.")}
           </p>
         </div>
@@ -817,13 +814,13 @@ export default function SteelConectaPage() {
 
       <section className="sc__largura sc__secao" aria-labelledby="sc-apoio">
         <p className="sc__rotulo">{t("Apoio do grupo")}</p>
-        <h2 className="sc__titulo" id="sc-apoio">{t("Quem executa a sua obra não trabalha sozinho")}</h2>
-        <p className="sc__intro">
+        <h2 className="sc__titulo fast-section-title" id="sc-apoio">{t("Quem executa a sua obra não trabalha sozinho")}</h2>
+        <p className="sc__intro fast-lead">
           {t("A Steel Conecta é uma empresa do Grupo Fast Sistemas Construtivos. Cada profissional da rede conta com a estrutura do maior ecossistema de construção a seco do Brasil.")}
         </p>
         <CarrosselMobile className="sc__apoio">
           {APOIO.map(({ icon: Icone, titulo, texto }) => (
-            <article className="sc__apoio-item" key={titulo}>
+            <article className="sc__apoio-item fast-card" key={titulo}>
               <Icone aria-hidden="true" />
               <h3>{t(titulo)}</h3>
               <p>{t(texto)}</p>
@@ -835,8 +832,8 @@ export default function SteelConectaPage() {
       <section className="sc__cta" aria-labelledby="sc-cta">
         <div className="sc__largura sc__cta-grade">
           <div>
-            <h2 className="sc__titulo" id="sc-cta">{t("Vai construir ou reformar?")}</h2>
-            <p className="sc__intro">
+            <h2 className="sc__titulo fast-section-title" id="sc-cta">{t("Vai construir ou reformar?")}</h2>
+            <p className="sc__intro fast-lead">
               {t("Conte sobre a sua obra. A equipe Fast entra em contato para entender o projeto e conectar você a um profissional Steel Conecta.")}
             </p>
           </div>

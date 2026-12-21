@@ -21,15 +21,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useIdioma } from "@/i18n/useIdioma";
 import { LOJAS_ES } from "./es";
 
-const LojasContent = styled.main`
-    padding: 96px 0;
+const LojasContent = styled.div`
+    padding: var(--fast-top) 0 var(--fast-section-space);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 48px;
 
     @media (max-width: 768px) {
-        padding: 24px 0 80px 0;
+        gap: var(--space-6);
     }
 
     & .lojas__texts {
@@ -54,7 +54,7 @@ const LojasContent = styled.main`
             color: var(--color-dark);
             font-family: var(--font-display);
             text-align: center;
-            width: 50%;
+            max-width: 24ch;
 
             @media (max-width: 768px) {
                 font-size: 28px;
@@ -200,7 +200,7 @@ export default function LojasClient() {
                 {regioes.map((regiao) => (
                     <section key={regiao.nome} className="lojas__regiao" aria-labelledby={`regiao-${regiao.nome}`}>
                         <div className="lojas__regiao-topo">
-                            <h2 id={`regiao-${regiao.nome}`}>{t(regiao.nome)}</h2>
+                            <h2 className="fast-section-title" id={`regiao-${regiao.nome}`}>{t(regiao.nome)}</h2>
                             <span>
                                 {regiao.lojas.length} {t(regiao.lojas.length === 1 ? "unidade" : "unidades")}
                             </span>

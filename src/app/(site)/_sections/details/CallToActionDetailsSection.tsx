@@ -1,4 +1,5 @@
 "use client";
+import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import Button from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
@@ -18,7 +19,7 @@ const Container = styled(motion.section)`
     padding: 4px;
     /* faixa sempre escura: o texto é sempre claro, em qualquer tema */
     background-color: #050505;
-    border-radius: 24px;
+    border-radius: var(--radius-imagem);
     margin: 48px 0;
     
     @media (max-width: 768px) {
@@ -28,6 +29,9 @@ const Container = styled(motion.section)`
 
     & .cta__content {
         flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        & > div { max-width: 100%; }
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -87,7 +91,7 @@ const Container = styled(motion.section)`
         align-items: center;
         justify-content: center;
         overflow: hidden;
-        border-radius: 20px;
+        border-radius: var(--radius-card);
         position: relative;
 
         @media (max-width: 768px) {
@@ -170,7 +174,7 @@ export default function CallToActionDetailsSection({
                     }
                     : {})}
             >
-                <Text as="h1" className="cta__content-title">
+                <Text as="h2" className="cta__content-title fast-section-title">
                     {t("Encontre essas e mais soluções para construção a seco")}
                 </Text>
             </motion.div>
@@ -184,7 +188,7 @@ export default function CallToActionDetailsSection({
                     }
                     : {})}
             >
-                <Text as="p" className="cta__content-description">
+                <Text as="p" className="cta__content-description fast-lead">
                     {t("Visite nossa loja online e descubra uma variedade de produtos de alta qualidade para construção a seco.")}
                 </Text>
             </motion.div>
@@ -198,8 +202,9 @@ export default function CallToActionDetailsSection({
                     }
                     : {})}
             >
-                <Button variant="solid" className="cta__content-button" onClick={() => openWithUtm('https://shop.fastsistemasconstrutivos.com.br', '_blank')}>
-                    {t("Visitar loja")}        
+                <Button variant="solid" className="cta__content-button btn-loja-vermelho" onClick={() => openWithUtm('https://shop.fastsistemasconstrutivos.com.br', '_blank')}>
+                    {t("Visitar loja")}
+                    <ShoppingCartSimpleIcon className="botao-carrinho" weight="bold" aria-hidden="true" />
                 </Button>
             </motion.div>
         </motion.aside>

@@ -10,11 +10,8 @@ const Secao = styled.section`
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 72px 24px;
+    padding: var(--fast-section-space) 0;
 
-    @media (max-width: 768px) {
-        padding: 48px 16px;
-    }
 
     & > h2 {
         font-family: var(--font-display);
@@ -128,7 +125,7 @@ export default function PerguntasFrequentes({ rota }: { rota: string }) {
                 // eslint-disable-next-line react/no-danger
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <h2 id="perguntas-frequentes">{t("Perguntas frequentes")}</h2>
+            <h2 className="fast-section-title" id="perguntas-frequentes">{t("Perguntas frequentes")}</h2>
             <div className="faq__lista">
                 {itens.map((i) => (
                     <details key={i.pergunta}>

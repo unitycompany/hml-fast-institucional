@@ -18,7 +18,7 @@ function HeroFallback() {
       className="hero-fallback"
       style={{
         width: "100%",
-        borderRadius: "20px",
+        borderRadius: "var(--radius-imagem)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -37,11 +37,7 @@ function HeroFallback() {
 const Container = styled.div`
     width: 100%;
     /* 72px do cabeçalho fixo + 16px de respiro acima do banner */
-    margin-top: 88px;
-
-    @media (max-width: 768px) {
-        margin-top: 16px!important;
-    }
+    margin-top: var(--fast-top);
 `
 
 // Code-split HeroSection (Swiper + deps) – replaces the static fallback after hydration.
@@ -186,8 +182,6 @@ export default function Home() {
 
       {/* 8. Conteúdo */}
       <LibraryHighlight />
-
-      <Range />
     </Container>
   );
 }

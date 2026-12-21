@@ -16,12 +16,19 @@ const Container = styled.section<{ $colorCompany?: string }>`
     align-items: center;
     justify-content: space-between;
     gap: 48px;
-    padding: 72px 0 24px 0;
+    padding: var(--fast-top) 0 var(--space-5);
 
     @media (max-width: 768px) {
         flex-direction: column-reverse;
         gap: 32px;
-        padding: 24px 0 24px 0; 
+    }
+
+    & .content__left, & .content__right {
+        min-width: 0;
+        @media (max-width: 768px) {
+            width: 100%;
+            flex: auto;
+        }
     }
 
     & .content__left {
@@ -216,7 +223,7 @@ const Container = styled.section<{ $colorCompany?: string }>`
             justify-content: center;
             position: relative;
             overflow: hidden;
-            border-radius: 24px;
+            border-radius: var(--radius-imagem);
 
             @media (max-width: 768px) {
                 height: auto;
@@ -228,7 +235,7 @@ const Container = styled.section<{ $colorCompany?: string }>`
                 height: 100%;
                 object-fit: cover;
                 object-position: center;
-                border-radius: 24px;
+                border-radius: var(--radius-imagem);
                 transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
@@ -356,7 +363,7 @@ export default function HeroAtacadoSection({
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
         >
-            <motion.main 
+            <motion.div
                 className="content__left-texts"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -376,7 +383,7 @@ export default function HeroAtacadoSection({
                     </motion.span>
                     {titleAfter}
                 </Text>
-                <Text as="p" className="content__left-texts-description">
+                <Text as="p" className="content__left-texts-description fast-lead">
                     {description}
                 </Text>
                 <motion.div
@@ -387,8 +394,8 @@ export default function HeroAtacadoSection({
                     transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1], delay: 0.5 }}
                 >
                     <ButtonLink
-                        variant="solid"
-                        className="content__left-texts-button btn-contato"
+                        variant="contact"
+                        className="content__left-texts-button"
                         href={contatoHref}
                         data-cta="hero_atacado_cta"
                         onClick={() => trackCta("atacado_hero_contato", contatoHref, "hero-atacado", t("Entrar em contato"))}
@@ -422,7 +429,7 @@ export default function HeroAtacadoSection({
                         </Text>
                     </div>
                 </motion.div>
-            </motion.main>
+            </motion.div>
         </motion.aside>
         <motion.article 
             className="content__right"

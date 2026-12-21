@@ -26,7 +26,7 @@ const Secao = styled.section`
     gap: 48px;
     padding: 32px;
     border: 1px solid var(--color-border);
-    border-radius: 20px;
+    border-radius: var(--radius-imagem);
     background: var(--color-gray-surface, #F4F5F7);
 
     @media (max-width: 900px) {
@@ -329,7 +329,7 @@ export default function MapaLojas({ lojas, onSelectStore }: Props) {
     return (
         <Secao aria-labelledby="mapa-lojas-titulo">
             <div className="mapa__textos">
-                <h2 id="mapa-lojas-titulo">{t("A Fast em todo o Brasil")}</h2>
+                <h2 className="fast-section-title" id="mapa-lojas-titulo">{t("A Fast em todo o Brasil")}</h2>
                 <p>{t("O mapa mostra as lojas Fast com localização cadastrada. Clique em um ponto para ver os dados da unidade.")}</p>
                 <div className="mapa__numeros">
                     <div>

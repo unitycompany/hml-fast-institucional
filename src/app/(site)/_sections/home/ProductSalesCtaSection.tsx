@@ -8,6 +8,7 @@ import { useConteudo } from "@/components/ConteudoCms";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
 import { openWithUtm } from "@/components/utm/UtmPersist";
 import { motion } from "framer-motion";
+import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMicroHover, useSectionMotion } from "@/utils/motion";
 
 const ProductSalesContainer = styled(motion.section)`
@@ -30,7 +31,7 @@ const ProductSalesContainer = styled(motion.section)`
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.66);
     pointer-events: none;
   }
 
@@ -69,8 +70,11 @@ const ProductSalesContainer = styled(motion.section)`
       font-size: 18px;
       line-height: 120%;
       font-weight: 400;
-      letter-spacing: -0.5px;
-      color: var(--color-muted-white);
+      letter-spacing: -0.3px;
+      /* texto sobre a foto: branco, um pouco mais forte e com sombra para ler bem */
+      color: #FFFFFF;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
       font-family: var(--font-display);
       width: 80%;
       max-width: 100%;
@@ -147,8 +151,8 @@ export default function ProductSalesCtaSection() {
           <Button
             type="button"
             id="button_contact-us"
-            className="content__button-contact btn-contato"
-            variant="solid"
+            className="content__button-contact"
+            variant="contact"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {
               openContactConversionPopup({ buttonId: "home_produtos_contato", page: "/", section: "produtos-cta", label: "Entrar em contato" });
@@ -161,12 +165,14 @@ export default function ProductSalesCtaSection() {
           <Button
             type="button"
             id="button_shop"
-            className="content__button-shop"
-            variant="outline"
+            /* loja online: vermelho de destaque com carrinho (classe btn-loja-vermelho no globals.css) */
+            className="content__button-shop btn-loja-vermelho"
+            variant="solid"
             aria-label={t("Acessar loja online da Fast Sistemas Construtivos")}
             onClick={() => openWithUtm(c.link_loja, '_blank')}
           >
             {t(c.botao_loja)}
+            <ShoppingCartSimpleIcon className="botao-carrinho" weight="bold" aria-hidden="true" />
           </Button>
         </motion.div>
       </div>

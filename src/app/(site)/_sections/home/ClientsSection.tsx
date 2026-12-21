@@ -104,7 +104,8 @@ export default function ClientsSection() {
         slidesPerView={2}
         modules={[Autoplay, FreeMode, A11y]}
         freeMode={false}
-        autoplay={{ delay: 2000, disableOnInteraction: false }}
+        autoplay={{ delay: 1100, disableOnInteraction: false }}
+        speed={500}
         a11y={{
           enabled: true,
           prevSlideMessage: t('Cliente anterior'),

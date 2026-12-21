@@ -68,9 +68,9 @@ const Card = styled.div`
         }
     }
 
-    /* Foto do produto inteira, centralizada sobre fundo cinza-claro (fotos com fundo transparente) */
+    /* Foto do produto inteira, centralizada sobre fundo branco, igual ao resto do card (fotos com fundo transparente) */
     & .card__image {
-        background-color: #F0F0EC;
+        background-color: var(--color-bg);
     }
 
     & .card__image-img {
@@ -229,7 +229,7 @@ export default function CardService({
             <Text as="p" className="card__infos-description">{description}</Text>
             <Button
                 type="button"
-                className="card__infos-button"
+                className="card__infos-button btn-amarelo"
                 variant="outline"
                 onClick={(e) => {
                     e.stopPropagation();

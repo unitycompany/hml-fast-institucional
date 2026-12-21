@@ -47,32 +47,11 @@ function formatBrPhoneWithFixedCountry(input: string) {
 const ContactContainer = styled.div`
     display: flex;
     width: 100%;
-    padding: 96px 0 24px 0;
-    margin-bottom: 96px;
+    padding-top: var(--fast-top);
+    margin-bottom: var(--fast-section-space);
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 96px;
-    position: relative;
-
-    @media (max-width: 768px) {
-        gap: 48px;
-        padding: 24px 0 24px 0;
-        padding-bottom: 80px;
-    }
-
-    & .bg {
-        position: absolute;
-        inset: 0;
-        left: 50%;
-        top: 50%;
-        height: calc(100% + 40px);
-        width: calc(100% + 40px);
-        transform: translate(-50%, -50%);
-        border-radius: 24px;
-        border: 1px solid #f1f1f1;
-        z-index: -1;
-    }
+    gap: var(--fast-section-space);
 
     & .contact__title {
         width: 100%;
@@ -116,7 +95,7 @@ const ContactContainer = styled.div`
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 96px;
+        gap: clamp(32px, 5vw, 80px);
         flex-direction: row;
         position: relative;
 
@@ -126,6 +105,7 @@ const ContactContainer = styled.div`
         }
             
         &-infos {
+            min-width: 0;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -259,6 +239,7 @@ const ContactContainer = styled.div`
         }
 
         &-form {
+            min-width: 0;
             flex: 1;
             height: 100%;
             scroll-margin-top: 96px;
@@ -287,58 +268,26 @@ const ContactContainer = styled.div`
                 width: 100%;
             }
 
-            /* Override do componente Input para casar com o layout do print */
-            & .contactForm__input {
+            & .contactForm__input, & .contactForm__textarea {
                 width: 100%;
-                border: 1px solid #f1f1f1;
-                background: #fafafa;
-                border-radius: 999px;
-                padding: 14px 18px;
-
-                & > input {
-                    min-width: 0;
-                    font-size: 14px;
-                    font-weight: 500;
-                    letter-spacing: -0.2px;
-                    color: var(--color-dark);
-                    font-family: var(--font-display);
-
-                    &::placeholder {
-                        color: var(--color-muted);
-                        font-weight: 400;
-                    }
-                }
-
-                & > svg {
-                    width: 18px;
-                    height: 18px;
-                    color: var(--color-muted);
-                    fill: var(--color-muted);
-                }
+                background: var(--color-surface);
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-field);
+                padding: 14px 16px;
             }
 
             & .contactForm__textarea {
-                width: 100%;
-                border: 1px solid #f1f1f1;
-                background: #fafafa;
-                border-radius: 18px;
-                padding: 16px 18px;
                 min-height: 140px;
                 resize: vertical;
-                font-family: var(--font-display);
-                font-size: 14px;
-                font-weight: 500;
-                letter-spacing: -0.2px;
+                font: 400 1rem/1.4 var(--font-body);
                 color: var(--color-dark);
 
-                &:focus {
-                    outline: none;
+                &:focus-visible {
+                    outline: 2px solid var(--color-accent);
+                    outline-offset: 2px;
                 }
 
-                &::placeholder {
-                    color: var(--color-muted);
-                    font-weight: 400;
-                }
+                &::placeholder { color: var(--color-muted); }
             }
 
             & .companySelect {
@@ -346,7 +295,7 @@ const ContactContainer = styled.div`
                 position: relative;
 
                 &.is-open .companySelect__trigger {
-                    border-radius: 16px 16px 0 0;
+                    border-radius: var(--radius-field) var(--radius-field) 0 0;
                     background: #ffffff;
                 }
 
@@ -357,9 +306,9 @@ const ContactContainer = styled.div`
                     justify-content: space-between;
                     gap: 12px;
                     padding: 14px 18px;
-                    border: 1px solid #f1f1f1;
-                    border-radius: 999px;
-                    background: #fafafa;
+                    border: 1px solid var(--color-border);
+                    border-radius: var(--radius-field);
+                    background: var(--color-surface);
                     cursor: pointer;
                 }
 
@@ -400,9 +349,9 @@ const ContactContainer = styled.div`
                     left: 0;
                     right: 0;
                     z-index: 30;
-                    border: 1px solid #f1f1f1;
+                    border: 1px solid var(--color-border);
                     border-top: none;
-                    border-radius: 0 0 16px 16px;
+                    border-radius: 0 0 var(--radius-field) var(--radius-field);
                     background: #ffffff;
                     overflow: hidden;
                     box-shadow: 0 18px 38px rgba(0, 0, 0, 0.06);
@@ -515,7 +464,7 @@ const ContactContainer = styled.div`
         position: relative;
 
         &.is-open .storeSelector__trigger {
-            border-radius: 16px 16px 0 0;
+            border-radius: var(--radius-field) var(--radius-field) 0 0;
             background: #ffffff;
         }
 
@@ -526,9 +475,9 @@ const ContactContainer = styled.div`
             justify-content: space-between;
             gap: 12px;
             padding: 14px 18px;
-            border: 1px solid #f1f1f1;
-            border-radius: 999px;
-            background: #fafafa;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-field);
+            background: var(--color-surface);
             cursor: pointer;
             transition: background 160ms ease, border-radius 160ms ease;
 
@@ -579,9 +528,9 @@ const ContactContainer = styled.div`
             left: 0;
             right: 0;
             z-index: 30;
-            border: 1px solid #f1f1f1;
+            border: 1px solid var(--color-border);
             border-top: none;
-            border-radius: 0 0 16px 16px;
+            border-radius: 0 0 var(--radius-field) var(--radius-field);
             background: #ffffff;
             overflow: hidden;
             box-shadow: 0 18px 38px rgba(0, 0, 0, 0.06);
@@ -676,7 +625,7 @@ const ContactContainer = styled.div`
 
         &__details {
             width: 100%;
-            border: 1px solid #f1f1f1;
+            border: 1px solid var(--color-border);
             border-radius: 14px;
             background: #ffffff;
             padding: 12px 14px;
@@ -703,7 +652,7 @@ const ContactContainer = styled.div`
         &__action {
             padding: 10px 12px;
             border-radius: 999px;
-            border: 1px solid #f1f1f1;
+            border: 1px solid var(--color-border);
             background: #fafafa;
             font-size: 13px;
             line-height: 120%;
@@ -875,12 +824,11 @@ export default function ContactPage({
     ]
 
     return <ContactContainer>
-        <div className="bg"></div>
         <aside className="contact__title">
             <Text as="h1" className="contact__title-title">
                 {t("Entre em contato")}
             </Text>
-            <Text as="p" className="contact__title-description">
+            <Text as="p" className="contact__title-description fast-lead">
                 {t("Ninguém constrói sozinho. Tire dúvidas, mande sugestões ou peça suporte. Nosso time está aqui para dar a clareza que sua obra precisa. Aqui você fala com quem entende de obra e valoriza sua opinião.")}
             </Text>
         </aside>

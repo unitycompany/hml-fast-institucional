@@ -1,4 +1,5 @@
 "use client";
+import Button from "@/components/ui/Button";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styled from "@emotion/styled";
@@ -8,7 +9,6 @@ import {
   ArrowLeftIcon,
   CalculatorIcon,
   CaretDownIcon,
-  ChatTeardropDotsIcon,
   ClockCounterClockwiseIcon,
   CubeIcon,
   DropIcon,
@@ -1073,10 +1073,6 @@ const progressFill = keyframes`
   100% { width: 100%; }
 `;
 
-const pulseGlow = keyframes`
-  0%, 100% { box-shadow: 0 0 0 0 var(--glow-color); }
-  50% { box-shadow: 0 0 20px 4px var(--glow-color); }
-`;
 
 const float = keyframes`
   0%, 100% { transform: translateY(0); }
@@ -1087,7 +1083,7 @@ const float = keyframes`
 // Styled Components
 // ════════════════════════════════════════════════════════
 
-const Page = styled.main`
+const Page = styled.div`
   min-height: 100svh;
   width: 100%;
   background: var(--color-bg);
@@ -1113,7 +1109,7 @@ const Page = styled.main`
 
 const HeroArea = styled.section<{ accent: string }>`
   width: 100%;
-  padding: 56px 0 36px;
+  padding: calc(var(--fast-top) + 16px) 0 36px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -1143,7 +1139,7 @@ const HeroArea = styled.section<{ accent: string }>`
   }
 
   @media (max-width: 768px) {
-    padding: 40px 0 28px;
+    padding-bottom: 28px;
   }
 `;
 
@@ -1181,7 +1177,7 @@ const Container = styled.div`
 const Card = styled.div<{ accent?: string }>`
   background: var(--color-surface);
   border: 1px solid var(--color-gray-surface);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   overflow: hidden;
   position: relative;
   box-shadow: var(--shadow-sm);
@@ -1222,7 +1218,7 @@ const GroupCard = styled(motion.button)<{ accent: string }>`
   display: flex;
   flex-direction: column;
   padding: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-gray-surface);
   background: var(--color-surface);
   cursor: pointer;
@@ -1338,7 +1334,7 @@ const WizOptionCard = styled(motion.button)<{ accent: string }>`
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-gray-surface);
   background: var(--color-surface);
   cursor: pointer;
@@ -1691,44 +1687,11 @@ const BackBtn = styled.button`
   }
 `;
 
-const CalcBtn = styled(motion.button)<{ accent: string }>`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+const CalcBtn = styled(Button)`
   gap: 10px;
-  padding: 14px 32px;
-  border: none;
-  border-radius: var(--radius-all);
-  font-size: 15px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  letter-spacing: -0.4px;
-  cursor: pointer;
-  background: ${(p) => p.accent};
-  color: #fff;
-  transition: opacity var(--dur-normal) var(--ease-standard), box-shadow var(--dur-slow) var(--ease-standard);
-  box-shadow: 0 2px 8px ${(p) => `${p.accent}28`};
-  --glow-color: ${(p) => `${p.accent}35`};
-
-  &:hover {
-    animation: ${pulseGlow} 1.5s ease infinite;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    animation: none;
-    box-shadow: none;
-  }
-
-  & svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  @media (max-width: 768px) {
-    width: 100%;
-  }
+  padding: 14px 24px;
+  & svg { flex: none; width: 18px; height: 18px; }
+  @media (max-width: 768px) { width: 100%; }
 `;
 
 /* ── Loading Step ───────────────────────────────────── */
@@ -2031,48 +1994,6 @@ const ResultActions = styled.div`
   @media (max-width: 480px) {
     flex-direction: column;
     padding: 16px;
-  }
-`;
-
-const CtaBtn = styled(motion.button)<{ accent: string }>`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
-  border-radius: var(--radius-all);
-  border: none;
-  font-size: 14px;
-  letter-spacing: -0.3px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  cursor: pointer;
-  background: ${(p) => p.accent};
-  color: #fff;
-  box-shadow: 0 2px 8px ${(p) => `${p.accent}20`};
-  transition: box-shadow var(--dur-normal) var(--ease-standard);
-
-  &:hover {
-    box-shadow: 0 4px 16px ${(p) => `${p.accent}30`};
-  }
-
-  & svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  @media (max-width: 480px) {
-    width: 100%;
-  }
-`;
-
-const SecBtn = styled(CtaBtn)`
-  background: var(--color-gray-surface);
-  color: var(--color-dark);
-  box-shadow: none;
-
-  &:hover {
-    box-shadow: var(--shadow-sm);
   }
 `;
 
@@ -2553,7 +2474,7 @@ export default function CalculatorFlow() {
               <FieldLabel>
                 {isLinear ? t("Quantidade em metros lineares (ml)") : t("Área total do projeto (m²)")}
                 <FieldHint>{isLinear ? t("Ex: 100 ml") : t("Largura × Altura da superfície")}</FieldHint>
-                <FieldInput
+                <FieldInput className="fast-field"
                   ref={inputRef}
                   type="number"
                   min={1}
@@ -2593,7 +2514,7 @@ export default function CalculatorFlow() {
                             <FieldLabel>
                               {t("Tipo de montante")}
                               <FieldHint>{t("48 (padrão), 70 ou 90 — quanto maior, mais resistente")}</FieldHint>
-                              <FieldSelect accent={accent} value={montanteType} onChange={(e) => setMontanteType(Number(e.target.value) as MontanteType)}>
+                              <FieldSelect className="fast-field" accent={accent} value={montanteType} onChange={(e) => setMontanteType(Number(e.target.value) as MontanteType)}>
                                 <option value={48}>{t("Montante 48 (mais comum)")}</option>
                                 <option value={70}>Montante 70</option>
                                 <option value={90}>Montante 90</option>
@@ -2605,7 +2526,7 @@ export default function CalculatorFlow() {
                             <FieldLabel>
                               {t("Tamanho da placa")}
                               <FieldHint>{t("1,80m é o padrão para a maioria das obras")}</FieldHint>
-                              <FieldSelect accent={accent} value={placaSize} onChange={(e) => setPlacaSize(Number(e.target.value) as PlacaSize)}>
+                              <FieldSelect className="fast-field" accent={accent} value={placaSize} onChange={(e) => setPlacaSize(Number(e.target.value) as PlacaSize)}>
                                 <option value={1.8}>{t("1,80 m (padrão)")}</option>
                                 <option value={2.4}>2,40 m</option>
                               </FieldSelect>
@@ -2616,7 +2537,7 @@ export default function CalculatorFlow() {
                             <FieldLabel>
                               {t("Tipo da placa")} {requiredFields.includes("placaType2") ? t("(lado externo)") : ""}
                               <FieldHint>{t("ST: padrão · RU: áreas úmidas · RF: resistente ao fogo")}</FieldHint>
-                              <FieldSelect accent={accent} value={placaType1} onChange={(e) => setPlacaType1(e.target.value as PlacaType)}>
+                              <FieldSelect className="fast-field" accent={accent} value={placaType1} onChange={(e) => setPlacaType1(e.target.value as PlacaType)}>
                                 <option value="st">{t("ST — Standard (padrão)")}</option>
                                 <option value="ru">{t("RU — Resistente à Umidade")}</option>
                                 <option value="rf">{t("RF — Resistente ao Fogo")}</option>
@@ -2627,7 +2548,7 @@ export default function CalculatorFlow() {
                           {requiredFields.includes("placaType2") && (
                             <FieldLabel>
                               {t("Tipo da placa (lado interno)")}
-                              <FieldSelect accent={accent} value={placaType2} onChange={(e) => setPlacaType2(e.target.value as PlacaType)}>
+                              <FieldSelect className="fast-field" accent={accent} value={placaType2} onChange={(e) => setPlacaType2(e.target.value as PlacaType)}>
                                 <option value="st">{t("ST — Standard (padrão)")}</option>
                                 <option value="ru">{t("RU — Resistente à Umidade")}</option>
                                 <option value="rf">{t("RF — Resistente ao Fogo")}</option>
@@ -2639,7 +2560,7 @@ export default function CalculatorFlow() {
                             <FieldLabel>
                               {t("Montante Steel Frame")}
                               <FieldHint>{t("Para obras térreas o perfil 0,80 atende bem")}</FieldHint>
-                              <FieldSelect accent={accent} value={steelFrameMontante} onChange={(e) => setSteelFrameMontante(e.target.value as SteelFrameMontante)}>
+                              <FieldSelect className="fast-field" accent={accent} value={steelFrameMontante} onChange={(e) => setSteelFrameMontante(e.target.value as SteelFrameMontante)}>
                                 <option value="90x0,80">{t("90 × 0,80 mm (padrão)")}</option>
                                 <option value="90x0,95">90 × 0,95 mm</option>
                                 <option value="140x0,95">140 × 0,95 mm</option>
@@ -2650,7 +2571,7 @@ export default function CalculatorFlow() {
                           {requiredFields.includes("cimenticiaEspessura") && (
                             <FieldLabel>
                               {t("Espessura da placa cimentícia")}
-                              <FieldSelect accent={accent} value={cimenticiaEspessura} onChange={(e) => setCimenticiaEspessura(Number(e.target.value) as CimenticiaEspessura)}>
+                              <FieldSelect className="fast-field" accent={accent} value={cimenticiaEspessura} onChange={(e) => setCimenticiaEspessura(Number(e.target.value) as CimenticiaEspessura)}>
                                 <option value={8}>8 mm</option>
                                 <option value={10}>{t("10 mm (padrão)")}</option>
                                 <option value={12}>12 mm</option>
@@ -2661,7 +2582,7 @@ export default function CalculatorFlow() {
                           {requiredFields.includes("forroStudMontante") && (
                             <FieldLabel>
                               {t("Montante do forro")}
-                              <FieldSelect accent={accent} value={forroStudMontante} onChange={(e) => setForroStudMontante(Number(e.target.value) as MontanteType)}>
+                              <FieldSelect className="fast-field" accent={accent} value={forroStudMontante} onChange={(e) => setForroStudMontante(Number(e.target.value) as MontanteType)}>
                                 <option value={48}>Montante 48</option>
                                 <option value={70}>{t("Montante 70 (padrão)")}</option>
                                 <option value={90}>Montante 90</option>
@@ -2680,13 +2601,7 @@ export default function CalculatorFlow() {
               <BackBtn onClick={() => { setWizardPath((p) => p.slice(0, -1)); setStep("wizard"); }}>
                 <ArrowLeftIcon /> {t("Voltar")}
               </BackBtn>
-              <CalcBtn
-                accent={accent}
-                disabled={!canCalculate}
-                onClick={handleCalculate}
-                whileHover={canCalculate ? { scale: 1.03 } : undefined}
-                whileTap={canCalculate ? { scale: 0.97 } : undefined}
-              >
+              <CalcBtn disabled={!canCalculate} onClick={handleCalculate}>
                 <CalculatorIcon /> {t("Calcular materiais")}
               </CalcBtn>
             </ButtonRow>
@@ -2844,15 +2759,15 @@ export default function CalculatorFlow() {
           </CardBody>
 
           <ResultActions>
-            <CtaBtn accent={accent} onClick={handleRequestQuote} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-              <ChatTeardropDotsIcon weight="fill" /> {t("Solicitar orçamento")}
-            </CtaBtn>
-            <SecBtn accent="var(--color-gray-surface)" onClick={() => setStep("configure")} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <CalcBtn variant="contact" onClick={handleRequestQuote}>
+              {t("Solicitar orçamento")}
+            </CalcBtn>
+            <CalcBtn variant="outline" onClick={() => setStep("configure")}>
               <SlidersHorizontalIcon /> {t("Ajustar cálculo")}
-            </SecBtn>
-            <SecBtn accent="var(--color-gray-surface)" onClick={handleNewCalc} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            </CalcBtn>
+            <CalcBtn variant="outline" onClick={handleNewCalc}>
               <CalculatorIcon /> {t("Novo cálculo")}
-            </SecBtn>
+            </CalcBtn>
           </ResultActions>
         </Card>
       </motion.div>
@@ -2978,7 +2893,7 @@ export default function CalculatorFlow() {
             transition={{ duration: 0.3, ease }}
           >
             <HeroTitle>{heroContent.title}</HeroTitle>
-            <HeroSub>{heroContent.sub}</HeroSub>
+            <HeroSub className="fast-lead">{heroContent.sub}</HeroSub>
           </motion.div>
         </AnimatePresence>
       </HeroArea>

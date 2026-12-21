@@ -11,9 +11,9 @@ const ES = {
 export default function EsquadriasPvcPage() {
   const { t } = useIdioma(ES);
   return (
-    <main>
+    <section className="fast-placeholder">
       <h1>{t("Esquadrias de PVC")}</h1>
       <p>{t("Conteúdo em construção.")}</p>
-    </main>
+    </section>
   );
 }

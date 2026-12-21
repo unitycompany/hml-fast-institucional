@@ -9,7 +9,9 @@ import { SOBRE_ES } from "../es";
 
 const HeroContainer = styled.section`
     width: 100%;
-    padding: 144px 24px 48px 24px;
+    margin-top: var(--fast-top);
+    padding: 80px clamp(24px, 4vw, 64px) 48px;
+    isolation: isolate;
     min-height: 640px;
     display: flex;
     align-items: flex-end;
@@ -17,7 +19,7 @@ const HeroContainer = styled.section`
     position: relative;
 
     @media (max-width: 768px) {
-        padding: 24px 0 24px 0;
+        padding: 32px 16px;
         justify-content: flex-end;
         align-items: flex-end;
         min-height: 80vh;
@@ -27,15 +29,15 @@ const HeroContainer = styled.section`
         content: "";
         position: absolute;
         top: 0;
-        left: -20px;
-        width: calc(100% + 40px);
+        left: 0;
+        width: 100%;
         height: 100%;
         background-image: url('/others/convencao-da-fast-sistemas-construtivos.webp');
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         z-index: -1;
-        border-radius: 24px;
+        border-radius: var(--radius-imagem);
 
         @media (max-width: 768px) {
             background-image: url('/others/convencao-da-fast-sistemas-construtivos-vertical.webp');
@@ -46,11 +48,11 @@ const HeroContainer = styled.section`
         content: "";
         position: absolute;
         top: 0;
-        left: -20px;
-        width: calc(100% + 40px);
+        left: 0;
+        width: 100%;
         height: 100%;
         background: linear-gradient(200deg, rgba(0, 0, 0, 0.00) 30%, #000 80%);
-        border-radius: 24px;
+        border-radius: var(--radius-imagem);
         z-index: 0;
 
         @media (max-width: 768px) {
@@ -59,7 +61,7 @@ const HeroContainer = styled.section`
     }
 
     & .hero__content {
-        width: 50%;
+        width: min(100%, 670px);
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -101,7 +103,7 @@ const HeroContainer = styled.section`
             line-height: 120%;
             font-weight: 400;
             letter-spacing: -0.5px;
-            color: var(--color-muted-white);
+            color: var(--color-on-photo);
             font-family: var(--font-display);
 
             @media (max-width: 768px) {
@@ -113,6 +115,7 @@ const HeroContainer = styled.section`
             display: flex;
             align-items: center;
             justify-content: flex-start;
+            flex-wrap: wrap;
             gap: 12px;
             width: 100%;
 
@@ -211,13 +214,13 @@ export default function HeroSection() {
             <Text as="h1" className="hero__content-title">
                 {t("Um ecossistema completo para cada fase do seu projeto.")}
             </Text>
-            <Text as="p" className="hero__content-description">
+            <Text as="p" className="hero__content-description fast-lead">
                 {t("Unimos fabricação, logística e inteligência para tornar a construção no Brasil mais leve.")}
             </Text>
             <div className="hero__content-div" role="group" aria-label={t("Ações e estatísticas")}>    
                 <Button 
-                    className="hero__content-div-button btn-contato" 
-                    variant="solid"
+                    className="hero__content-div-button"
+                    variant="contact"
                     aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
                     onClick={() => openContactConversionPopup({ buttonId: "sobre_hero_contato", page: "/sobre", section: "hero", label: "Entrar em contato" })}
                 >

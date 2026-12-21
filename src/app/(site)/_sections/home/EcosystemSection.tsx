@@ -12,13 +12,12 @@ const EcosystemSectionContainer = styled(motion.section)`
     height: auto;
     padding: 64px 0 12px 0;
 
+    /* No celular a imagem fica dentro das margens do site (não de ponta a ponta): aparece inteira,
+       sem as bordas da arte cortadas, e um pouco menor */
     @media (max-width: 768px) {
-        padding: 48px 0;
-        width: 100vw;
-        margin-left: calc(50% - 50vw);
-        margin-right: calc(50% - 50vw);
+        padding: 32px 0;
     }
-    
+
     & .map {
         position: relative;
         width: 100%;
@@ -32,10 +31,16 @@ const EcosystemSectionContainer = styled(motion.section)`
     }
 
     & .map > picture > img {
+        display: block;
         width: 100%;
+        max-width: 100%;
         height: auto;
         object-fit: contain;
         object-position: center;
+
+        @media (max-width: 768px) {
+            border-radius: var(--radius-imagem, 20px);
+        }
     }
 
     /* Imagem horizontal no PC, vertical no celular */

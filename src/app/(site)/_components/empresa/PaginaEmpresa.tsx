@@ -34,7 +34,7 @@ const Pagina = styled.div`
   & p { margin: 0; }
 
   & .em__largura { width: 100%; max-width: 1240px; margin-inline: auto; }
-  & .em__secao { padding-top: clamp(64px, 8vw, 112px); }
+  & .em__secao { padding-top: var(--fast-section-space); }
 
   & .em__rotulo {
     font-family: var(--font-body);
@@ -70,10 +70,9 @@ const Pagina = styled.div`
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(24px, 5vw, 72px);
-    padding-top: clamp(96px, 12vw, 152px);
+    padding-top: var(--fast-top);
 
     @media (max-width: 860px) { grid-template-columns: 1fr; }
-    @media (max-width: 768px) { padding-top: 32px; }
   }
 
   & .em__hero h1 { font-size: clamp(36px, 4.8vw, 64px); letter-spacing: -0.045em; }
@@ -299,7 +298,7 @@ const Pagina = styled.div`
 
   /* ── Faixa grafite ── */
   & .em__faixa {
-    margin-top: clamp(64px, 8vw, 112px);
+    margin-top: var(--fast-section-space);
     padding: clamp(56px, 7vw, 96px) 0;
     background: var(--btn-grafite, #2e3338);
     color: #ffffff;
@@ -395,7 +394,7 @@ const Pagina = styled.div`
 
   /* ── Chamada final (faixa cinza-claro de ponta a ponta) ── */
   & .em__cta {
-    margin-top: clamp(64px, 8vw, 112px);
+    margin-top: var(--fast-section-space);
     padding: clamp(48px, 6vw, 72px) 0;
     background: var(--color-gray-surface, #f2f3f5);
     box-shadow: 0 0 0 100vmax var(--color-gray-surface, #f2f3f5);
@@ -465,8 +464,7 @@ function Botao({ ctx, acao, local, variante }: { ctx: Ctx; acao: Acao; local: st
   const label = ctx.t(acao.label);
   return (
     <ButtonLink
-      variant={acao.variante ?? variante ?? "solid"}
-      className={acao.href.startsWith("/contato") ? "btn-contato" : undefined}
+      variant={acao.href.startsWith("/contato") ? "contact" : acao.variante ?? variante ?? "solid"}
       {...propsLink(ctx, acao.href, acao.id, local, label)}
     >
       {label}
@@ -519,8 +517,8 @@ function Cabecalho({ ctx, rotulo, titulo, intro, idTitulo }: { ctx: Ctx; rotulo:
   return (
     <>
       <p className="em__rotulo">{ctx.t(rotulo)}</p>
-      <h2 className="em__titulo" id={idTitulo}>{ctx.t(titulo)}</h2>
-      {intro && <p className="em__intro">{ctx.t(intro)}</p>}
+      <h2 className="em__titulo fast-section-title" id={idTitulo}>{ctx.t(titulo)}</h2>
+      {intro && <p className="em__intro fast-lead">{ctx.t(intro)}</p>}
     </>
   );
 }
@@ -538,9 +536,9 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
           <CarrosselMobile className="em__cards" style={{ ["--colunas" as string]: secao.colunas ?? 3 }}>
             {secao.itens.map((item) => (
-              <article className="em__card" key={item.titulo}>
+              <article className="em__card fast-card" key={item.titulo}>
                 {item.imagem && (
-                  <Foto ctx={ctx} imagem={item.imagem} classe="em__card-imagem" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw" />
+                  <Foto ctx={ctx} imagem={item.imagem} classe="em__card-imagem fast-card-cover" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw" />
                 )}
                 <div className="em__card-texto">
                   <h3>{t(item.titulo)}</h3>
@@ -581,7 +579,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
           <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
           <CarrosselMobile className="em__icones">
             {secao.itens.map(({ icon, logo, bandeira, cor, titulo, texto, href, linkLabel }) => (
-              <article className="em__icone" key={titulo} style={cor ? { ["--cor-icone" as string]: cor } : undefined}>
+              <article className="em__icone fast-card" key={titulo} style={cor ? { ["--cor-icone" as string]: cor } : undefined}>
                 {bandeira === "paraguai" ? (
                   <>
                     <span className="em__bandeira"><BandeiraParaguai /></span>
@@ -640,7 +638,7 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
               </div>
             )}
           </div>
-          <Foto ctx={ctx} imagem={secao.imagem} classe="em__destaque-imagem" sizes="(max-width: 860px) 100vw, 50vw" />
+          <Foto ctx={ctx} imagem={secao.imagem} classe="em__destaque-imagem fast-media" sizes="(max-width: 860px) 100vw, 50vw" />
         </section>
       );
       break;
@@ -666,7 +664,7 @@ export default function PaginaEmpresa({ conteudo: c, dicionario }: { conteudo: C
           </div>
           <p className="em__rotulo">{t(c.rotulo)}</p>
           <h1 id={`${c.area}-titulo`}>{t(c.titulo)}</h1>
-          <p className="em__hero-lead">{t(c.lead)}</p>
+          <p className="em__hero-lead fast-lead">{t(c.lead)}</p>
           <ul className="em__garantias">
             {c.garantias.map((g) => (
               <li key={g}><SealCheckIcon weight="fill" aria-hidden="true" />{t(g)}</li>
@@ -678,7 +676,7 @@ export default function PaginaEmpresa({ conteudo: c, dicionario }: { conteudo: C
             ))}
           </div>
         </div>
-        <div className="em__hero-imagem">
+        <div className="em__hero-imagem fast-media">
           <PublicImage src={c.imagem.src} alt={t(c.imagem.alt)} fill sizes="(max-width: 860px) 100vw, 50vw" />
           {c.selo && (
             <p className="em__selo">
@@ -709,8 +707,8 @@ export default function PaginaEmpresa({ conteudo: c, dicionario }: { conteudo: C
       <section className="em__cta" aria-labelledby={`${c.area}-cta`}>
         <div className="em__largura em__cta-grade">
           <div>
-            <h2 className="em__titulo" id={`${c.area}-cta`}>{t(c.cta.titulo)}</h2>
-            <p className="em__intro">{t(c.cta.texto)}</p>
+            <h2 className="em__titulo fast-section-title" id={`${c.area}-cta`}>{t(c.cta.titulo)}</h2>
+            <p className="em__intro fast-lead">{t(c.cta.texto)}</p>
           </div>
           <div className="em__acoes">
             {c.cta.acoes.map((a, i) => (

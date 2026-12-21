@@ -33,12 +33,12 @@ const Hero = styled(motion.section)`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 96px 0 48px;
+  padding: var(--fast-top) 0 48px;
   gap: 16px;
   text-align: center;
 
   @media (max-width: 768px) {
-    padding: 24px 0 32px;
+    padding-bottom: 32px;
     gap: 12px;
   }
 
@@ -81,7 +81,7 @@ const FeaturedCard = styled(motion.article)`
   width: 100%;
   display: flex;
   flex-direction: row;
-  border-radius: 16px;
+  border-radius: var(--radius-imagem);
   border: 1px solid var(--color-border);
   overflow: hidden;
   background: var(--color-bg);
@@ -95,7 +95,6 @@ const FeaturedCard = styled(motion.article)`
 
   @media (max-width: 768px) {
     flex-direction: column;
-    border-radius: 12px;
     margin-bottom: 32px;
   }
 
@@ -258,7 +257,7 @@ const SearchBar = styled.div`
     font-family: var(--font-body);
     font-size: 15px;
     padding: 12px 42px;
-    border-radius: 12px;
+    border-radius: var(--radius-field);
     border: 1px solid var(--color-border);
     background: var(--color-bg);
     color: var(--color-dark);
@@ -370,7 +369,7 @@ const Grid = styled(CarrosselMobile)`
 const Card = styled(motion.article)`
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
   overflow: hidden;
   background: var(--color-bg);
@@ -522,7 +521,7 @@ export default function BlogPage() {
         <Text as="h1" className="hero__title">
           {t("Notícias e Artigos")}
         </Text>
-        <Text as="p" className="hero__description">
+        <Text as="p" className="hero__description fast-lead">
           {t("Dicas, tendências e novidades sobre construção moderna, Drywall, Steel Frame e muito mais.")}
         </Text>
         {emEspanhol && (

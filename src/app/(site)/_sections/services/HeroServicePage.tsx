@@ -12,33 +12,20 @@ const Container = styled(motion.section)`
     align-items: center;
     flex-direction: column;
     justify-content: center;
-    height: 60svh;
-    /* texto centralizado na foto, que começa abaixo do cabeçalho */
-    padding-top: 88px;
+    min-height: max(400px, 60svh);
+    padding: calc(var(--fast-top) + 40px) var(--space-5) 40px;
     position: relative;
-    overflow-x: visible;
-    overflow-y: clip;
-
-    @media (max-width: 768px) {
-        height: 60svh;
-        padding-top: 8px;
-    }
+    isolation: isolate;
+    overflow: clip;
 
     & .bg {
         position: absolute;
-        /* começa abaixo do cabeçalho fixo (72px) para os cantos arredondados aparecerem */
-        top: 88px;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-
-        @media (max-width: 768px) {
-            top: 8px;
-        }
+        inset: var(--fast-top) 0 0;
         overflow: hidden;
         border-radius: var(--radius-imagem, 20px);
         z-index: -1;
         background-image: var(--hero-bg, none);
+        background-color: #242424;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
@@ -49,15 +36,9 @@ const Container = styled(motion.section)`
             left: 0;
             bottom: 0;
             width: 100%;
-            height: 320px;
+            height: 100%;
             pointer-events: none;
-
-            /* Sombra/overlay subindo */
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 25%, rgba(0, 0, 0, 0) 100%);
-
-            @media (max-width: 768px) {
-                height: 220px;
-            }
+            background: linear-gradient(to top, rgb(0 0 0 / 72%), rgb(0 0 0 / 42%));
         }
 
         &::after {
@@ -98,35 +79,14 @@ const Container = styled(motion.section)`
             gap: 10px;
         }
 
-        &-title {
-            font-size: 72px;
-            line-height: 100%;
-            font-weight: 300;
-            letter-spacing: -6px;
-            color: var(--color-on-photo);
-            font-family: var(--font-body);
+        max-width: 100%;
 
-            @media (max-width: 768px) {
-                font-size: 48px;
-                letter-spacing: -3px;
-            }
+        &-title, &-subtitle {
+            color: var(--color-on-photo);
+            text-shadow: 0 1px 4px rgb(0 0 0 / 45%);
         }
 
-        &-subtitle {
-            font-size: 18px;
-            line-height: 120%;
-            font-weight: 200;
-            letter-spacing: -.5px;
-            color: var(--color-on-photo);
-            font-family: var(--font-body);
-            max-width: 720px;
-
-            @media (max-width: 768px) {
-                font-size: 16px;
-                max-width: 320px;
-                line-height: 120%;
-            }
-        }
+        &-subtitle { max-width: 64ch; }
     }
 
     & .hero__logo {
@@ -264,7 +224,7 @@ export default function HeroServicePage({
             <Text as="h1" className="hero__header-title">
                 {title}
             </Text>
-            <Text as="p" className="hero__header-subtitle">
+            <Text as="p" className="hero__header-subtitle fast-lead">
                 {description}
             </Text>
         </header>

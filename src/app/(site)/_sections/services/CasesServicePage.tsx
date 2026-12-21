@@ -163,10 +163,10 @@ function CasesServicePage({
                 }
                 : {})}
         >
-            <Text as="h2" className="cases__header-title" id="cases-section-title">
+            <Text as="h2" className="cases__header-title fast-section-title" id="cases-section-title">
                 {/* {title} */}{` ${t("O Futuro em Construção")}`}
             </Text>
-            <Text as="p" className="cases__header-description">
+            <Text as="p" className="cases__header-description fast-lead">
                 {/* {description} */}{` ${t("Obras de parceiros Fast que fazem o novo chegar mais rápido em todo o Brasil.")}`}
             </Text>
         </motion.header>

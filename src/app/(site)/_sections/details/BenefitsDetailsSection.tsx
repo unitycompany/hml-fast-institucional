@@ -38,13 +38,16 @@ const Container = styled(motion.section)<{ $colorCompany?: string }>`
         height: 520px;
 
         @media (max-width: 768px) {
-            height: 320px;
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
         }
 
         &-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
             height: 100%;
             width: 100%;
             gap: 4px;
@@ -56,12 +59,8 @@ const Container = styled(motion.section)<{ $colorCompany?: string }>`
             &-item {
                 width: 100%;
                 height: 100%;
-                border-radius: 96px;
+                border-radius: var(--radius-imagem);
                 overflow: hidden;
-
-                @media (max-width: 768px) {
-                    border-radius: 48px;
-                }
 
                 & img {
                     width: 100%;
@@ -349,7 +348,7 @@ export default function BenefitsDetailsSection({
                     }
                     : {})}
             >
-                <Text as="h1" className="benefits__content-title">
+                <Text as="h2" className="benefits__content-title fast-section-title">
                     {t("Tecnologia Aliada a Performance")}
                 </Text>
             </motion.div>
@@ -406,7 +405,7 @@ export default function BenefitsDetailsSection({
                                 />
                             </motion.div>
                             <div className="benefits__content-cards-item-texts">
-                                <Text as="h2" className="benefits__content-cards-item-texts-title">
+                                <Text as="h3" className="benefits__content-cards-item-texts-title">
                                     {benefit.title}
                                 </Text>
                                 <Text as="p" className="benefits__content-cards-item-texts-description">

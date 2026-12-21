@@ -51,7 +51,7 @@ const SearchSectionContainer = styled.section`
         min-height: 62px;
         padding: 6px 6px 6px 18px;
         border: 1.5px solid #C9CED4;
-        border-radius: 14px;
+        border-radius: var(--radius-field);
         background: #FFFFFF;
         box-shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
         transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -723,7 +723,7 @@ export default function SearchSection({ onSelectStore, storeUnits }: SearchSecti
     return (
         <SearchSectionContainer role="search" aria-label={t("Buscar lojas próximas")}>
             <div className="search__topo">
-                <h2>{t("Encontre a loja Fast mais próxima")}</h2>
+                <h2 className="fast-section-title">{t("Encontre a loja Fast mais próxima")}</h2>
                 <p>{t("Digite seu CEP ou o nome da sua cidade e veja as lojas mais perto de você, com a distância.")}</p>
             </div>
             <div className="search__linha">

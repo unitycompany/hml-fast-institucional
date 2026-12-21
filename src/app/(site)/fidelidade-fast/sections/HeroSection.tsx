@@ -248,12 +248,9 @@ const Container = styled.section`
     justify-content: space-between;
     flex-direction: column;
     gap: 12px;
-    padding: 96px 0 0 0 ;
+    padding-top: var(--fast-top);
     position: relative;
     
-    @media (max-width: 768px) {
-        padding: 24px 0 0 0;
-    }
 
     /* ─── Infinite float keyframes ─── */
     @keyframes heroFloat1 {
@@ -300,16 +297,11 @@ const Container = styled.section`
         top: 0;
         left: 50%;
         transform: translateX(-50%);
-        width: calc(100% + 24px);
+        width: 100%;
         height: 100%;
         z-index: -1;
-        border-radius: 48px;
+        border-radius: var(--radius-imagem);
         overflow: hidden;
-
-        @media (max-width: 768px) {
-            width: 100%;
-            border-radius: 24px;
-        }
 
         &__1 {
             opacity: 0.6;
@@ -875,7 +867,7 @@ export default function HeroSection({
                 </Text>
             </motion.div>
             <motion.div custom={1} variants={textEntrance}>
-                <Text as="p" className="hero__texts-description">
+                <Text as="p" className="hero__texts-description fast-lead">
                     {t("Faça seu cadastro em menos de 1 minuto e já garanta pontos na sua próxima compra.")}
                 </Text>
             </motion.div>

@@ -10,7 +10,7 @@ export default function ObrigadoPage() {
     <Wrapper>
       <Card>
         <Eyebrow>{t("Cadastro recebido")}</Eyebrow>
-        <Title>{t("Obrigado!")}</Title>
+        <Title className="fast-page-title">{t("Obrigado!")}</Title>
         <Message>{t("Em breve nosso time entrará em contato.")}</Message>
 
         <Divider aria-hidden="true" />
@@ -54,12 +54,8 @@ const Card = styled.div`
 `;
 
 const Eyebrow = styled.span`
-  font-family: var(--font-alt);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-brand);
+  font: 600 1.1875rem/1.3 var(--font-body);
+  color: var(--color-accent);
 `;
 
 const Title = styled.h1`

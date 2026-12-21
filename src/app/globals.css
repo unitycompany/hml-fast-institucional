@@ -1,6 +1,7 @@
 @import "../styles/tokens/theme.css";
 @import "../styles/tokens/theme-helpers.css";
 @import "../styles/components/effects.css";
+@import "../styles/components/institutional.css";
 
 html,
 body {
@@ -301,6 +302,9 @@ html[data-a11y-theme="dark"] {
   --color-muted-white: #c2c2c2;
   --color-border: #3a3a3a;
   --color-gray-surface: #252525;
+  --color-accent: #ff8585;
+  --color-article: #92baff;
+  --color-highlight-title: #f5f5f5;
   --color-brand: #e83a3f;
   --color-brand-contrast: #c44;
   --color-link: #6ea8fe;
@@ -594,6 +598,9 @@ html[data-a11y-theme="high-contrast"] {
   --color-muted-white: #ff0;
   --color-border: #ff0;
   --color-gray-surface: #1a1a00;
+  --color-accent: #ff0;
+  --color-article: #00e5ff;
+  --color-highlight-title: #fff;
   --color-brand: #ff4444;
   --color-brand-contrast: #ff6666;
   --color-link: #00e5ff;
@@ -820,7 +827,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 .app-shell {
     --btn-grafite: #2E3338;
     --btn-grafite-hover: #1F2327;
-    --btn-principal: #7D1715;
+    --btn-principal: var(--color-action);
     --btn-principal-hover: #A91918;
     --btn-principal-texto: #FFFFFF;
     --btn-secundario: #191A1A;
@@ -838,6 +845,11 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     .form__enviar
 ) {
     --chanfro: 10px;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
     border-radius: 0 !important;
     clip-path: polygon(0 0, calc(100% - var(--chanfro)) 0, 100% var(--chanfro), 100% 100%, 0 100%);
     font-family: var(--font-body);
@@ -955,20 +967,37 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     color: #FFFFFF !important;
 }
 
+/* ── TESTE: amarelo #FFCE00 com texto preto (botões "Conhecer mais" dos cards de serviço da Home) ──
+   Mesmo formato dos outros botões, só a cor muda. Classe "btn-amarelo" junto do botão.
+   (seletor repetido para vencer as regras de principal/secundário acima) */
+.app-shell .btn-amarelo.btn-amarelo.btn-amarelo {
+    --btn-color: #FFCE00 !important;
+    --btn-on: #191A1A !important;
+    background: #FFCE00 !important;
+    color: #191A1A !important;
+    border: 1px solid #FFCE00 !important;
+}
+
+.app-shell .btn-amarelo.btn-amarelo.btn-amarelo:not(:disabled):not([aria-disabled="true"]):hover {
+    background: #E6B900 !important;
+    border-color: #E6B900 !important;
+    color: #191A1A !important;
+}
+
 /* ── Contato: verde do botão do WhatsApp (#128C3E), texto branco (botões de "Entrar em contato", "Fale com um especialista", "Falar sobre minha obra"...) ──
    Mesmo formato dos outros botões, só a cor muda. Usar a classe "btn-contato" junto do botão.
    (seletor repetido para vencer as regras de principal/secundário acima) */
 .app-shell .btn-contato.btn-contato.btn-contato {
-    --btn-color: #128C3E !important;
+    --btn-color: var(--color-contact) !important;
     --btn-on: #FFFFFF !important;
-    background: #128C3E !important;
+    background: var(--color-contact) !important;
     color: #FFFFFF !important;
-    border: 1px solid #128C3E !important;
+    border: 1px solid var(--color-contact) !important;
 }
 
 .app-shell .btn-contato.btn-contato.btn-contato:not(:disabled):not([aria-disabled="true"]):hover {
-    background: #0E7A34 !important;
-    border-color: #0E7A34 !important;
+    background: var(--color-contact-hover) !important;
+    border-color: var(--color-contact-hover) !important;
     color: #FFFFFF !important;
 }
 
@@ -1021,6 +1050,48 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     color: #FFFFFF !important;
 }
 
+/* ── Loja online nas faixas "Tudo para sua obra…" (ContextualCta): vermelho de destaque #D21217,
+   o mesmo dos botões dos cards "Por onde você quer começar?"; hover #A91918, seta anda um pouco.
+   Classes repetidas para vencer o cinza da loja acima. */
+.app-shell .btn-loja-vermelho.btn-loja-vermelho.btn-loja-vermelho.btn-loja-vermelho {
+    --btn-color: var(--color-shop) !important;
+    --btn-on: #FFFFFF !important;
+    background: var(--color-shop) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--color-shop) !important;
+    box-shadow: 0 6px 16px rgba(210, 18, 23, 0.25);
+}
+
+.app-shell .btn-loja-vermelho.btn-loja-vermelho.btn-loja-vermelho.btn-loja-vermelho:not(:disabled):hover {
+    background: #A91918 !important;
+    border-color: #A91918 !important;
+    color: #FFFFFF !important;
+}
+
+/* carrinho dentro do botão vermelho da loja (faixa de vendas da Home) */
+.app-shell .btn-loja-vermelho .botao-carrinho {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.app-shell .fast-cta-action.btn-loja-vermelho .fast-cta-seta {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+}
+
+.app-shell .fast-cta-action.btn-loja-vermelho:hover .fast-cta-seta {
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-shell .fast-cta-action.btn-loja-vermelho .fast-cta-seta { transition: none; }
+}
+
 /* Foco visível (teclado) */
 .app-shell :is(
     .ui-button--solid,
@@ -1037,6 +1108,26 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 }
 
 /* Botão "Loja online" do cabeçalho: fora deste padrão, com desenho próprio em src/components/layout/Header.tsx */
+
+/* Ações do conteúdo, sem alterar links de texto, filtros e controles dos carrosséis. */
+.app-main :is(.ui-button--solid, .ui-button--outline, .botao, .franquia__perfil-acao, .form__enviar) {
+    min-height: var(--control-height);
+    line-height: 1.25 !important;
+}
+
+.app-shell .btn-contato > .fast-contact-icon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    vertical-align: middle;
+}
+
+.app-shell .btn-contato:has(> .fast-contact-icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
 
 /* PADRAO DOS BOTOES DAS CTAS */
 
@@ -1136,6 +1227,132 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 
 .app-shell .fast-cta-fullwidth .fast-cta-actions {
     gap: 12px;
+}
+
+/* ── CARD DA LOJA ("Tudo para sua obra em um só lugar", kind="shop" no ContextualCta) ──
+   Fundo vermelho escuro da marca com faixas diagonais nos cantos, texto branco centralizado e
+   botão claro (texto vermelho, carrinho antes e seta depois). Card na largura do conteúdo.
+   Exceção pedida pelo usuário ao padrão de faixa cinza-clara e ao formato dos botões. */
+.app-shell .fast-cta-fullwidth.fast-cta--loja {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center;
+    gap: 24px !important;
+    padding: 56px 32px !important;
+    background: transparent !important;
+    color: #FFFFFF;
+}
+
+/* fundo vermelho com as faixas diagonais de ponta a ponta da tela
+   (a sobra lateral é cortada pelo overflow-x: clip do html/body/.app-shell) */
+.app-shell .fast-cta-fullwidth.fast-cta--loja::before {
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    box-shadow: none;
+    clip-path: none;
+    background:
+        linear-gradient(118deg, #D21217 0 9%, #B3151A 9% 12%, transparent 12%),
+        linear-gradient(118deg, transparent 80%, #A91918 80% 85%, #7D1715 85% 88%, #D21217 88%),
+        #7D1715;
+}
+
+/* artigo do blog com laterais: o card fica só na coluna do texto */
+@media (min-width: 1200px) {
+    .app-shell .artigo-corpo .fast-cta-fullwidth.fast-cta--loja::before {
+        inset: 0;
+        width: auto;
+        transform: none;
+    }
+}
+
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-copy {
+    flex: 0 1 auto;
+    max-width: 640px;
+    justify-items: center;
+    gap: 12px;
+}
+
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-title {
+    color: #FFFFFF;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-description {
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-body);
+    font-size: 17px;
+}
+
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-actions {
+    justify-content: center;
+}
+
+/* botão claro: vence o cinza/vermelho da loja (classes repetidas) */
+.app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro {
+    --btn-color: #F4F4F4 !important;
+    --btn-on: #A91918 !important;
+    background: #F4F4F4 !important;
+    color: #A91918 !important;
+    border: 1px solid #F4F4F4 !important;
+    border-radius: 8px !important;
+    clip-path: none !important;
+    gap: 14px;
+    min-height: 56px;
+    padding: 14px 32px !important;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro::before,
+.app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro::after {
+    display: none !important;
+}
+
+.app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro:hover {
+    background: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: #7D1715 !important;
+    transform: translateY(-1px);
+}
+
+.app-shell .fast-cta-action.btn-loja-claro .fast-cta-carrinho,
+.app-shell .fast-cta-action.btn-loja-claro .fast-cta-seta {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+.app-shell .fast-cta-action.btn-loja-claro .fast-cta-seta { transition: transform 180ms ease; }
+.app-shell .fast-cta-action.btn-loja-claro:hover .fast-cta-seta { transform: translateX(3px); }
+
+.app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .app-shell .fast-cta-fullwidth.fast-cta--loja {
+        padding: 40px 20px !important;
+        align-items: center !important;
+    }
+    .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-title { font-size: 26px; }
+    .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-description { font-size: 15px; }
+    .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-actions { align-items: center; }
+    .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-action {
+        width: auto;
+        padding: 14px 22px !important;
+        font-size: 13px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-shell .fast-cta-action.btn-loja-claro,
+    .app-shell .fast-cta-action.btn-loja-claro .fast-cta-seta { transition: none; }
 }
 
 /* RESPONSIVIDADE */
@@ -1420,22 +1637,23 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
    Em faixa escura (grafite) o texto fica claro, porque o vermelho não teria contraste.
    Padrão anterior (preto, caixa alta em alguns): .claude-backup/2026-12-21-rotulos-vermelhos/globals.css
    ========================================== */
-.app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
+.app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo, .hero__badge) {
     display: inline-flex !important;
     align-items: center;
     gap: 12px;
-    font-size: 18px !important;
+    font-size: 21px !important;
     font-weight: 600 !important;
     line-height: 1.3 !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
-    color: #A91918 !important;
+    color: var(--color-accent) !important;
+    font-family: var(--font-body);
 }
 
 /* no celular um pouco menor, para rótulos longos caberem numa linha */
 @media (max-width: 640px) {
-    .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo) {
-        font-size: 15px !important;
+    .app-shell :is(.em__rotulo, .sc__rotulo, .eyebrow, .franquia__eyebrow, .library-eyebrow, .se__rotulo, .rotulo, .hero__badge) {
+        font-size: 19px !important;
         gap: 10px;
     }
 }
@@ -1485,11 +1703,11 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
    Vale para todo card/lista que leva a um artigo do Blog (Home, páginas de produto, Blog, Biblioteca, relacionados).
    ========================================== */
 .app-shell :is(a[href*="/blog/"] :is(h2, h3, h4), .library-article-title) {
-    color: #1A0DAB !important;
+    color: var(--color-article) !important;
 }
 /* Cards do destaque de artigos (Home e páginas de produto): título em preto forte, não azul */
 .app-shell .library-card h3.library-article-title,
-.app-shell .library-card h3.library-article-title a { color: #0B0B0B !important; font-weight: 700; }
+.app-shell .library-card h3.library-article-title a { color: var(--color-highlight-title) !important; font-weight: 700; }
 .app-shell .library-article-link { color: inherit; text-decoration: none; }
 .app-shell :is(a[href*="/blog/"]:hover :is(h2, h3, h4), .library-article-link:hover) {
     text-decoration: underline;

@@ -609,14 +609,25 @@ const FooterContainer = styled.footer`
             }
         }
 
+        /* celular: "Enviar" ao lado do campo de e-mail, na mesma linha */
         @media (max-width: 480px) {
             & .newsletter__form {
-                flex-direction: column;
+                flex-direction: row;
                 align-items: stretch;
+                gap: 8px;
             }
 
-            & .newsletter__button {
-                width: 100%;
+            & .newsletter__form > :first-child {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: auto;
+            }
+
+            & .newsletter__button.newsletter__button {
+                flex: none;
+                width: auto;
+                align-self: stretch;
+                padding-inline: 18px;
             }
         }
     }

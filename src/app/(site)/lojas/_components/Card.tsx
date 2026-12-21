@@ -45,9 +45,9 @@ const CardContainer = styled.article`
     align-items: flex-start;
     justify-content: flex-start;
     padding: 6px;
-    border-radius: 18px;
+    border-radius: var(--radius-card);
     position: relative;
-    border: 2px solid #f5f5f5;
+    border: 1px solid var(--color-border);
     outline: none;
     scroll-margin-top: 120px;
     transition: all 180ms ease;
@@ -77,7 +77,7 @@ const CardContainer = styled.article`
         position: relative;
         width: 100%;
         height: 220px;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         overflow: hidden;
         background-color: #f5f5f5;
 
@@ -132,7 +132,7 @@ const CardContainer = styled.article`
         background-color: var(--color-bg);
         width: 42px;
         height: 42px;
-        border-radius: 14px;
+        border-radius: var(--radius-md);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -611,7 +611,7 @@ export default function Card({
         {mapUrl && <button type="button" className="card__location" onClick={handleMapClick} aria-label={t("Ver no mapa")}>
             <MapPinIcon />
         </button>}
-        <main className="card__info">
+        <div className="card__info">
             <div className="card__info-header">
                 <Text as="h3" className="card__info-header-name">
                     {name}
@@ -670,7 +670,7 @@ export default function Card({
                     <strong>{t("Sáb,")}</strong> {horario(weekendHours)}
                 </Text>}
             </article>}
-        </main>
+        </div>
     </CardContainer>
     );
 }

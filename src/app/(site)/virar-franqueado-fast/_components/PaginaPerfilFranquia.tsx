@@ -284,12 +284,12 @@ const Page = styled.div`
     grid-template-columns: 1.2fr 1fr;
     align-items: center;
     gap: 64px;
-    padding: 136px 0 88px;
+    padding: var(--fast-top) 0 var(--fast-section-space);
 
     @media (max-width: 900px) {
       grid-template-columns: 1fr;
       gap: 36px;
-      padding: 104px 0 56px;
+      padding: var(--fast-top) 0 var(--fast-section-space);
     }
   }
 
@@ -324,7 +324,7 @@ const Page = styled.div`
     aspect-ratio: 4 / 3;
     margin: 0;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: var(--radius-imagem);
     background: var(--color-gray-surface, #f0f0f0);
 
     & img { object-fit: cover; }
@@ -355,7 +355,7 @@ const Page = styled.div`
     @media (max-width: 768px) {
       padding: 24px 30px;
       border: 1px solid var(--color-border);
-      border-radius: 16px;
+      border-radius: var(--radius-card);
       background: var(--color-bg, #fff);
       font-size: 16px;
     }
@@ -426,7 +426,7 @@ const Page = styled.div`
     gap: 12px;
     padding: 32px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
 
     @media (max-width: 768px) { padding: 24px; }
@@ -499,7 +499,7 @@ const Page = styled.div`
     gap: 10px;
     padding: 26px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
     transition:
       transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -651,7 +651,7 @@ const Page = styled.div`
     gap: 40px;
     align-items: center;
     padding: 32px;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
     border: 1px solid var(--color-dark);
 
@@ -705,7 +705,7 @@ const Page = styled.div`
     width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: #050505;
 
     & iframe {
@@ -832,7 +832,7 @@ const Page = styled.div`
     gap: 12px;
     padding: 32px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
 
     & h3 { font-size: 19px; line-height: 1.35; }
@@ -857,7 +857,7 @@ const Page = styled.div`
     gap: 14px;
     padding: 24px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
 
     & .parceiro__logo {
@@ -944,7 +944,7 @@ const Page = styled.div`
     gap: 16px;
     padding: 32px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
 
     @media (max-width: 640px) { grid-template-columns: 1fr; padding: 24px; }
@@ -1103,7 +1103,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
           <h1 className="hero__titulo" id="perfil-titulo">
             <TituloComDestaque texto={t(perfil.titulo)} destaque={perfil.destaque ? t(perfil.destaque) : undefined} />
           </h1>
-          <p className="texto">{t(perfil.lead)}</p>
+          <p className="texto fast-lead">{t(perfil.lead)}</p>
           <div className="hero__acoes">
             <a className="botao botao--primario" href="#formulario-franquia" onClick={irParaFormulario(`franquia_${perfil.slug}_hero`, perfil.ctaHero)}>
               {t(perfil.ctaHero)}
@@ -1126,7 +1126,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao secao--cinza" aria-labelledby="nossa-franquia">
         <div className="cabecalho">
           <span className="eyebrow">{t("Nossa Franquia Fast")}</span>
-          <h2 className="titulo" id="nossa-franquia">
+          <h2 className="titulo fast-section-title" id="nossa-franquia">
             {t("Torne-se um Franqueado Fast agora e garanta 12 meses sem taxas de royalties e fundo de propaganda")}
           </h2>
           <p className="texto">
@@ -1143,7 +1143,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       {/* Rede */}
       <section className="secao rede" aria-labelledby="maior-rede">
         <div className="cabecalho">
-          <h2 className="titulo" id="maior-rede">{t("A maior rede de Steel Frame e Drywall do Brasil")}</h2>
+          <h2 className="titulo fast-section-title" id="maior-rede">{t("A maior rede de Steel Frame e Drywall do Brasil")}</h2>
           <p className="texto">
             {t("No competitivo setor da construção civil, a Fast se destaca com mais de 26 anos de expertise, oferecendo um modelo de negócio inovador que permite um rápido retorno sobre o investimento.")}
           </p>
@@ -1163,7 +1163,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao secao--cinza" aria-labelledby="por-que-fast">
         <div className="cabecalho cabecalho--centro">
           <span className="eyebrow">{t("Diferenciais")}</span>
-          <h2 className="titulo" id="por-que-fast">{t("Por que a Fast")}</h2>
+          <h2 className="titulo fast-section-title" id="por-que-fast">{t("Por que a Fast")}</h2>
         </div>
         <CarrosselMobile className="cards">
           {DIFERENCIAIS.map(({ icon: Icone, titulo, texto }) => (
@@ -1180,7 +1180,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao" id="investimento" aria-labelledby="investimento-titulo">
         <div className="cabecalho cabecalho--centro">
           <span className="eyebrow">{t("Investimento")}</span>
-          <h2 className="titulo" id="investimento-titulo">{t(perfil.investimentoTitulo)}</h2>
+          <h2 className="titulo fast-section-title" id="investimento-titulo">{t(perfil.investimentoTitulo)}</h2>
           <p className="texto">{t(perfil.investimentoTexto)}</p>
         </div>
 
@@ -1233,7 +1233,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao secao--cinza" aria-labelledby="depoimentos">
         <div className="cabecalho cabecalho--centro">
           <span className="eyebrow">{t("Quem já abriu")}</span>
-          <h2 className="titulo" id="depoimentos">{t("Depoimentos dos nossos Franqueados Fast")}</h2>
+          <h2 className="titulo fast-section-title" id="depoimentos">{t("Depoimentos dos nossos Franqueados Fast")}</h2>
           <p className="texto">{t("Franqueados em operação, no canal oficial da rede. Sem ator e sem roteiro nosso.")}</p>
         </div>
         <CarrosselMobile className="videos" tambemNoPc>
@@ -1245,7 +1245,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao" aria-labelledby="credibilidade">
         <div className="cabecalho">
           <span className="eyebrow">{t("Credibilidade")}</span>
-          <h2 className="titulo" id="credibilidade">{t("Por que a rede é levada a sério")}</h2>
+          <h2 className="titulo fast-section-title" id="credibilidade">{t("Por que a rede é levada a sério")}</h2>
         </div>
         <div className="credibilidade">
           <p className="texto">
@@ -1264,7 +1264,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao" aria-labelledby="parceiros">
         <div className="cabecalho cabecalho--centro">
           <span className="eyebrow">{t("O que você distribui")}</span>
-          <h2 className="titulo" id="parceiros">{t("Nossos parceiros")}</h2>
+          <h2 className="titulo fast-section-title" id="parceiros">{t("Nossos parceiros")}</h2>
           <p className="texto">
             {t("Os nossos parceiros desempenham um papel crucial para o nosso sucesso, trazendo inovação para a construção civil e, juntos, formamos uma rede de colaboração que fortalece o nosso compromisso com a qualidade, a sustentabilidade e a excelência.")}
           </p>
@@ -1283,7 +1283,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
 
       {/* Chamada */}
       <section className="secao secao--cinza chamada" aria-labelledby="chamada">
-        <h2 className="titulo" id="chamada">{t("Não perca o seu tempo, venha ser um Franqueado Fast também!")}</h2>
+        <h2 className="titulo fast-section-title" id="chamada">{t("Não perca o seu tempo, venha ser um Franqueado Fast também!")}</h2>
         <a className="botao" href="#formulario-franquia" onClick={irParaFormulario(`franquia_${perfil.slug}_chamada`, "Quero ser franqueado")}>
           {t("Quero ser franqueado")}
         </a>
@@ -1293,7 +1293,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       <section className="secao" aria-labelledby="faq">
         <div className="cabecalho cabecalho--centro">
           <span className="eyebrow">{t("Dúvidas")}</span>
-          <h2 className="titulo" id="faq">{t("Perguntas frequentes")}</h2>
+          <h2 className="titulo fast-section-title" id="faq">{t("Perguntas frequentes")}</h2>
           <p className="texto">{t("O que todo candidato pergunta antes de avançar.")}</p>
         </div>
         <div className="faq">
@@ -1309,7 +1309,7 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       {/* Formulário */}
       <section className="secao secao--cinza contato" id="formulario-franquia" aria-labelledby="cidade-disponivel">
         <div className="cabecalho">
-          <h2 className="titulo" id="cidade-disponivel">{t(perfil.formTitulo)}</h2>
+          <h2 className="titulo fast-section-title" id="cidade-disponivel">{t(perfil.formTitulo)}</h2>
           <p className="texto">{t(perfil.formTexto)}</p>
           <ul className="contato__lista">
             <li><CheckIcon aria-hidden="true" />{t("Retorno de um consultor de expansão em até 1 dia útil.")}</li>

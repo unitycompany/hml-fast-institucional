@@ -473,7 +473,7 @@ export default function ProcessSection() {
                 />
             </aside>
             <main className="process__content">
-                <Text as="h2" className="process__content-title">
+                <Text as="h2" className="process__content-title fast-section-title">
                     {t("Como funciona o Fidelidade Fast")}
                 </Text>
             </main>

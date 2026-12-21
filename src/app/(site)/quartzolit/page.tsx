@@ -11,9 +11,9 @@ const ES = {
 export default function QuartzolitPage() {
   const { t } = useIdioma(ES);
   return (
-    <main>
+    <section className="fast-placeholder">
       <h1>{t("Quartzolit")}</h1>
       <p>{t("Conteúdo em construção.")}</p>
-    </main>
+    </section>
   );
 }

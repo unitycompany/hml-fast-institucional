@@ -1,4 +1,5 @@
 "use client";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 /* Biblioteca Fast — central técnica montada a partir dos artigos do blog:
    guias por tema, normas ABNT, referências do setor e perguntas frequentes.
@@ -35,7 +36,7 @@ const pontaAPonta = `
     }
 `;
 
-const Pagina = styled.main`
+const Pagina = styled.div`
     width: 100%;
     font-family: var(--font-body);
     color: var(--color-fg);
@@ -45,10 +46,6 @@ const Pagina = styled.main`
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
-        padding-left: 24px;
-        padding-right: 24px;
-
-        @media (max-width: 768px) { padding-left: 16px; padding-right: 16px; }
     }
 
     & h1, & h2, & h3 { font-family: var(--font-display); color: var(--color-dark); }
@@ -80,10 +77,10 @@ const Pagina = styled.main`
     & .topo {
         ${pontaAPonta}
         /* o cabeçalho do site é fixo (72px no desktop): o topo começa abaixo dele */
-        padding-top: 128px;
+        padding-top: calc(var(--fast-top) + var(--space-5));
         padding-bottom: 64px;
 
-        @media (max-width: 768px) { padding-top: var(--biblioteca-topo-celular, 36px); padding-bottom: 36px; }
+        @media (max-width: 768px) { padding-bottom: 36px; }
     }
 
     & .topo__grade {
@@ -604,7 +601,7 @@ export default function BibliotecaPage() {
                     <div className="topo__texto">
                         <span className="rotulo">{t("Biblioteca Fast")}</span>
                         <h1>{t("Materiais técnicos sobre construção a seco, em um só lugar.")}</h1>
-                        <p>{t("Guias por tema, as normas técnicas do drywall, referências de associações e órgãos do setor e respostas para as dúvidas mais comuns. Tudo reunido a partir dos artigos do Blog da Fast.")}</p>
+                        <p className="fast-lead">{t("Guias por tema, as normas técnicas do drywall, referências de associações e órgãos do setor e respostas para as dúvidas mais comuns. Tudo reunido a partir dos artigos do Blog da Fast.")}</p>
                     </div>
                     <nav className="indice" aria-label={t("Seções da Biblioteca")}>
                         <a href="#guias">
@@ -635,7 +632,7 @@ export default function BibliotecaPage() {
             <section id="guias" className="conteiner secao" aria-labelledby="guias-titulo">
                 <div className="secao__cabeca">
                     <span className="rotulo"><span className="numero-secao">01</span>{t("Guias")}</span>
-                    <h2 id="guias-titulo">{t("Guias por tema")}</h2>
+                    <h2 className="fast-section-title" id="guias-titulo">{t("Guias por tema")}</h2>
                     <p>{t("Os artigos do Blog organizados por assunto, para estudar um tema do começo ao fim.")}</p>
                 </div>
                 <Carrossel classeDaGrade="temas" rotulo={t("Guias por tema")} t={t}>
@@ -643,8 +640,8 @@ export default function BibliotecaPage() {
                         const artigos = artigosDoTema(nome);
                         const capa = artigos[0];
                         return (
-                            <article key={nome} className="tema">
-                                <div className="tema__capa">
+                            <article key={nome} className="tema fast-card">
+                                <div className="tema__capa fast-card-cover">
                                     {capa && (
                                         <PublicImage
                                             src={capa.coverImage}
@@ -687,7 +684,7 @@ export default function BibliotecaPage() {
             <section id="normas" className="conteiner secao" aria-labelledby="normas-titulo">
                 <div className="secao__cabeca">
                     <span className="rotulo"><span className="numero-secao">02</span>{t("Normas")}</span>
-                    <h2 id="normas-titulo">{t("Normas técnicas")}</h2>
+                    <h2 className="fast-section-title" id="normas-titulo">{t("Normas técnicas")}</h2>
                     <p>{t("As normas da ABNT citadas nos artigos, do sistema drywall às lãs isolantes.")}</p>
                 </div>
                 <CarrosselAutomatico rotulo={t("Normas técnicas")} t={t}>
@@ -698,7 +695,7 @@ export default function BibliotecaPage() {
                             return [
                                 <a
                                     key={n.codigo}
-                                    className="ficha"
+                                    className="ficha fast-card"
                                     href={n.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
@@ -708,7 +705,7 @@ export default function BibliotecaPage() {
                                 >
                                     {FOTO_DA_NORMA[n.codigo] && (
                                         <span
-                                            className="ficha__foto"
+                                            className="ficha__foto fast-card-cover"
                                             style={{ "--zoom": FOTO_DA_NORMA[n.codigo].zoom } as React.CSSProperties}
                                         >
                                             <PublicImage
@@ -747,7 +744,7 @@ export default function BibliotecaPage() {
             <section id="referencias" className="conteiner secao" aria-labelledby="referencias-titulo">
                 <div className="secao__cabeca">
                     <span className="rotulo"><span className="numero-secao">03</span>{t("Fontes")}</span>
-                    <h2 id="referencias-titulo">{t("Referências")}</h2>
+                    <h2 className="fast-section-title" id="referencias-titulo">{t("Referências")}</h2>
                     <p>{t("Manuais, programas de qualidade e legislação consultados nos artigos, de associações do setor, órgãos públicos e centros de pesquisa.")}</p>
                 </div>
                 <div className="refs">
@@ -807,7 +804,7 @@ export default function BibliotecaPage() {
             <section id="perguntas" className="conteiner secao secao--ultima" aria-labelledby="perguntas-titulo">
                 <div className="secao__cabeca">
                     <span className="rotulo"><span className="numero-secao">04</span>{t("Dúvidas")}</span>
-                    <h2 id="perguntas-titulo">{t("Perguntas técnicas")}</h2>
+                    <h2 className="fast-section-title" id="perguntas-titulo">{t("Perguntas técnicas")}</h2>
                     <p>{t("Respostas curtas para as dúvidas que mais aparecem na obra. Cada uma leva ao artigo completo.")}</p>
                 </div>
                 <div className="faq">
@@ -892,6 +889,7 @@ export default function BibliotecaPage() {
                         onClick={() => trackCta("biblioteca_contato", contato, "biblioteca", "Falar com a equipe")}
                     >
                         {t("Falar com a equipe")}
+                        <WhatsAppIcon className="fast-contact-icon" />
                     </Link>
                 </div>
             </aside>

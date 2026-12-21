@@ -14,21 +14,21 @@ const Container = styled.div`
     padding: 24px 26px;
     position: relative;
     height: 480px;
-    border-radius: var(--card-radius-desktop, 18px);
+    border-radius: var(--card-radius-desktop, var(--radius-card));
     overflow: hidden;
 
     @media (max-width: 768px) {
-        border-radius: var(--card-radius-mobile, var(--card-radius-desktop, 18px));
+        border-radius: var(--card-radius-mobile, var(--card-radius-desktop, var(--radius-card)));
         height: 320px;
         padding: 24px 22px;
         align-items: center;
     }
 
     &:hover {
-        border-radius: var(--card-radius-desktop, 18px);
+        border-radius: var(--card-radius-desktop, var(--radius-card));
 
         @media (max-width: 768px) {
-            border-radius: var(--card-radius-mobile, var(--card-radius-desktop, 18px));
+            border-radius: var(--card-radius-mobile, var(--card-radius-desktop, var(--radius-card)));
         }
 
         & .bg {
@@ -54,10 +54,10 @@ const Container = styled.div`
     }
 
     &:focus-within {
-        border-radius: var(--card-radius-desktop, 18px);
+        border-radius: var(--card-radius-desktop, var(--radius-card));
 
         @media (max-width: 768px) {
-            border-radius: var(--card-radius-mobile, var(--card-radius-desktop, 18px));
+            border-radius: var(--card-radius-mobile, var(--card-radius-desktop, var(--radius-card)));
         }
 
         & .card__content-description {
@@ -297,7 +297,7 @@ export default function CardServices({
                 {title}
             </Text>
         </div>
-        <main className="card__content">
+        <div className="card__content">
             <Text as="span" className="card__content-subtitle">
                 {subtitle}
             </Text>
@@ -309,7 +309,7 @@ export default function CardServices({
                     {description}
                 </Text>
             ) : null}
-        </main>
+        </div>
         </Container>
     );
 

@@ -14,12 +14,19 @@ const Container = styled.section<{ $colorCompany?: string }>`
     align-items: center;
     justify-content: space-between;
     gap: 48px;
-    padding: 72px 0 24px 0;
+    padding: var(--fast-top) 0 var(--space-5);
 
     @media (max-width: 768px) {
         flex-direction: column-reverse;
         gap: 32px;
-        padding: 24px 0 24px 0; 
+    }
+
+    & .content__left, & .content__right {
+        min-width: 0;
+        @media (max-width: 768px) {
+            width: 100%;
+            flex: auto;
+        }
     }
 
     & .content__left {
@@ -204,11 +211,12 @@ const Container = styled.section<{ $colorCompany?: string }>`
             justify-content: center;
             position: relative;
             overflow: hidden;
-            border-radius: 24px;
+            border-radius: var(--radius-imagem);
 
             @media (max-width: 768px) {
-                height: 360px;
-                width: 90%;
+                height: auto;
+                aspect-ratio: 1;
+                width: 100%;
             }
 
             & > img {
@@ -216,7 +224,7 @@ const Container = styled.section<{ $colorCompany?: string }>`
                 height: 100%;
                 object-fit: cover;
                 object-position: center;
-                border-radius: 24px;
+                border-radius: var(--radius-imagem);
                 transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
@@ -228,7 +236,7 @@ const Container = styled.section<{ $colorCompany?: string }>`
         &-grafic {
             width: 180px;
             padding: 22px 20px;
-            border-radius: 24px;
+            border-radius: var(--radius-imagem);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -243,9 +251,12 @@ const Container = styled.section<{ $colorCompany?: string }>`
             box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.10);
 
             @media (max-width: 768px) {
-                width: 150px;
-                padding: 18px 16px;
-                top: 70%;
+                width: min(150px, 48%);
+                padding: 14px 12px;
+                top: auto;
+                bottom: 12px;
+                right: 12px;
+                transform: none;
                 gap: 12px;
             }
 
@@ -504,7 +515,7 @@ export default function HeroDetailsSection({
             transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
         >
             
-            <motion.main 
+            <motion.div
                 className="content__left-texts"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -524,7 +535,7 @@ export default function HeroDetailsSection({
                     </motion.span>
                     {titleAfter}
                 </Text>
-                <Text as="p" className="content__left-texts-description">
+                <Text as="p" className="content__left-texts-description fast-lead">
                     {description}
                 </Text>
                 <motion.div
@@ -533,7 +544,7 @@ export default function HeroDetailsSection({
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1], delay: 0.5 }}
                 >
-                    <Button variant="solid" className="content__left-texts-button btn-contato" onClick={() => openContactConversionPopup({ buttonId: "produto_hero_contato", section: "hero-detalhes", label: "Entrar em contato" })}>
+                    <Button variant="contact" className="content__left-texts-button" onClick={() => openContactConversionPopup({ buttonId: "produto_hero_contato", section: "hero-detalhes", label: "Entrar em contato" })}>
                         {t("Entrar em contato")}
                     </Button>
                 </motion.div>
@@ -556,7 +567,7 @@ export default function HeroDetailsSection({
                         </Text> */}
                     </div>
                 </motion.div>
-            </motion.main>
+            </motion.div>
         </motion.aside>
         <motion.article 
             className="content__right"

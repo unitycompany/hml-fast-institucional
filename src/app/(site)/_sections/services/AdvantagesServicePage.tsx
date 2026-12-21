@@ -62,7 +62,7 @@ const Container = styled(motion.section)`
         justify-content: center;
         position: relative;
         overflow: hidden;
-        border-radius: 12px;
+        border-radius: var(--radius-imagem);
 
         & img {
             width: 100%;
@@ -230,11 +230,11 @@ export default function AdvantagesServicePage({
 
     return <Container ref={sectionRef} {...sectionMotion} aria-labelledby="advantages-section-title">
         <header className="advantage__header">
-            <Text as="h2" className="advantage__header-title" id="advantages-section-title">
+            <Text as="h2" className="advantage__header-title fast-section-title" id="advantages-section-title">
                 {/* Cada página define o próprio título (antes estava fixo para todas) */}
                 {title || t("Parece mágica, mas é tecnologia")}
             </Text>
-            <Button className="btn-contato" variant="solid" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_vantagens_contato", section: "vantagens-servico", label: "Entrar em contato" })}>
+            <Button variant="contact" aria-label={t("Entrar em contato com a Fast")} onClick={() => openContactConversionPopup({ buttonId: "servico_vantagens_contato", section: "vantagens-servico", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </header>

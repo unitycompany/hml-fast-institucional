@@ -22,6 +22,49 @@ interface LazySectionProps {
 }
 
 /**
+ * Fila de pré-montagem: depois que a página carrega, cada seção ainda não montada entra numa fila
+ * e é montada UMA POR VEZ nos momentos ociosos do navegador. Assim o trabalho pesado (baixar o
+ * código, montar o React, iniciar carrosséis) acontece antes de a pessoa rolar até lá, e não no
+ * meio da rolagem — que era o que derrubava os quadros (tarefas de 60–85 ms ao chegar em cada seção).
+ */
+const filaPreMontagem: Array<() => void> = [];
+let filaRodando = false;
+
+function agendarOcioso(fn: () => void) {
+  const w = window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  };
+  if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 2000 });
+  else window.setTimeout(fn, 200);
+}
+
+function rodarFila() {
+  if (filaRodando) return;
+  filaRodando = true;
+  const proximo = () => {
+    const montar = filaPreMontagem.shift();
+    if (!montar) {
+      filaRodando = false;
+      return;
+    }
+    montar();
+    agendarOcioso(proximo);
+  };
+  agendarOcioso(proximo);
+}
+
+function entrarNaFila(montar: () => void) {
+  filaPreMontagem.push(montar);
+  if (document.readyState === "complete") rodarFila();
+  else window.addEventListener("load", rodarFila, { once: true });
+}
+
+function sairDaFila(montar: () => void) {
+  const i = filaPreMontagem.indexOf(montar);
+  if (i >= 0) filaPreMontagem.splice(i, 1);
+}
+
+/**
  * Placeholder de shimmer usado como fallback padrão.
  * Extraído para fora do render para manter referência estável.
  */
@@ -45,7 +88,7 @@ function Placeholder({ minHeight }: { minHeight: string }) {
 
 function LazySectionComponent({
   children,
-  rootMargin = "200px",
+  rootMargin = "900px 0px",
   fallback,
   className,
   minHeight = "400px",
@@ -76,7 +119,15 @@ function LazySectionComponent({
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+
+    // pré-montagem no ocioso (ver filaPreMontagem)
+    const montar = () => setIsVisible(true);
+    entrarNaFila(montar);
+
+    return () => {
+      observer.disconnect();
+      sairDaFila(montar);
+    };
   }, [rootMargin, isVisible]);
 
   const fb = fallback ?? <Placeholder minHeight={resolvedHeight} />;

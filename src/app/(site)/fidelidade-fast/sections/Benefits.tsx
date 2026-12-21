@@ -748,12 +748,12 @@ export default function BenefitsSection () {
                     </Text>
                 </motion.div>
                 <motion.div custom={1} variants={textEntrance} initial="hidden" animate={isInView1 ? "visible" : "hidden"}>
-                    <Text as="h2" className="benefits__content-texts-title">
+                    <Text as="h2" className="benefits__content-texts-title fast-section-title">
                         {t("Transforme cada compra em pontos para impulsionar a sua obra.")}
                     </Text>
                 </motion.div>
                 <motion.div custom={2} variants={textEntrance} initial="hidden" animate={isInView1 ? "visible" : "hidden"}>
-                    <Text as="p" className="benefits__content-texts-description">
+                    <Text as="p" className="benefits__content-texts-description fast-lead">
                         {t("Acumule pontos e troque por ferramentas, descontos e outras vantagens para turbinar a sua obra. É a Fast valorizando seu investimento e garantindo mais economia para o seu projeto.")}
                     </Text>
                 </motion.div>
@@ -810,12 +810,12 @@ export default function BenefitsSection () {
                     </Text>
                 </motion.div>
                 <motion.div custom={1} variants={textEntrance} initial="hidden" animate={isInView2 ? "visible" : "hidden"}>
-                    <Text as="h2" className="benefits__content-texts-title">
+                    <Text as="h2" className="benefits__content-texts-title fast-section-title">
                         {t("Onde tem obra, tem Fast. E onde tem Fast, você ganha mais.")}
                     </Text>
                 </motion.div>
                 <motion.div custom={2} variants={textEntrance} initial="hidden" animate={isInView2 ? "visible" : "hidden"}>
-                    <Text as="p" className="benefits__content-texts-description">
+                    <Text as="p" className="benefits__content-texts-description fast-lead">
                         {t("Toda a estrutura do maior ecossistema de construção leve do Brasil para você pontuar e resgatar prêmios. A parceria certa para sua obra decolar com lucro e segurança.")}
                     </Text>
                 </motion.div>

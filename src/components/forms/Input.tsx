@@ -6,25 +6,31 @@ import React from "react";
 import { useIdioma } from "@/i18n/useIdioma";
 
 const Label = styled.label`
-    border: 1px solid var(--color-fg);
+    border: 1px solid var(--color-border);
+    min-height: var(--control-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 12px 18px;
     width: fit-content;
-    border-radius: var(--radius-all);
-    background-color: var(--color-background);
+    border-radius: var(--radius-field);
+    background-color: var(--color-surface);
+
+    &:focus-within {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
 
     & > input {
         border: none;
         background-color: transparent;
         flex: 1;
-        font-family: var(--font-display);
+        font-family: var(--font-body);
         color: var(--color-fg);
-        font-weight: 600;
+        font-weight: 400;
         font-size: 16px;
         width: auto;
-        min-width: 160px;
+        min-width: 0;
 
         &:focus {
             outline: none;

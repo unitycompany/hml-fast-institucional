@@ -10,6 +10,7 @@ import { BLOG_ES } from "@/app/(site)/blog/es";
 import { trackCta } from "@/utils/cta";
 import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import PublicImage from "@/components/ui/PublicImage";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 const Section = styled.section`
     width: 100%;
@@ -66,7 +67,7 @@ const Section = styled.section`
         height: 100%;
         background: var(--color-bg);
         border: 1px solid var(--color-border);
-        border-radius: 16px;
+        border-radius: var(--radius-card);
         overflow: hidden;
         transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     }
@@ -106,25 +107,76 @@ const Section = styled.section`
         z-index: 1;
     }
 
-    & .library-read {
+    & .library-read,
+    & .library-ler {
         position: relative;
         z-index: 2;
     }
 
-    & .library-meta {
+    /* "Ler artigo": botão vermelho largo com o símbolo Fast à esquerda, faixa diagonal mais clara
+       à direita com a seta e canto superior direito chanfrado */
+    & .library-ler {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 4px 8px;
-        font-size: 13px;
-        line-height: 1.4;
-        color: var(--color-muted);
+        gap: 12px;
+        width: 100%;
+        height: 48px;
+        margin-top: 12px;
+        padding: 0 18px;
+        background:
+            linear-gradient(115deg, transparent 0 64%, #A91918 64% 72%, #D21217 72%),
+            #7D1715;
+        color: #FFFFFF;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+        transition: filter 180ms ease;
+
+        &:hover { filter: brightness(1.12); }
+
+        &:focus-visible {
+            outline: 2px solid #191A1A;
+            outline-offset: 3px;
+        }
     }
+
+    & .library-ler__simbolo {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        filter: brightness(0) invert(1);
+    }
+
+    & .library-ler__texto { flex: 1; }
+
+    & .library-ler__seta {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        transition: transform 180ms ease;
+    }
+
 
     & .library-simbolo {
         width: 22px;
         height: 22px;
         flex: none;
+    }
+
+    /* categoria numa linha; data e tempo de leitura na linha de baixo (não se embolam no celular) */
+    & .library-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--color-muted);
     }
 
     & .library-categoria-linha {
@@ -138,7 +190,8 @@ const Section = styled.section`
         font-weight: 600;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #717578;
+        /* categoria do artigo no vermelho dos rótulos de seção */
+        color: #A91918;
     }
 
     /* "Ver todos os artigos": no topo no computador; no celular vai para baixo dos cards */
@@ -146,7 +199,47 @@ const Section = styled.section`
 
     @media (max-width: 768px) {
         & .library-heading .library-button { display: none; }
-        & .library-ver-todos--baixo { display: flex; justify-content: center; }
+        & .library-ver-todos--baixo { display: grid; margin-top: -8px; }
+
+        /* pontinhos um pouco mais perto dos cards */
+        & .carrossel-mobile + .carrossel-pontos.carrossel-pontos { margin-top: 14px; }
+
+        /* "Ver todos os artigos" no celular: botão de contorno vermelho de largura total (padrão
+           "perfil de aço": canto chanfrado, caixa alta), sem o símbolo; no toque preenche de vermelho */
+        & .library-ver-todos--baixo .library-vt__simbolo { display: none; }
+        & .library-ver-todos--baixo .library-vt {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 52px;
+            box-sizing: border-box;
+            padding: 0 20px;
+            background: #FFFFFF;
+            border: 1.5px solid #A91918;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+            transition: background-color 180ms ease;
+        }
+        & .library-ver-todos--baixo .library-vt__texto.library-vt__texto {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #A91918;
+            transition: color 180ms ease;
+        }
+        & .library-ver-todos--baixo .library-vt__seta.library-vt__seta {
+            width: auto;
+            height: auto;
+            background: none;
+            color: #A91918;
+            font-size: 18px;
+            clip-path: none;
+        }
+        & .library-ver-todos--baixo .library-button:hover .library-vt { background: #A91918; }
+        & .library-ver-todos--baixo .library-button:hover .library-vt__texto.library-vt__texto,
+        & .library-ver-todos--baixo .library-button:hover .library-vt__seta.library-vt__seta { color: #FFFFFF; background: none; }
     }
 
     & .library-article-title {
@@ -182,6 +275,49 @@ const Section = styled.section`
         transition: background-color 180ms ease,
                     color 180ms ease;
     }
+
+    /* "Ver todos os artigos" em destaque: símbolo Fast vermelho + texto forte
+       + seta branca num quadrado vermelho chanfrado (a seta avança no hover) */
+    & .library-vt {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+    }
+    & .library-vt__simbolo {
+        width: 32px;
+        height: 32px;
+        flex: none;
+    }
+    & .library-vt__texto {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+        line-height: 1.2;
+        color: #191A1A;
+        text-transform: none;
+        white-space: nowrap;
+    }
+    & .library-vt__seta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        flex: none;
+        background: #A91918;
+        color: #FFFFFF;
+        font-size: 18px;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+        transition: background-color 180ms ease;
+    }
+    & .library-vt__seta svg { transition: transform 180ms ease; }
+    & .library-button:hover .library-vt__seta { background: #7D1715; }
+    & .library-button:hover .library-vt__seta svg { transform: translateX(3px); }
+
+    /* no celular, embaixo dos cards, centralizado e com respiro */
+    & .library-ver-todos--baixo .library-vt__texto { font-size: 18px; }
 
     & .library-button:hover {
         background: #050505;
@@ -245,6 +381,7 @@ const Section = styled.section`
     @media (prefers-reduced-motion: reduce) {
         & .library-button,
         & .library-read,
+        & .library-ler,
         & .library-card,
         & .library-capa img {
             transition: none;
@@ -306,7 +443,7 @@ export default function LibraryHighlight({
                         Blog Fast
                     </p>
 
-                    <h2 className="library-title">
+                    <h2 className="library-title fast-section-title">
                         {topic
                             ? es ? "Artículos relacionados" : "Artigos relacionados"
                             : es ? "Conocimiento que transforma la construcción" :
@@ -330,7 +467,11 @@ export default function LibraryHighlight({
                         "Ver todos os artigos"
                     )}
                 >
-                    {es ? "Ver todos los artículos" : "Ver todos os artigos"}
+                    <span className="library-vt">
+                        <img className="library-vt__simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={34} height={34} />
+                        <span className="library-vt__texto">{es ? "Ver todos los artículos" : "Ver todos os artigos"}</span>
+                        <span className="library-vt__seta" aria-hidden="true"><ArrowRightIcon weight="bold" /></span>
+                    </span>
                 </Link>
             </div>
 
@@ -391,7 +532,7 @@ export default function LibraryHighlight({
                             <Link
                                 href={href}
                                 hrefLang={lang}
-                                className="library-read"
+                                className="library-ler"
                                 aria-label={`${t("Ler artigo:")} ${post.title}`}
                                 onClick={() => trackCta(
                                     "biblioteca_destaque_" + sectionId + "_" + post.slug,
@@ -400,7 +541,9 @@ export default function LibraryHighlight({
                                     post.title
                                 )}
                             >
-                                {t("Ler artigo")}
+                                <img className="library-ler__simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={20} height={20} />
+                                <span className="library-ler__texto">{t("Ler artigo")}</span>
+                                <ArrowRightIcon className="library-ler__seta" weight="bold" aria-hidden="true" />
                             </Link>
                             </div>
                         </article>
@@ -420,7 +563,11 @@ export default function LibraryHighlight({
                         "Ver todos os artigos"
                     )}
                 >
-                    {es ? "Ver todos los artículos" : "Ver todos os artigos"}
+                    <span className="library-vt">
+                        <img className="library-vt__simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={34} height={34} />
+                        <span className="library-vt__texto">{es ? "Ver todos los artículos" : "Ver todos os artigos"}</span>
+                        <span className="library-vt__seta" aria-hidden="true"><ArrowRightIcon weight="bold" /></span>
+                    </span>
                 </Link>
             </div>
         </Section>

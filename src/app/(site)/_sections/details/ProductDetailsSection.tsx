@@ -86,7 +86,7 @@ const Container = styled.section<{ $colorCompany?: string; $colorContrastCompany
             z-index: 5;
             pointer-events: none;
             background: linear-gradient(to right, transparent 0%, var(--color-bg) 80%);
-            border-radius: 0 24px 24px 0;
+            border-radius: 0 var(--radius-card) var(--radius-card) 0;
 
             @media (max-width: 768px) {
                 display: none;
@@ -102,15 +102,17 @@ const Container = styled.section<{ $colorCompany?: string; $colorContrastCompany
             justify-content: center;
             flex-direction: column;
             padding: 24px 48px;
-            border-radius: 32px;
+            border-radius: var(--radius-card);
+            min-width: 0;
             gap: 24px;
 
             @media (max-width: 768px) {
+                width: 100%;
                 padding: 16px 24px;
             }
 
             &-image {
-                width: 260px;
+                width: min(100%, 260px);
                 object-fit: contain;
                 object-position: center;
 
@@ -188,7 +190,7 @@ const Container = styled.section<{ $colorCompany?: string; $colorContrastCompany
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 24px;
+            border-radius: var(--radius-card);
 
             @media (max-width: 768px) {
                 width: 100%;
@@ -212,7 +214,7 @@ const Container = styled.section<{ $colorCompany?: string; $colorContrastCompany
             & .carousel-card {
                 width: 100%;
                 height: 100%;
-                border-radius: 24px;
+                border-radius: var(--radius-card);
                 background-color: #f5f5f5;
                 display: flex;
                 align-items: center;
@@ -271,6 +273,7 @@ const Container = styled.section<{ $colorCompany?: string; $colorContrastCompany
                     align-items: flex-start;
                     justify-content: center;
                     gap: 16px;
+                    min-width: 0;
                     width: 100%;
 
                     @media (max-width: 768px) {
@@ -462,14 +465,14 @@ export default function ProductDetailsSection({
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
         >
-            <Text as="h1" className="product__header-title">
+            <Text as="h2" className="product__header-title fast-section-title">
                 {title}
             </Text>
-            <Button variant="solid" className="product__header-button btn-contato" onClick={() => openContactConversionPopup({ buttonId: "produto_detalhes_contato", section: "detalhes-produto", label: "Entrar em contato" })}>
+            <Button variant="contact" className="product__header-button" onClick={() => openContactConversionPopup({ buttonId: "produto_detalhes_contato", section: "detalhes-produto", label: "Entrar em contato" })}>
                 {t("Entrar em contato")}
             </Button>
         </motion.div>
-        <main className="product__container">
+        <div className="product__container">
             <motion.div 
                 className="product__container-fixed"
                 style={{ cursor: 'pointer' }}
@@ -569,9 +572,9 @@ export default function ProductDetailsSection({
                         containerRoleDescriptionMessage: t('Carrossel de opções do ecossistema'),
                     }}
                     spaceBetween={6}
-                    slidesPerView={1.8}
+                    slidesPerView={1}
                     breakpoints={{
-                        768: {
+                        769: {
                             slidesPerView: 1.5,
                             spaceBetween: 6,
                             grid: {
@@ -626,6 +629,6 @@ export default function ProductDetailsSection({
                   <PontosSwiper />
                 </Swiper>
             </motion.aside>
-        </main>
+        </div>
     </Container>
 }

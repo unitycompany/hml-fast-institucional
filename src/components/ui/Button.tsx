@@ -1,8 +1,21 @@
 import React from "react";
 import styled from "@emotion/styled";
 import Link from "next/link";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
-type ButtonVariant = "solid" | "outline";
+type ButtonVariant = "solid" | "outline" | "contact";
+
+function buttonClasses(variant: ButtonVariant, className?: string) {
+    const style = variant === "contact" ? "ui-button--solid btn-contato" : "ui-button--" + variant;
+    return [style, className].filter(Boolean).join(" ");
+}
+
+function ButtonContent({ variant, children }: React.PropsWithChildren<{ variant: ButtonVariant }>) {
+    return <>
+        {children}
+        {variant === "contact" && <WhatsAppIcon className="fast-contact-icon" />}
+    </>;
+}
 
 const ButtonContainer = styled.button`
     display: flex;
@@ -10,7 +23,8 @@ const ButtonContainer = styled.button`
     justify-content: center;
     padding: 12px 18px;
     width: max-content;
-    white-space: nowrap;
+    max-width: 100%;
+    white-space: normal;
     border-radius: var(--radius-all);
     font-family: var(--font-body);
     color: var(--color-fg);
@@ -117,12 +131,14 @@ type ButtonLinkProps = Omit<React.ComponentPropsWithoutRef<typeof Link>, "as"> &
     variant?: ButtonVariant;
 };
 
-export function ButtonLink({ className, variant = "solid", ...props }: ButtonLinkProps) {
+export function ButtonLink({ className, variant = "solid", children, ...props }: ButtonLinkProps) {
     return (
         <ButtonLinkContainer
             {...props}
-            className={[`ui-button--${variant}`, className].filter(Boolean).join(" ")}
-        />
+            className={buttonClasses(variant, className)}
+        >
+            <ButtonContent variant={variant}>{children}</ButtonContent>
+        </ButtonLinkContainer>
     );
 }
 
@@ -134,14 +150,11 @@ export default function Button({
     ...props
 }: ButtonProps) {
 
-    const variantClass = variant ? `ui-button--${variant}` : undefined;
-    const computedClassName = [variantClass, className].filter(Boolean).join(" ");
-
     return <ButtonContainer
-        className={computedClassName}
+        className={buttonClasses(variant, className)}
         type={type}
         {...props}
     >
-        {children}
+        <ButtonContent variant={variant}>{children}</ButtonContent>
     </ButtonContainer>
 }

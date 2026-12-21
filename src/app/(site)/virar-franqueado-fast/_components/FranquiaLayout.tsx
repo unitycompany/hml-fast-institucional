@@ -7,12 +7,9 @@ export const FranquiaLayout = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 120px 0 72px;
+  padding: var(--fast-top) 0 var(--fast-section-space);
   color: var(--color-dark);
 
-  @media (max-width: 768px) {
-    padding: 40px 0 48px;
-  }
 
   /* ── Chamada ─────────────────────────────── */
   & .franquia__hero {
@@ -400,7 +397,7 @@ export const FranquiaLayout = styled.div`
     gap: 14px;
     padding: 32px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--color-bg, #fff);
     color: inherit;
     text-align: left;
@@ -493,7 +490,7 @@ export const FranquiaLayout = styled.div`
     aspect-ratio: 16 / 7;
     margin-top: 88px;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: var(--radius-imagem);
     background: var(--color-gray-surface, #f0f0f0);
 
     & img {
@@ -503,7 +500,7 @@ export const FranquiaLayout = styled.div`
     @media (max-width: 768px) {
       aspect-ratio: 4 / 3;
       margin-top: 56px;
-      border-radius: 18px;
+      border-radius: var(--radius-imagem);
     }
   }
 

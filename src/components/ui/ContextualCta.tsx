@@ -1,4 +1,5 @@
 "use client";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
@@ -6,7 +7,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { LINKS_GRUPO, PAGINA_FRANQUEADO } from "@/components/layout/_data/menuPrincipal";
 import { slugRastreio, trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
-import { ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 
 type Copy = readonly [string, string];
 
@@ -25,7 +26,7 @@ type Content = {
 
 const shop: Action = {
   key: "shop",
-  label: ["Visitar loja online", "Visitar tienda en línea"],
+  label: ["Comprar na loja online", "Comprar en la tienda en línea"],
   href: LINKS_GRUPO.lojaOnline
 };
 
@@ -42,8 +43,8 @@ const content: Record<string, Content> = {
       "Todo para tu obra en un solo lugar"
     ],
     description: [
-      "Conheça nossas soluções para construção a seco.",
-      "Conoce nuestras soluciones para construcción en seco."
+      "Monte seu carrinho online e finalize o pedido direto no WhatsApp com nossos consultores.",
+      "Arma tu carrito en línea y finaliza el pedido directo por WhatsApp con nuestros consultores."
     ],
     actions: [shop]
   },
@@ -339,7 +340,8 @@ export default function ContextualCta({
     value[idioma === "es" ? 1 : 0];
 
   return (
-    <Band className="fast-cta-fullwidth" aria-label={pick(data.title)}>
+    /* "shop" (Tudo para sua obra em um só lugar): card vermelho com faixas diagonais (estilo no globals.css) */
+    <Band className={kind === "shop" ? "fast-cta-fullwidth fast-cta--loja" : "fast-cta-fullwidth"} aria-label={pick(data.title)}>
       <div className="fast-cta-copy">
         <p className="fast-cta-title">
           {pick(data.title)}
@@ -375,6 +377,7 @@ export default function ContextualCta({
                 }}
               >
                 {label}
+                <WhatsAppIcon className="fast-contact-icon" />
               </button>
             );
           }
@@ -387,7 +390,8 @@ export default function ContextualCta({
             <a
               key={action.key}
               /* faixa "Grupo Fast": botões no vermelho escuro da marca */
-              className={kind === "ecosystem" ? "fast-cta-action btn-grupo" : "fast-cta-action"}
+              /* loja online: vermelho de destaque #D21217 com carrinho e seta (classe no globals.css) */
+              className={kind === "ecosystem" ? "fast-cta-action btn-grupo" : kind === "shop" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
               href={url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
@@ -396,8 +400,10 @@ export default function ContextualCta({
               }}
             >
               {label}
-              {/* carrinho só nos botões que levam à loja online */}
+              {/* carrinho só nos botões que levam à loja online, depois do texto */}
               {action.key === "shop" && <ShoppingCartSimpleIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
+              {/* seta só nos botões vermelhos da loja das outras faixas (no card da loja, só o carrinho) */}
+              {kind !== "shop" && action.key === "shop" && <ArrowRightIcon className="fast-cta-seta" weight="bold" aria-hidden="true" />}
             </a>
           );
         })}

@@ -36,7 +36,7 @@ export default function FranquiaFastLojaPage() {
       <header className="franquia__hero">
         <p className="franquia__eyebrow">{t("Franquia de loja de materiais de construção")}</p>
         <h1 className="franquia__title">{t("Abra uma franquia Fast Loja")}</h1>
-        <p className="franquia__lead">
+        <p className="franquia__lead fast-lead">
           {t("Leve uma loja especializada em materiais para construção a seco à sua região. Escolha seu perfil para conhecer o investimento e consultar a disponibilidade na sua cidade.")}
         </p>
       </header>
@@ -63,7 +63,7 @@ export default function FranquiaFastLojaPage() {
         })}
       </nav>
 
-      <figure className="franquia__foto">
+      <figure className="franquia__foto fast-media">
         <PublicImage
           src="/franchising/fachada-de-uma-franquia-da-fast-sistemas-construtivos.webp"
           alt={t("Fachada de uma loja franqueada Fast Sistemas Construtivos")}
@@ -74,7 +74,7 @@ export default function FranquiaFastLojaPage() {
 
       <section className="franquia__sobre" aria-labelledby="fast-loja-sobre">
         <h2 className="franquia__perfil-titulo" id="fast-loja-sobre">{t("Como funciona a Fast Loja")}</h2>
-        <p className="franquia__lead">
+        <p className="franquia__lead fast-lead">
           {t("Sua unidade comercializa materiais para Drywall, Steel Frame e soluções acústicas. A rede Fast apoia a implantação e a operação da loja com orientação comercial, treinamento em gestão e capacitação sobre os produtos.")}
         </p>
       </section>

@@ -5,7 +5,7 @@ import { LinkBreakIcon, ArrowUDownLeftIcon } from "@phosphor-icons/react/dist/ss
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const Page = styled.main`
+const Page = styled.section`
   min-height: 100svh;
   width: 100%;
   background: var(--color-bg);
@@ -13,18 +13,6 @@ const Page = styled.main`
   place-items: center;
   padding: 32px 16px;
   position: relative;
-`;
-
-const CornerLabel = styled.div`
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  font-size: 12px;
-  line-height: 1;
-  color: rgba(0, 0, 0, 0.55);
-  font-family: var(--font-alt);
-  z-index: 10;
-  user-select: none;
 `;
 
 const Center = styled.section`
@@ -38,6 +26,7 @@ const Center = styled.section`
 `;
 
 const IconWrap = styled.div`
+  color: var(--color-accent);
   width: 96px;
   height: 96px;
   display: grid;
@@ -54,16 +43,16 @@ const Title = styled.h1`
   line-height: 1;
   letter-spacing: -1px;
   font-weight: 600;
-  color: rgba(0, 0, 0, 0.85);
+  color: var(--color-dark);
   font-family: var(--font-body);
   margin: 0;
 `;
 
 const Subtitle = styled.p`
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 16px;
+  line-height: 1.5;
   font-weight: 400;
-  color: rgba(0, 0, 0, 0.55);
+  color: var(--color-muted);
   font-family: var(--font-alt);
   margin: 0;
   max-width: 360px;
@@ -75,9 +64,9 @@ const Redirect = styled.div`
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1;
-  color: rgba(0, 0, 0, 0.4);
+  color: var(--color-muted);
   font-family: var(--font-alt);
 
   & svg {
@@ -116,7 +105,6 @@ export default function NotFound() {
 
   return (
     <Page>
-      <CornerLabel>Error 404</CornerLabel>
       <Center aria-label="Página não encontrada">
         <IconWrap aria-hidden="true">
           <LinkBreakIcon weight="light" />

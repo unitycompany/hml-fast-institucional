@@ -111,14 +111,14 @@ export default function VirarFranqueadoPage() {
         <header className="franquia__hero">
           <p className="franquia__eyebrow">{t("Franquias do Grupo Fast")}</p>
           <h1 className="franquia__title" id="franquia-titulo">{t("Escolha seu modelo de franquia")}</h1>
-          <p className="franquia__lead">{t("Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.")}</p>
+          <p className="franquia__lead fast-lead">{t("Conheça as opções para operar uma loja de materiais ou empreender na execução de obras.")}</p>
         </header>
         <div className="modelos">
           {MODELOS.map((m) => {
             const Icone = m.icon;
             const destino = m.externo ? m.href : rota(m.href);
             return (
-              <article className={`modelo modelo--${m.externo ? "conecta" : "loja"}`} key={m.id} aria-labelledby={`${m.id}-titulo`}>
+              <article className={`modelo fast-card modelo--${m.externo ? "conecta" : "loja"}`} key={m.id} aria-labelledby={`${m.id}-titulo`}>
                 <div className="modelo__foto">
                   <PublicImage src={m.foto.src} alt={t(m.foto.alt)} fill sizes="(max-width: 900px) 100vw, 540px" />
                   <span className="modelo__logo">
@@ -176,7 +176,7 @@ export default function VirarFranqueadoPage() {
         </div>
 
         <div className="comparativo">
-          <h2 className="comparativo__titulo">{t("Qual modelo combina com você?")}</h2>
+          <h2 className="comparativo__titulo fast-section-title">{t("Qual modelo combina com você?")}</h2>
           <div className="comparativo__tabela" role="table" aria-label={t("Comparativo entre Fast Loja e Steel Conecta")}>
             <div className="comparativo__linha comparativo__linha--cabecalho" role="row">
               <span role="columnheader"><span className="sr-only">{t("Critério")}</span></span>

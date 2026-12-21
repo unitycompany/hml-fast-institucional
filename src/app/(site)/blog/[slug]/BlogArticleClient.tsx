@@ -1,4 +1,5 @@
 "use client";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
@@ -48,14 +49,14 @@ const ArticleContainer = styled.div`
 
 const Breadcrumb = styled.nav`
   width: 100%;
-  padding: 84px 0 28px;
+  padding: var(--fast-top) 0 28px;
   font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.4;
   color: var(--color-muted);
 
   @media (max-width: 768px) {
-    padding: 24px 0 18px;
+    padding-bottom: 18px;
     font-size: 12px;
   }
 
@@ -197,13 +198,12 @@ const CoverImage = styled(motion.div)`
   width: 100%;
   height: 500px;
   position: relative;
-  border-radius: 18px;
+  border-radius: var(--radius-imagem);
   overflow: hidden;
   margin-bottom: 56px;
 
   @media (max-width: 768px) {
     height: 240px;
-    border-radius: 12px;
     margin-bottom: 36px;
   }
 
@@ -357,7 +357,7 @@ const ContentImage = styled.figure`
   width: 100%;
   margin: 12px 0;
   position: relative;
-  border-radius: 14px;
+  border-radius: var(--radius-imagem);
   overflow: hidden;
 
   & img {
@@ -933,7 +933,7 @@ const RelatedCard = styled.article`
   display: flex;
   flex-direction: column;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--color-bg);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1313,7 +1313,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
         <Text as="h1" className="article-hero__title">
           {post.title}
         </Text>
-        <Text as="p" className="article-hero__excerpt">
+        <Text as="p" className="article-hero__excerpt fast-lead">
           {post.excerpt}
         </Text>
         <div className="article-hero__meta">
@@ -1428,6 +1428,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
               onClick={() => openContactConversionPopup({ buttonId: "blog_lateral_especialista", section: "blog_artigo_lateral", label: "Fale com um especialista" })}
             >
               {t("Fale com um especialista")}
+              <WhatsAppIcon className="fast-contact-icon" />
             </button>
           </div>
           {relatedPosts.length > 0 && (
@@ -1542,7 +1543,7 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
         <RelatedSection {...sectionMotion}>
           <div className="bg" aria-hidden="true" />
           <div className="related__header">
-            <Text as="h2" className="related__title">
+            <Text as="h2" className="related__title fast-section-title">
               {t("Artigos Relacionados")}
             </Text>
             <div className="related__controls">

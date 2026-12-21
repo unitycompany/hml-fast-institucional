@@ -3,7 +3,6 @@ import Button from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
-import { SealCheckIcon } from "@phosphor-icons/react/dist/ssr";
 import PublicImage from "@/components/ui/PublicImage";
 import { brandAsset } from "@/utils/publicAssets";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
@@ -36,11 +35,91 @@ const Container = styled(motion.section)`
   gap: 48px;
   padding: 48px 0;
 
+  /* Celular: rótulo, título e texto → logos das marcas → botão "Entrar em contato".
+     A coluna de texto "se desfaz" (display: contents) para os logos entrarem no lugar
+     da lista de segmentos, que some no celular. */
   @media (max-width: 768px) {
-    flex-direction: column-reverse;
-    padding: 0;
-    padding-bottom: 48px;
-    gap: 32px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 48px 0;
+    gap: 16px;
+
+    /* classes repetidas: vencem as regras das colunas, que vêm depois neste arquivo */
+    & .texts.texts { display: contents; }
+    & .texts.texts > * { order: 1; }
+    & .texts__list.texts__list { display: none; }
+    & .companies.companies { order: 2; margin-top: 16px; }
+    & .texts.texts > .texts__acao { order: 3; align-self: center; margin-top: 36px; }
+    /* nada da seção pode alargar a página para os lados */
+    overflow-x: clip;
+
+    /* marcas: a grade sai e entra a faixa automática, sem bordas.
+       A grade continua no HTML (para leitores de tela), só escondida visualmente. */
+    & .companies__list.companies__list {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    & .companies__faixa.companies__faixa {
+      display: block;
+      /* faixa dentro das margens do site (não passa da tela: nada de a página "balançar" para
+         os lados no celular); as pontas somem num degradê */
+      width: 100%;
+      flex: none;
+      overflow: hidden;
+      padding: 8px 0;
+      position: relative;
+    }
+  }
+
+  & .companies__faixa {
+    display: none;
+
+    /* degradê branco fixo nas pontas (por cima da faixa, não pinta a cada quadro) */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 40px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    &::before { left: 0; background: linear-gradient(to right, var(--color-bg, #fff), rgba(255, 255, 255, 0)); }
+    &::after { right: 0; background: linear-gradient(to left, var(--color-bg, #fff), rgba(255, 255, 255, 0)); }
+  }
+
+  /* Faixa lisa, sem tranco: cada logo numa caixa de largura fixa (a largura da faixa não muda
+     quando as imagens carregam) e a volta é exatamente metade do trilho (2 cópias iguais).
+     Animação só de transform, na placa de vídeo. */
+  & .companies__faixa-trilho {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: parceirosFaixa 22s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+
+    & > img {
+      flex: 0 0 150px;
+      width: 150px;
+      height: 54px;
+      margin-right: 40px;
+      object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes parceirosFaixa {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
   }
 
   /* ── Left column: texts ── */
@@ -144,7 +223,11 @@ const Container = styled(motion.section)`
       }
     }
 
-    /* mesma altura das pílulas de segmento */
+    /* PC: botão um pouco mais afastado do texto (no celular a ordem/espaço vem do bloco acima) */
+    &__acao {
+      margin-top: 20px;
+    }
+
     &__button {
       min-height: 40px;
       height: 40px;
@@ -324,30 +407,12 @@ export default function PartnershipsSection() {
         <Text as="p" className="texts__description">
           {t(TEXTO)}
         </Text>
-        <ul className="texts__list" aria-label={t("Nossos segmentos")}>
-          <li className="texts__list-item">
-            <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t(c.segmento1)}
-          </li>
-          <li className="texts__list-item">
-            <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t(c.segmento2)}
-          </li>
-          <li className="texts__list-item">
-            <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t(c.segmento3)}
-          </li>
-          <li className="texts__list-item">
-            <SealCheckIcon aria-hidden="true" weight="fill" />
-            {t(c.segmento4)}
-          </li>
-        </ul>
-        <motion.div {...microHover} style={{ display: "inline-flex" }}>
+        <motion.div {...microHover} className="texts__acao" style={{ display: "inline-flex" }}>
           <Button
-            className="texts__button btn-contato"
+            className="texts__button"
             type="button"
             id="contact-us-button"
-            variant="solid"
+            variant="contact"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {
               openContactConversionPopup({ buttonId: "home_parcerias_contato", page: "/", section: "parcerias", label: "Entrar em contato" });
@@ -359,6 +424,7 @@ export default function PartnershipsSection() {
       </article>
 
       <aside className="companies" aria-labelledby="partnerships-title">
+        {/* PC: grade de marcas. Celular: faixa de logos correndo sozinha (abaixo) */}
         <ul className="companies__list" aria-label={t("Lista de empresas parceiras")}>
           {partners.map((p) => (
             <li key={p.name} className="companies__list-item">
@@ -374,6 +440,15 @@ export default function PartnershipsSection() {
             </li>
           ))}
         </ul>
+        {/* faixa automática do celular: a lista vai duas vezes para a volta não ter emenda;
+            a segunda cópia fica escondida dos leitores de tela */}
+        <div className="companies__faixa" aria-hidden="true">
+          <div className="companies__faixa-trilho">
+            {[...partners, ...partners].map((p, i) => (
+              <PublicImage key={`${p.name}-${i}`} src={resolveLogoSrc(p.file)} alt="" loading="eager" />
+            ))}
+          </div>
+        </div>
       </aside>
     </Container>
   );

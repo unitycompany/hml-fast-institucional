@@ -8,12 +8,9 @@ const Secao = styled.section`
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 80px 24px;
+    padding: var(--fast-section-space) 0;
     color: var(--color-fg, #4A4F55);
 
-    @media (max-width: 768px) {
-        padding: 56px 16px;
-    }
 
     & h2,
     & h3 {
@@ -234,7 +231,7 @@ export default function SistemaExplicado({ rota }: { rota: string }) {
             <div className="se__intro">
                 <div>
                     <p className="se__rotulo">{t(s.rotulo[0])}</p>
-                    <h2 id={id}>{t(s.titulo[0])}</h2>
+                    <h2 className="fast-section-title" id={id}>{t(s.titulo[0])}</h2>
                 </div>
                 <div>
                     {s.paragrafos.map(([pt]) => (

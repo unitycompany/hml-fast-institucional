@@ -9,13 +9,7 @@ export const PolicyArticle = styled.article`
     color: var(--color-fg);
   }
 
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-dark);
-    font-size: clamp(26px, 2.2vw, 34px);
-    letter-spacing: -1px;
-    line-height: 1.05;
-  }
+  h1 { color: var(--color-dark); }
 
   .policy-updated {
     margin-top: 10px;
@@ -28,7 +22,7 @@ export const PolicyArticle = styled.article`
     margin-top: 14px;
     color: var(--color-muted);
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size: var(--fast-lead-size);
     line-height: 1.55;
     max-width: 78ch;
   }
@@ -37,7 +31,7 @@ export const PolicyArticle = styled.article`
     margin-top: 16px;
     padding: 12px 14px;
     border: 1px solid color-mix(in oklab, var(--color-border), transparent 30%);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-card);
     background: color-mix(in oklab, var(--color-gray-surface), transparent 35%);
     color: var(--color-fg);
     font-family: var(--font-body);

@@ -89,7 +89,7 @@ const Container = styled.dialog`
         max-width: 420px;
         min-height: min(420px, calc(100vh - 160px));
         padding: 24px;
-        border-radius: 32px;
+        border-radius: var(--radius-imagem);
         background-color: var(--color-bg);
         border: 6px solid var(--color-gray-surface);
 

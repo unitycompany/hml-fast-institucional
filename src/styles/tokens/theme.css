@@ -22,6 +22,18 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+  /* Padrões da Fast. A moldura do cartão e a foto isolada têm escalas distintas. */
+  --radius-imagem: 20px;
+  --radius-card: 16px;
+  --radius-field: var(--radius-md);
+  --control-height: 46px;
+  --color-accent: #A91918;
+  --color-action: #7D1715;
+  --color-contact: #128C3E;
+  --color-contact-hover: #0E7A34;
+  --color-shop: #D21217;
+  --color-article: #1A0DAB;
+  --color-highlight-title: #0B0B0B;
   --radius-all: 999px;
 
   --space-1: 4px;

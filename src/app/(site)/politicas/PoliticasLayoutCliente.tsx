@@ -14,7 +14,7 @@ import { POLITICAS_ES } from "./es";
 
 const PolicyLayoutContainer = styled.div`
   width: 100%;
-  padding: 96px 0;
+  padding: var(--fast-top) 0 var(--fast-section-space);
   position: relative;
   display: grid;
   grid-template-columns: minmax(220px, 250px) 1fr;
@@ -24,7 +24,6 @@ const PolicyLayoutContainer = styled.div`
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
     row-gap: 24px;
-    padding: 24px 0 80px;
   }
 
   & .policy__sidebar-rail {
