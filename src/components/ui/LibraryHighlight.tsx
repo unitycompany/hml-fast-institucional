@@ -372,9 +372,32 @@ const Section = styled.section`
             grid-template-columns: minmax(0, 1fr);
         }
 
+        /* card mais compacto no celular: capa mais baixa, textos menores, resumo em 2 linhas */
+        & .library-capa { aspect-ratio: 2 / 1; }
+
         /* respiro lateral para as setas do carrossel não encostarem no texto */
         & .library-corpo {
-            padding: 20px 30px 22px;
+            gap: 8px;
+            padding: 16px 30px 18px;
+        }
+
+        & .library-article-title {
+            font-size: 17px;
+            line-height: 1.3;
+        }
+
+        & .library-excerpt {
+            font-size: 13px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        & .library-ler {
+            height: 42px;
+            margin-top: 6px;
         }
     }
 

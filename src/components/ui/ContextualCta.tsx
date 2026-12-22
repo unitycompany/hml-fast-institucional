@@ -1,5 +1,4 @@
 "use client";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
@@ -377,7 +376,6 @@ export default function ContextualCta({
                 }}
               >
                 {label}
-                <WhatsAppIcon className="fast-contact-icon" />
               </button>
             );
           }

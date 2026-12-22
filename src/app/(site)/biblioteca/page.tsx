@@ -1,5 +1,4 @@
 "use client";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 /* Biblioteca Fast — central técnica montada a partir dos artigos do blog:
    guias por tema, normas ABNT, referências do setor e perguntas frequentes.
@@ -889,7 +888,6 @@ export default function BibliotecaPage() {
                         onClick={() => trackCta("biblioteca_contato", contato, "biblioteca", "Falar com a equipe")}
                     >
                         {t("Falar com a equipe")}
-                        <WhatsAppIcon className="fast-contact-icon" />
                     </Link>
                 </div>
             </aside>

@@ -72,6 +72,16 @@ const AnalyticsTracker = dynamic(
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // menu continua na tela por um instante depois de fechar, para a animação de saída
+  const [menuNaTela, setMenuNaTela] = useState(false);
+  useEffect(() => {
+    if (isSidebarOpen) {
+      setMenuNaTela(true);
+      return;
+    }
+    const id = setTimeout(() => setMenuNaTela(false), 220);
+    return () => clearTimeout(id);
+  }, [isSidebarOpen]);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -272,10 +282,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <Header onMenuClick={handleMenuClick} isSidebarOpen={isSidebarOpen} />
       </div>
 
-      {isSidebarOpen ? (
+      {isSidebarOpen || menuNaTela ? (
         <>
           {/* Overlay branco que cobre o conteúdo atrás da sidebar */}
           <div
+            className="menu-lateral-fundo"
+            data-estado={isSidebarOpen ? "aberto" : "fechando"}
             onClick={closeSidebar}
             aria-hidden="true"
             style={{
@@ -286,7 +298,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
             }}
           />
           <nav 
-            className="container" 
+            className="container menu-lateral" 
+            data-estado={isSidebarOpen ? "aberto" : "fechando"}
             ref={sidebarRef}
             aria-label={t("Menu principal")}
           >

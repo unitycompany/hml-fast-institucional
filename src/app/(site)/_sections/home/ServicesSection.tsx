@@ -12,6 +12,7 @@ import "swiper/css";
 import { ArrowArcRightIcon, ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
+import Text from "@/components/ui/Text";
 
 const ServicesSectionContainer = styled(motion.section)`
   padding: 48px 0;
@@ -21,6 +22,28 @@ const ServicesSectionContainer = styled(motion.section)`
 
   @media (max-width: 768px) {
     padding: 24px 0;
+  }
+
+  /* cabeçalho no mesmo padrão das outras seções (rótulo vermelho + título) */
+  & .servicos__cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  & .servicos__titulo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    color: var(--color-dark);
+
+    @media (max-width: 768px) {
+      font-size: 24px;
+    }
   }
 
   & .bg {
@@ -98,6 +121,10 @@ export default function ServicesSection() {
 
   return <ServicesSectionContainer aria-label={t("Nossos serviços")} {...sectionMotion}>
     <div className="bg" aria-hidden="true"></div>
+    <div className="servicos__cabecalho">
+      <Text as="span" className="rotulo">{t("Nossas soluções")}</Text>
+      <Text as="h2" className="servicos__titulo">{t("Sistemas construtivos a seco para a sua obra")}</Text>
+    </div>
     <Carousel role="region" aria-label={t("Carrossel de serviços")}>
       <div className="controls" aria-label={t("Controles do carrossel")}>
         <div 

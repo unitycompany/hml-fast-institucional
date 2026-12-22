@@ -13,6 +13,7 @@ import { getAttribution } from "@/utils/attribution";
 import { trackCta } from "@/utils/cta";
 import { useFormTracker } from "@/components/analytics/useFormTracker";
 import { useIdioma } from "@/i18n/useIdioma";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const OPEN_EVENT = "contact-popup:open";
 
@@ -631,6 +632,7 @@ export default function ContactConversionFormPopup() {
                                     }}
                                 >
                                     {t("Ir para o WhatsApp")}
+                                    <WhatsAppIcon className="fast-contact-icon" />
                                 </Button>
                             </div>
                         </motion.div>

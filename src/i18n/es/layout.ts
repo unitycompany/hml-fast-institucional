@@ -233,6 +233,15 @@ export const LAYOUT_ES: Record<string, string> = {
   "Falar com especialista": "Hablar con un especialista",
   "Encontrar uma loja": "Encontrar una tienda",
   "Agora não": "Ahora no",
+  "Ficou com": "¿Te quedó",
+  "alguma dúvida?": "alguna duda?",
+  "Veja as respostas ou converse com um especialista Fast.": "Mira las respuestas o habla con un especialista Fast.",
+  "Quais materiais a Fast oferece?": "¿Qué materiales ofrece Fast?",
+  "Materiais para construção a seco: drywall, steel frame, forros acústicos e acústica (lãs de vidro, de rocha e de PET), com perfis, chapas e complementos.": "Materiales para construcción en seco: drywall, steel frame, cielorrasos acústicos y acústica (lanas de vidrio, de roca y de PET), con perfiles, placas y complementos.",
+  "Como escolher os materiais?": "¿Cómo elegir los materiales?",
+  "Um especialista Fast indica os materiais certos para o seu projeto. Clique em \"Falar com especialista\" e conte sobre a sua obra.": "Un especialista Fast te indica los materiales correctos para tu proyecto. Haz clic en \"Hablar con un especialista\" y cuéntanos sobre tu obra.",
+  "Onde fica a loja mais próxima?": "¿Dónde está la tienda más cercana?",
+  "Em \"Encontrar uma loja\" você vê as lojas Fast perto de você, com endereço e contato.": "En \"Encontrar una tienda\" ves las tiendas Fast cerca de ti, con dirección y contacto.",
   "Parede de drywall em ambiente interno": "Pared de drywall en un ambiente interior",
 
   // Campos e imagem ampliada

@@ -1,12 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
-import { CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { MapPinIcon, PlusIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import styled from "@emotion/styled";
 import { AnimatePresence, motion } from "framer-motion";
 import { openContactConversionPopup } from "./ContactConversionFormPopup";
 import { useIdioma } from "@/i18n/useIdioma";
 import { trackCta } from "@/utils/cta";
+import { publicAsset } from "@/utils/publicAssets";
 
 const SESSION_KEY = "exit-intent-shown";
 const FORM_OPENED_KEY = "form-opened";
@@ -54,7 +56,16 @@ const Card = styled(motion.div)`
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(20, 23, 26, 0) 55%, rgba(20, 23, 26, 0.55) 100%);
+            background: linear-gradient(180deg, rgba(20, 23, 26, 0) 50%, rgba(20, 23, 26, 0.8) 100%);
+        }
+
+        & .exit__logo {
+            position: absolute;
+            left: 22px;
+            bottom: 20px;
+            z-index: 1;
+            width: 150px;
+            height: auto;
         }
 
         @media (max-width: 720px) {
@@ -106,12 +117,7 @@ const Card = styled(motion.div)`
         text-transform: uppercase;
         color: var(--btn-grafite, #2E3338);
 
-        &::before {
-            content: "";
-            width: 24px;
-            height: 3px;
-            background: var(--color-brand, #C71920);
-        }
+        & img { width: 22px; height: 22px; flex: none; }
     }
 
     & .exit__title {
@@ -123,8 +129,11 @@ const Card = styled(motion.div)`
         color: var(--color-dark);
         padding-right: 28px;
 
+        /* segunda linha em preto forte (vermelho só no símbolo da Fast) */
+        & .exit__title-destaque { display: block; color: #0B0B0B; }
+
         @media (max-width: 720px) {
-            font-size: 22px;
+            font-size: 24px;
         }
     }
 
@@ -135,39 +144,62 @@ const Card = styled(motion.div)`
         color: var(--color-muted);
     }
 
-    & .exit__lista {
+    /* dúvidas frequentes: perguntas que abrem a resposta */
+    & .exit__faq {
         list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin: 2px 0 6px;
+        margin: 0;
         padding: 0;
+        border-top: 1px solid #E3E5E8;
 
-        & li {
+        & li { border-bottom: 1px solid #E3E5E8; }
+
+        & button {
+            width: 100%;
             display: flex;
-            align-items: flex-start;
-            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 2px;
+            background: none;
+            border: none;
+            cursor: pointer;
             font-family: var(--font-body);
             font-size: 14px;
-            line-height: 1.4;
+            font-weight: 500;
+            line-height: 1.35;
             color: var(--color-dark);
+            text-align: left;
+
+            & svg {
+                flex: none;
+                width: 16px;
+                height: 16px;
+                color: var(--btn-grafite, #2E3338);
+                transition: transform 0.18s ease-out;
+            }
+
+            &[aria-expanded="true"] svg { transform: rotate(45deg); }
+            &:hover { text-decoration: underline; text-underline-offset: 3px; }
+            &:focus-visible { outline: 2px solid #191A1A; outline-offset: 2px; }
         }
 
-        & svg {
-            flex-shrink: 0;
-            width: 16px;
-            height: 16px;
-            margin-top: 1px;
-            color: var(--btn-grafite, #2E3338);
+        & p {
+            margin: 0 0 14px;
+            padding-right: 24px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--color-muted);
         }
     }
 
     & .exit__buttons {
         display: flex;
+        flex-direction: column;
         gap: 10px;
-        flex-wrap: wrap;
 
-        & > * { flex: 1 1 180px; justify-content: center; }
+        & > * { width: 100%; justify-content: center; gap: 10px; }
+        & svg { width: 18px; height: 18px; flex: none; }
     }
 
     & .exit__dismiss {
@@ -184,12 +216,29 @@ const Card = styled(motion.div)`
     }
 `;
 
+/* Respostas só com o que o site já publica (soluções e lojas). */
+const DUVIDAS = [
+    {
+        pergunta: "Quais materiais a Fast oferece?",
+        resposta: "Materiais para construção a seco: drywall, steel frame, forros acústicos e acústica (lãs de vidro, de rocha e de PET), com perfis, chapas e complementos.",
+    },
+    {
+        pergunta: "Como escolher os materiais?",
+        resposta: "Um especialista Fast indica os materiais certos para o seu projeto. Clique em \"Falar com especialista\" e conte sobre a sua obra.",
+    },
+    {
+        pergunta: "Onde fica a loja mais próxima?",
+        resposta: "Em \"Encontrar uma loja\" você vê as lojas Fast perto de você, com endereço e contato.",
+    },
+];
+
 const EXIT_TITLE = "Ei, volte! 👋 — Fast Sistemas Construtivos";
 const IMAGEM = "/others/cenario-com-uso-de-drywall-fast-sistemas-construtivos.webp";
 
 export default function ExitIntentPopup() {
     const { t, rota } = useIdioma();
     const [visible, setVisible] = useState(false);
+    const [aberta, setAberta] = useState<number | null>(null);
     const hasTriggered = useRef(false);
     const originalTitle = useRef<string>("");
     const cardRef = useRef<HTMLDivElement>(null);
@@ -290,34 +339,57 @@ export default function ExitIntentPopup() {
                             style={{ backgroundImage: `url(${IMAGEM})` }}
                             role="img"
                             aria-label={t("Parede de drywall em ambiente interno")}
-                        />
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img className="exit__logo" src={publicAsset("logo-fast-sistemas-construtivos-2026-white.webp")} alt="" aria-hidden="true" />
+                        </div>
 
                         <div className="exit__conteudo">
                             <button type="button" className="exit__close" aria-label={t("Fechar")} onClick={close}>
                                 <XIcon />
                             </button>
 
-                            <span className="exit__selo">{t("Antes de sair")}</span>
+                            <span className="exit__selo">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={publicAsset("icon-fast-sistemas-construtivos.svg")} alt="" aria-hidden="true" />
+                                {t("Antes de sair")}
+                            </span>
 
                             <h2 id="exit-intent-titulo" className="exit__title">
-                                {t("Vai construir ou reformar? Fale com um especialista Fast.")}
+                                {t("Ficou com")}{" "}
+                                <span className="exit__title-destaque">{t("alguma dúvida?")}</span>
                             </h2>
 
                             <p id="exit-intent-texto" className="exit__description">
-                                {t("Tire suas dúvidas sobre drywall, steel frame, forros e acústica e receba orientação para escolher a solução certa para a sua obra.")}
+                                {t("Veja as respostas ou converse com um especialista Fast.")}
                             </p>
 
-                            <ul className="exit__lista">
-                                <li><CheckIcon weight="bold" aria-hidden="true" />{t("Atendimento com especialista em construção a seco")}</li>
-                                <li><CheckIcon weight="bold" aria-hidden="true" />{t("Indicação dos materiais certos para o seu projeto")}</li>
-                                <li><CheckIcon weight="bold" aria-hidden="true" />{t("Lojas Fast perto de você")}</li>
+                            <ul className="exit__faq">
+                                {DUVIDAS.map((d, i) => (
+                                    <li key={d.pergunta}>
+                                        <button
+                                            type="button"
+                                            aria-expanded={aberta === i}
+                                            aria-controls={`exit-duvida-${i}`}
+                                            onClick={() => setAberta(aberta === i ? null : i)}
+                                        >
+                                            {t(d.pergunta)}
+                                            <PlusIcon weight="bold" aria-hidden="true" />
+                                        </button>
+                                        {aberta === i ? (
+                                            <p id={`exit-duvida-${i}`}>{t(d.resposta)}</p>
+                                        ) : null}
+                                    </li>
+                                ))}
                             </ul>
 
                             <div className="exit__buttons">
                                 <Button variant="contact" onClick={handleContact}>
                                     {t("Falar com especialista")}
+                                    <WhatsAppIcon className="fast-contact-icon" />
                                 </Button>
                                 <Button variant="outline" onClick={handleLojas}>
+                                    <MapPinIcon weight="bold" aria-hidden="true" />
                                     {t("Encontrar uma loja")}
                                 </Button>
                             </div>

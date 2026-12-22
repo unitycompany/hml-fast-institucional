@@ -19,17 +19,16 @@ import {
     FactoryIcon,
     HandshakeIcon,
     HardHatIcon,
-    HeartIcon,
     HouseLineIcon,
     ImagesIcon,
     MegaphoneIcon,
     PackageIcon,
-    ShoppingCartIcon,
     StorefrontIcon,
     TruckIcon,
     UsersThreeIcon,
     WindowsLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
+import { LogoFastHomes, LogoGrupoFast, LogoMaxSteel, LogoSteelConecta } from "@/components/icons/LogosEmpresas";
 
 /* Links externos do Grupo Fast. PREENCHER os vazios (ficam ocultos até lá). */
 export const LINKS_GRUPO = {
@@ -82,11 +81,11 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
             texto: "O maior ecossistema de construção a seco do Brasil: lojas, fábrica, distribuição, franquias e projetos.",
         },
         itens: [
-            { id: "grupo_cultura", label: "Nossa Cultura", descricao: "O que nos move e como trabalhamos", href: "/sobre", icon: HeartIcon, colorKey: "#DC2626" },
-            { id: "grupo_fast_sistemas", label: "Fast Sistemas Construtivos", descricao: "Loja de materiais de construção a seco", href: "/fast-sistemas-construtivos", icon: StorefrontIcon, colorKey: "#B91C1C" },
-            { id: "grupo_franquias", label: "Franquias Fast", descricao: "Fast Loja e Steel Conecta", href: MODELOS_FRANQUIA, icon: HandshakeIcon, colorKey: "#0F766E" },
-            { id: "grupo_max_steel", label: "Max Steel", descricao: "Fábrica de perfis para drywall e steel frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
-            { id: "grupo_fast_homes_build", label: "Fast Homes & Build", descricao: "Casas, chalés e obras corporativas", href: "/fast-homes-build", icon: HouseLineIcon, colorKey: "#15803D" },
+            { id: "grupo_cultura", label: "Nossa Cultura", descricao: "O que nos move e como trabalhamos", href: "/sobre", icon: LogoGrupoFast, colorKey: "#DC2626" },
+            { id: "grupo_fast_sistemas", label: "Fast Sistemas Construtivos", descricao: "Loja de materiais de construção a seco", href: "/fast-sistemas-construtivos", icon: LogoGrupoFast, colorKey: "#B91C1C" },
+            { id: "grupo_franquias", label: "Franquias Fast", descricao: "Fast Loja e Steel Conecta", href: MODELOS_FRANQUIA, icon: LogoGrupoFast, colorKey: "#0F766E" },
+            { id: "grupo_max_steel", label: "Max Steel", descricao: "Fábrica de perfis para drywall e steel frame", href: "/max-steel", icon: LogoMaxSteel, colorKey: "#1D4ED8" },
+            { id: "grupo_fast_homes_build", label: "Fast Homes & Build", descricao: "Casas, chalés e obras corporativas", href: "/fast-homes-build", icon: LogoFastHomes, colorKey: "#15803D" },
         ],
     },
     {
@@ -97,11 +96,11 @@ export const MENU_PRINCIPAL: MenuEntrada[] = [
             texto: "Do parafuso à casa completa: escolha como quer comprar ou construir.",
         },
         itens: [
-            { id: "sol_varejo", label: "Fast Varejo", descricao: "Drywall, Steel Frame, forros e acabamentos", href: "/fast-sistemas-construtivos", icon: ShoppingCartIcon, colorKey: "#DC2626" },
-            { id: "sol_atacado", label: "Fast Atacado", descricao: "Para lojistas e construtoras", href: "/atacado", icon: PackageIcon, colorKey: "#EA580C" },
-            { id: "sol_fabrica", label: "Fábrica Max Steel", descricao: "Perfis para Drywall e Steel Frame", href: "/max-steel", icon: FactoryIcon, colorKey: "#1D4ED8" },
-            { id: "sol_projetos", label: "Projetos prontos e personalizados", descricao: "Modelos de casas e chalés ou projetos sob medida", href: "/fast-homes-build", icon: HouseLineIcon, colorKey: "#15803D" },
-            { id: "sol_mao_de_obra", label: "Mão de Obra Qualificada", descricao: "Execução de obras com a rede Steel Conecta", href: "/steel-conecta", icon: HardHatIcon, colorKey: "#CA8A04" },
+            { id: "sol_varejo", label: "Fast Varejo", descricao: "Drywall, Steel Frame, forros e acabamentos", href: "/fast-sistemas-construtivos", icon: LogoGrupoFast, colorKey: "#DC2626" },
+            { id: "sol_atacado", label: "Fast Atacado", descricao: "Para lojistas e construtoras", href: "/atacado", icon: LogoGrupoFast, colorKey: "#EA580C" },
+            { id: "sol_fabrica", label: "Fábrica Max Steel", descricao: "Perfis para Drywall e Steel Frame", href: "/max-steel", icon: LogoMaxSteel, colorKey: "#1D4ED8" },
+            { id: "sol_projetos", label: "Projetos prontos e personalizados", descricao: "Modelos de casas e chalés ou projetos sob medida", href: "/fast-homes-build", icon: LogoFastHomes, colorKey: "#15803D" },
+            { id: "sol_mao_de_obra", label: "Mão de Obra Qualificada", descricao: "Execução de obras com a rede Steel Conecta", href: "/steel-conecta", icon: LogoSteelConecta, colorKey: "#CA8A04" },
         ],
     },
     { id: "cases", label: "Cases", href: "" /* TODO: criar a página /cases */ },

@@ -143,6 +143,8 @@ export const SECOES_ES: Record<string, string> = {
 
   // Home: serviços
   "Nossos serviços": "Nuestros servicios",
+  "Nossas soluções": "Nuestras soluciones",
+  "Sistemas construtivos a seco para a sua obra": "Sistemas constructivos en seco para tu obra",
   "Carrossel de serviços": "Carrusel de servicios",
   "Serviço anterior": "Servicio anterior",
   "Próximo serviço": "Servicio siguiente",

@@ -231,6 +231,15 @@ const Nav = styled.nav`
             transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
+        /* símbolo real da empresa no lugar do ícone */
+        & > .logo-empresa {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            margin-top: 0;
+            object-fit: contain;
+        }
+
         & .nav__sublink-titulo {
             display: block;
             font-family: var(--font-body);

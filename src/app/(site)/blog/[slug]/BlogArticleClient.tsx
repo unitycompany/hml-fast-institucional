@@ -1,5 +1,4 @@
 "use client";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import ContextualCta from "@/components/ui/ContextualCta";
 import { trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
@@ -1428,7 +1427,6 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
               onClick={() => openContactConversionPopup({ buttonId: "blog_lateral_especialista", section: "blog_artigo_lateral", label: "Fale com um especialista" })}
             >
               {t("Fale com um especialista")}
-              <WhatsAppIcon className="fast-contact-icon" />
             </button>
           </div>
           {relatedPosts.length > 0 && (

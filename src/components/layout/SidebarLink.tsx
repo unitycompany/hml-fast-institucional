@@ -79,6 +79,19 @@ const IconWrapper = styled(motion.div)`
         }
     }
 
+    /* símbolo real da empresa no lugar do ícone (mesmo tamanho do ícone) */
+    & > .logo-empresa {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+
+        @media (max-width: 768px) {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
     /* Logos dos canais de contato: bloco quadrado neutro, todos do mesmo tamanho */
     &.icone--bloco {
         flex-shrink: 0;

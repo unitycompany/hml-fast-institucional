@@ -53,25 +53,19 @@ const Container = styled(motion.section)`
     /* nada da seção pode alargar a página para os lados */
     overflow-x: clip;
 
-    /* marcas: a grade sai e entra a faixa automática, sem bordas.
-       A grade continua no HTML (para leitores de tela), só escondida visualmente. */
+    /* marcas no celular: grade de 3 colunas com cartões (a faixa automática não é usada) */
     & .companies__list.companies__list {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
-    & .companies__faixa.companies__faixa {
-      display: block;
-      /* faixa dentro das margens do site (não passa da tela: nada de a página "balançar" para
-         os lados no celular); as pontas somem num degradê */
-      width: 100%;
-      flex: none;
-      overflow: hidden;
-      padding: 8px 0;
-      position: relative;
+    & .companies__list-item.companies__list-item {
+      min-height: 84px;
+      border-radius: 4px;
+    }
+    & .companies__list-logo.companies__list-logo > img {
+      width: 84%;
+      height: 34px;
     }
   }
 

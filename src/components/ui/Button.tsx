@@ -1,7 +1,6 @@
 import React from "react";
 import styled from "@emotion/styled";
 import Link from "next/link";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 type ButtonVariant = "solid" | "outline" | "contact";
 
@@ -10,11 +9,10 @@ function buttonClasses(variant: ButtonVariant, className?: string) {
     return [style, className].filter(Boolean).join(" ");
 }
 
-function ButtonContent({ variant, children }: React.PropsWithChildren<{ variant: ButtonVariant }>) {
-    return <>
-        {children}
-        {variant === "contact" && <WhatsAppIcon className="fast-contact-icon" />}
-    </>;
+// Botões verdes de contato ficam só com o texto (sem o símbolo do WhatsApp).
+// Onde o botão abre o WhatsApp de fato, o ícone vai junto do texto, no próprio componente.
+function ButtonContent({ children }: React.PropsWithChildren<{ variant: ButtonVariant }>) {
+    return <>{children}</>;
 }
 
 const ButtonContainer = styled.button`
