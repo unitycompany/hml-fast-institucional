@@ -18,7 +18,6 @@ function HeroFallback() {
       className="hero-fallback"
       style={{
         width: "100%",
-        borderRadius: "var(--radius-imagem)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -36,7 +35,7 @@ function HeroFallback() {
 
 const Container = styled.div`
     width: 100%;
-    /* 72px do cabeçalho fixo + 16px de respiro acima do banner */
+    /* 72px do cabeçalho fixo + 16px (o banner, .hero-ponta, sobe esses 16px e encosta no cabeçalho) */
     margin-top: var(--fast-top);
 `
 
@@ -80,11 +79,23 @@ export default function Home() {
       <style>{`
         .hero-fallback { aspect-ratio: 2000 / 667; height: auto; }
 
+        /* banner principal de ponta a ponta da tela (sai da margem do container; a sobra lateral da
+           barra de rolagem é cortada pelo overflow-x: clip do html/body), sem cantos arredondados */
+        .hero-ponta { width: 100vw !important; margin-inline: calc(50% - 50vw); margin-top: -16px; }
+
+        /* Banner montado: o "carregando" que fica por baixo dele some e para de animar. O brilho anima a
+           posição do fundo (repinta a área inteira a cada quadro) e travava a rolagem mesmo escondido. */
+        .hero-ponta:has(.swiper-initialized) .hero-fallback__skeleton {
+          animation: none;
+          visibility: hidden;
+        }
+        .hero-ponta:has(.swiper-initialized) .hero-fallback__spinner { animation: none; }
+
         .hero-fallback__skeleton {
           width: 100%;
           height: 100%;
-          border-radius: 20px;
-          border: 1px solid var(--color-border);
+          border-radius: 0;
+          border: 0;
           background: linear-gradient(
             90deg,
             var(--color-gray-surface) 0%,
@@ -132,7 +143,7 @@ export default function Home() {
         }
       `}</style>
       {/* Static hero image in SSR HTML for instant LCP, replaced by Swiper after hydration */}
-      <div className="hero-fallback" style={{ position: "relative", width: "100%" }}>
+      <div className="hero-fallback hero-ponta" style={{ position: "relative" }}>
         <HeroFallback />
         <div style={{ position: "absolute", inset: 0, zIndex: 1 }}>
           <HeroSection />
@@ -144,8 +155,8 @@ export default function Home() {
       <RoutesSection />
 
       {/* Seções abaixo do fold: só montam ao se aproximarem do viewport.
-          Ordem conta uma história: quem é a Fast → o grupo por trás → o que faz → com quais marcas →
-          onde comprar → quem confia → chamada final → conteúdo. */}
+          Ordem conta uma história: quem é a Fast → o grupo por trás → o que faz → chamada da loja →
+          com quais marcas → quem confia → conteúdo. */}
 
       {/* 1. Quem é a Fast (história e números) */}
       <LazySection minHeight="500px">
@@ -162,12 +173,17 @@ export default function Home() {
         <ServicesSection />
       </LazySection>
 
-      {/* 4. Com quais marcas */}
+      {/* 4. Chamada da loja no meio da página, logo depois dos produtos (CTA nunca no fim) */}
+      <LazySection minHeight="400px">
+        <ProductSalesCtaSection />
+      </LazySection>
+
+      {/* 5. Com quais marcas */}
       <LazySection minHeight="300px">
         <LazyPartnershipsSection />
       </LazySection>
 
-      {/* 5. Onde comprar (slot mantido para não quebrar os relatórios do GTM) */}
+      {/* Faixa vermelha da loja (onde comprar), no mesmo lugar de antes; slot mantido para os relatórios do GTM */}
       <ContextualCta kind="shop" slot="after-routes" />
 
       {/* 6. Quem já confia */}
@@ -175,12 +191,7 @@ export default function Home() {
         <ClientsSection />
       </LazySection>
 
-      {/* 7. Chamada final */}
-      <LazySection minHeight="400px">
-        <ProductSalesCtaSection />
-      </LazySection>
-
-      {/* 8. Conteúdo */}
+      {/* 7. Conteúdo (blog fecha a página) */}
       <LibraryHighlight />
     </Container>
   );

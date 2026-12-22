@@ -8,9 +8,12 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { SOBRE_ES } from "../es";
 
 const HeroContainer = styled.section`
-    width: 100%;
-    margin-top: var(--fast-top);
-    padding: 80px clamp(24px, 4vw, 64px) 48px;
+    /* Banner de ponta a ponta da tela, colado no cabeçalho e sem cantos (como o da Home).
+       O texto começa na margem do site (mesma linha das outras seções): recuo = sobra lateral (100vw - 100%) / 2. */
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    margin-top: calc(var(--fast-top) - 16px);
+    padding: 80px calc((100vw - 100%) / 2 + clamp(24px, 4vw, 64px)) 48px calc((100vw - 100%) / 2);
     isolation: isolate;
     min-height: 640px;
     display: flex;
@@ -19,7 +22,7 @@ const HeroContainer = styled.section`
     position: relative;
 
     @media (max-width: 768px) {
-        padding: 32px 16px;
+        padding: 32px calc((100vw - 100%) / 2 + 16px);
         justify-content: flex-end;
         align-items: flex-end;
         min-height: 80vh;
@@ -37,7 +40,6 @@ const HeroContainer = styled.section`
         background-position: center;
         background-repeat: no-repeat;
         z-index: -1;
-        border-radius: var(--radius-imagem);
 
         @media (max-width: 768px) {
             background-image: url('/others/convencao-da-fast-sistemas-construtivos-vertical.webp');
@@ -52,7 +54,6 @@ const HeroContainer = styled.section`
         width: 100%;
         height: 100%;
         background: linear-gradient(200deg, rgba(0, 0, 0, 0.00) 30%, #000 80%);
-        border-radius: var(--radius-imagem);
         z-index: 0;
 
         @media (max-width: 768px) {

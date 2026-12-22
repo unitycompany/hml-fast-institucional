@@ -9,6 +9,7 @@ import { useState, type FormEvent } from "react";
 import { getAttribution, getAttributionContext } from "@/utils/attribution";
 import { useIdioma } from "@/i18n/useIdioma";
 import { trackLead } from "@/utils/cta";
+import { dadosDoNavegador, deviceInfo } from "@/utils/webhook";
 import { FRANQUIA_ES } from "../es";
 
 const WEBHOOK_FRANQUIA = "https://n8n.unitycompany.com.br/webhook/formularios-franquia";
@@ -181,6 +182,12 @@ export default function FormularioFranquia({
       variante,
       publico,
       origem_site: "institucional",
+      // mesmos dados extras dos outros formulários: cookies de anúncio, aparelho e navegador
+      utm_id: attr.utm_id ?? "",
+      ttclid: attr.ttclid ?? "",
+      igshid: attr.igshid ?? "",
+      ...deviceInfo(),
+      ...dadosDoNavegador(),
     };
 
     try {

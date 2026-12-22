@@ -10,12 +10,25 @@ import { openLightbox } from "@/components/ui/Lightbox";
 const EcosystemSectionContainer = styled(motion.section)`
     width: 100%;
     height: auto;
-    padding: 64px 0 12px 0;
+    padding: 48px 0;
+    margin-top: 16px;
+
+    /* Faixa cinza-clara de ponta a ponta atrás do mapa (tira o excesso de branco).
+       A sombra pinta a faixa sem mudar a largura da seção; o clip-path corta em cima e embaixo. */
+    background: #F4F4F4;
+    box-shadow: 0 0 0 100vmax #F4F4F4;
+    clip-path: inset(0 -100vmax);
 
     /* No celular a imagem fica dentro das margens do site (não de ponta a ponta): aparece inteira,
        sem as bordas da arte cortadas, e um pouco menor */
     @media (max-width: 768px) {
-        padding: 32px 0;
+        padding: 28px 0;
+    }
+
+    /* temas escuro/alto contraste da acessibilidade: sem a faixa clara */
+    html:is([data-a11y-theme="dark"], [data-a11y-theme="high-contrast"]) & {
+        background: transparent;
+        box-shadow: none;
     }
 
     & .map {
@@ -37,6 +50,8 @@ const EcosystemSectionContainer = styled(motion.section)`
         height: auto;
         object-fit: contain;
         object-position: center;
+        /* o fundo branco da arte assume a cor da faixa (sem retângulo branco em volta) */
+        mix-blend-mode: multiply;
 
         @media (max-width: 768px) {
             border-radius: var(--radius-imagem, 20px);

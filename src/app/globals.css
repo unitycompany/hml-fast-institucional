@@ -1458,6 +1458,25 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 /* as setas ficam posicionadas pelo wrap (nas laterais) */
 .app-shell .carrossel-mobile__setas { display: contents; }
 
+/* Setas dos carrosséis (padrão do site, o mesmo do banner da Home): círculo branco liso, seta fina
+   (CaretLeft/CaretRight) e sombra suave. Só o visual; posição e tamanho ficam em cada carrossel.
+   Uso: classe "seta-carrossel" no botão. */
+.app-shell .seta-carrossel.seta-carrossel {
+    background-color: #fff !important;
+    color: #191A1A !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 10px rgba(25, 26, 26, 0.14) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.app-shell .seta-carrossel.seta-carrossel:hover {
+    background-color: #fff !important;
+    color: #191A1A !important;
+    box-shadow: 0 4px 14px rgba(25, 26, 26, 0.2) !important;
+}
+.app-shell .seta-carrossel.seta-carrossel:focus-visible { outline: 2px solid #191A1A; outline-offset: 2px; }
+.app-shell .seta-carrossel.seta-carrossel > svg { width: 20px; height: 20px; }
+
 /* Pontinhos do carrossel (padrão do site, só no celular): CarrosselMobile e carrosséis Swiper */
 .app-shell .carrossel-pontos { display: none; }
 @media (max-width: 768px) {

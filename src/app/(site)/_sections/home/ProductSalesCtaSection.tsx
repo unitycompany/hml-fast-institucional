@@ -37,7 +37,8 @@ const ProductSalesContainer = styled(motion.section)`
 
   & .content {
     width: 100%;
-    max-width: calc(var(--container-max) / 2);
+    /* largo o bastante para o título caber numa linha no computador */
+    max-width: min(900px, 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,8 +59,9 @@ const ProductSalesContainer = styled(motion.section)`
       letter-spacing: -1px;
       color: var(--color-on-photo);
       font-family: var(--font-display);
-      max-width: min(600px, 100%);
+      max-width: 100%;
       text-align: center;
+      text-wrap: balance;
 
       @media (max-width: 768px) {
           font-size: 28px;
@@ -77,7 +79,7 @@ const ProductSalesContainer = styled(motion.section)`
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
       font-family: var(--font-display);
       width: 80%;
-      max-width: 100%;
+      max-width: 600px;
       text-align: center;
 
       @media (max-width: 768px) {
@@ -155,7 +157,7 @@ export default function ProductSalesCtaSection() {
             variant="contact"
             aria-label={t("Entrar em contato com a Fast Sistemas Construtivos")}
             onClick={() => {
-              openContactConversionPopup({ buttonId: "home_produtos_contato", page: "/", section: "produtos-cta", label: "Entrar em contato" });
+              openContactConversionPopup({ buttonId: "home_produtos_contato", page: "/", section: "produtos-cta", label: "Entrar em contato", motivo: "Comprar produtos no varejo" });
             }}
           >
             {t(c.botao_contato)}

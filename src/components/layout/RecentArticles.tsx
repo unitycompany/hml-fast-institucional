@@ -9,7 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Text from "@/components/ui/Text";
 import { useSectionMotion } from "@/utils/motion";
 import { getPostBySlug, formatDateBR } from "@/app/(site)/blog/_data/posts";
@@ -293,20 +293,20 @@ export default function RecentArticles() {
       <CarouselWrapper>
         <div className="mobile-controls" aria-label={t("Controles do carrossel")}>
           <button
-            className="mobile-controls__btn"
+            className="mobile-controls__btn seta-carrossel"
             type="button"
             aria-label={t("Artigo anterior")}
             onClick={() => swiperRef.current?.slidePrev()}
           >
-            <ArrowLeftIcon aria-hidden="true" />
+            <CaretLeftIcon aria-hidden="true" />
           </button>
           <button
-            className="mobile-controls__btn"
+            className="mobile-controls__btn seta-carrossel"
             type="button"
             aria-label={t("Próximo artigo")}
             onClick={() => swiperRef.current?.slideNext()}
           >
-            <ArrowRightIcon aria-hidden="true" />
+            <CaretRightIcon aria-hidden="true" />
           </button>
         </div>
         <Swiper

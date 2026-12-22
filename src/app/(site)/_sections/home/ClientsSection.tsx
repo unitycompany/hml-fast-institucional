@@ -9,25 +9,33 @@ import { useConteudo } from "@/components/ConteudoCms";
 
 const ClientsContainer = styled(motion.section)`
   width: 100%;
-  padding: 48px 0;
+  /* faixa mais compacta: menos espaço em branco acima, abaixo e entre o título e os logos */
+  padding: 16px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 48px;
+  gap: 24px;
 
+  @media (max-width: 768px) {
+    padding: 8px 0;
+    gap: 18px;
+  }
+
+  /* etiqueta e título à esquerda, no mesmo alinhamento de "Parcerias" e "Blog Fast" */
   & .texts {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
+      align-self: stretch;
+      align-items: flex-start;
+      justify-content: flex-start;
+      /* etiqueta "Confiam na Fast" em cima do título, como nas outras seções */
+      gap: 10px;
       flex: 1;
-      flex-direction: row;
+      flex-direction: column;
       max-width: 100%;
 
       @media (max-width: 768px) {
-          flex-direction: column;
-          gap: 16px;
+          gap: 8px;
       }
 
       &__title {
@@ -39,7 +47,7 @@ const ClientsContainer = styled(motion.section)`
           font-family: var(--font-display);
           max-width: min(600px, 100%);
           min-width: 0;
-          text-align: center;
+          text-align: left;
 
           @media (max-width: 768px) {
               font-size: 28px;
@@ -118,6 +126,7 @@ export default function ClientsSection() {
 
   return <ClientsContainer aria-label={t("Nossos clientes")} {...sectionMotion}>
     <header className="texts">
+      <Text as="span" className="rotulo">{t("Confiam na Fast")}</Text>
       <Text as="h2" className="texts__title" id="clients-title">
         {t(conteudo.clientes.titulo)}
       </Text>

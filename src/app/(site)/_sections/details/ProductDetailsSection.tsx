@@ -9,7 +9,7 @@ import { FreeMode, Grid } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/grid";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRef, useCallback, memo } from "react";
 import type { Swiper as SwiperClass } from "swiper";
 import { motion } from "framer-motion";
@@ -515,7 +515,7 @@ export default function ProductDetailsSection({
                 transition={{ duration: 0.4, delay: 0.3 }}
             >
                 <motion.div
-                    className="controls__prev"
+                    className="controls__prev seta-carrossel"
                     role="button"
                     tabIndex={0}
                     aria-label={t("Opção anterior")}
@@ -526,10 +526,10 @@ export default function ProductDetailsSection({
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                 >
-                    <ArrowLeftIcon aria-hidden="true" />
+                    <CaretLeftIcon aria-hidden="true" />
                 </motion.div>
                 <motion.div
-                    className="controls__next"
+                    className="controls__next seta-carrossel"
                     role="button"
                     tabIndex={0}
                     aria-label={t("Próxima opção")}
@@ -540,7 +540,7 @@ export default function ProductDetailsSection({
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                 >
-                    <ArrowRightIcon aria-hidden="true" />
+                    <CaretRightIcon aria-hidden="true" />
                 </motion.div>
             </motion.div>
             <motion.aside 

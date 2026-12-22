@@ -108,7 +108,7 @@ function currentPageUrl(): string {
 
 // Informações técnicas mínimas do dispositivo (categoria, navegador e sistema).
 // Não envia o user agent completo — minimização de dados (LGPD).
-function deviceInfo(): { device_category: string; browser: string; os: string } {
+export function deviceInfo(): { device_category: string; browser: string; os: string } {
   if (typeof navigator === "undefined") return { device_category: "", browser: "", os: "" };
   const ua = navigator.userAgent;
 
@@ -132,6 +132,50 @@ function deviceInfo(): { device_category: string; browser: string; os: string } 
   else if (ua.includes("Linux")) os = "Linux";
 
   return { device_category, browser, os };
+}
+
+// Cookies das plataformas de anúncio + dados do navegador, para conversões offline
+// (Google Ads) e API de Conversões (Meta). Os cookies só existem depois do aceite de
+// cookies (o GTM só carrega com consentimento), então nada é lido sem consentimento.
+function lerCookie(nome: string): string {
+  try {
+    const par = document.cookie.split("; ").find((c) => c.startsWith(`${nome}=`));
+    return par ? decodeURIComponent(par.slice(nome.length + 1)) : "";
+  } catch {
+    return "";
+  }
+}
+
+export function dadosDoNavegador(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const attr = getAttribution();
+
+  // Meta: _fbc vem do cookie; sem ele, monta no formato oficial a partir do fbclid salvo
+  let fbc = lerCookie("_fbc");
+  if (!fbc && attr.fbclid) {
+    const quando = Date.parse(getAttributionContext().attribution_captured_at || "") || Date.now();
+    fbc = `fb.1.${quando}.${attr.fbclid}`;
+  }
+
+  // GA4: "GA1.1.123456789.1700000000" → client_id "123456789.1700000000"
+  const ga = lerCookie("_ga");
+  const gaClientId = ga ? ga.split(".").slice(-2).join(".") : "";
+
+  let fuso = "";
+  try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* sem Intl */ }
+
+  return {
+    fbp: lerCookie("_fbp"),
+    fbc,
+    ga_client_id: gaClientId,
+    gcl_aw: lerCookie("_gcl_aw"),
+    gcl_au: lerCookie("_gcl_au"),
+    user_agent: navigator.userAgent || "",
+    browser_language: navigator.language || "",
+    screen_resolution: window.screen ? `${window.screen.width}x${window.screen.height}` : "",
+    viewport_size: `${window.innerWidth}x${window.innerHeight}`,
+    timezone: fuso,
+  };
 }
 
 // ────────────────────────────────────────────────────────
@@ -189,6 +233,7 @@ export function buildFormPayload(opts: BuildPayloadOptions): WebhookFormPayload 
     // Entrada da campanha / da sessão e referenciador externo (ver utils/attribution)
     ...(typeof window !== "undefined" ? getAttributionContext() : {}),
     ...deviceInfo(),
+    ...dadosDoNavegador(),
     ...opts.extra,
   };
 }

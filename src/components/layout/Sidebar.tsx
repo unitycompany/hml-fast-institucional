@@ -140,6 +140,10 @@ interface SidebarProps {
     onNavigate?: () => void;
 }
 
+/* Menu do celular sem cores de destaque: ícones, item ativo e hover em preto/cinza
+   (as cores fortes ficam só nos logos das empresas). */
+const COR_NEUTRA = "#191A1A";
+
 export default function Sidebar({ onNavigate }: SidebarProps) {
     const isMobile = useIsMobile(768);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
@@ -161,9 +165,11 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
         return normalizedPathname === normalizedHref;
     };
 
+    // Ao virar celular, começa com "O Grupo" aberto. Depois disso o usuário pode fechar tudo
+    // (antes este efeito reabria o primeiro grupo sempre que todos ficavam fechados).
     useEffect(() => {
-        if (isMobile && expandedIndex === null) setExpandedIndex(0);
-    }, [isMobile, expandedIndex]);
+        if (isMobile) setExpandedIndex(0);
+    }, [isMobile]);
 
     return <SidebarContainer data-lenis-prevent id="main-navigation" role="navigation" aria-label={t("Menu principal")}>
         <SidebarScrollArea>
@@ -197,7 +203,7 @@ export default function Sidebar({ onNavigate }: SidebarProps) {
                             icon={sublink.icon}
                             iconeEmBloco={"iconeEmBloco" in sublink ? Boolean(sublink.iconeEmBloco) : false}
                             title={sublink.label}
-                            colorKey={sublink.colorKey}
+                            colorKey={COR_NEUTRA}
                             onClick={() => {
                                 const isExternal = /^https?:\/\/|^mailto:|^tel:/.test(sublink.href);
                                 if (!isExternal) onNavigate?.();

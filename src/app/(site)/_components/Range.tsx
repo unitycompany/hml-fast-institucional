@@ -3,7 +3,6 @@ import PublicImage from "@/components/ui/PublicImage";
 import { publicAsset } from "@/utils/publicAssets";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
-import React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useSectionMotionOnce } from "@/utils/motion";
@@ -14,7 +13,6 @@ const RangeContainer = styled(motion.section)`
   padding: 48px 0;
   position: relative;
   overflow: hidden;
-  cursor: grab;
 
   @media (max-width: 768px) {
     width: 100%;
@@ -22,22 +20,31 @@ const RangeContainer = styled(motion.section)`
     padding: 24px 0;
   }
 
-  &:active {
-    cursor: grabbing;
-  }
-
   .marquee {
     position: relative;
     z-index: 1;
     width: 100%;
     user-select: none;
-    touch-action: pan-y;
   }
 
+  /* Faixa contínua só em CSS (transform no compositor): nenhum JavaScript a cada quadro, então não
+     disputa com a rolagem. Anda exatamente a largura de um grupo e recomeça sem emenda.
+     Para quando sai da tela (classe "parada") e ao passar o mouse. */
   .track {
     display: flex;
     width: max-content;
-    will-change: transform;
+    animation: rangeAnda var(--range-dur, 40s) linear infinite;
+  }
+  .marquee:hover .track,
+  .marquee.parada .track { animation-play-state: paused; }
+
+  @keyframes rangeAnda {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(calc(-1 * var(--range-desloc, 0px)), 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
   }
 
   .track__group {
@@ -106,14 +113,10 @@ export default function Range() {
   );
 
   const marqueeRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const [groupWidth, setGroupWidth] = useState(0);
   const [groupCount, setGroupCount] = useState(3);
 
-  const offsetRef = useRef(0);
-  const isDraggingRef = useRef(false);
-  const lastPointerXRef = useRef(0);
   const baseSpeedPxPerSec = 80;
 
   useEffect(() => {
@@ -134,69 +137,18 @@ export default function Range() {
     const observer = new ResizeObserver(measure);
     observer.observe(marquee);
     observer.observe(group);
-    return () => observer.disconnect();
-  }, []);
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !groupWidth) return;
-
-    let raf = 0;
-    let lastTs = performance.now();
-    // só anima enquanto a faixa está na tela (fora dela, nenhum trabalho a cada quadro)
-    let visivel = true;
+    // fora da tela a animação para (nenhum trabalho de pintura)
     const io = new IntersectionObserver(([entry]) => {
-      const estava = visivel;
-      visivel = entry.isIntersecting;
-      if (visivel && !estava) {
-        lastTs = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
+      marquee.classList.toggle("parada", !entry.isIntersecting);
     });
-    if (marqueeRef.current) io.observe(marqueeRef.current);
+    io.observe(marquee);
 
-    const tick = (ts: number) => {
-      if (!visivel) return;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-
-      if (!isDraggingRef.current) {
-        offsetRef.current += baseSpeedPxPerSec * dt;
-      }
-
-      if (offsetRef.current >= groupWidth) {
-        offsetRef.current = offsetRef.current % groupWidth;
-      } else if (offsetRef.current < 0) {
-        offsetRef.current = ((offsetRef.current % groupWidth) + groupWidth) % groupWidth;
-      }
-
-      track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
-      raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
     return () => {
-      cancelAnimationFrame(raf);
+      observer.disconnect();
       io.disconnect();
     };
-  }, [groupWidth]);
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
-    isDraggingRef.current = true;
-    lastPointerXRef.current = e.clientX;
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    const dx = e.clientX - lastPointerXRef.current;
-    lastPointerXRef.current = e.clientX;
-    offsetRef.current -= dx;
-  };
-
-  const onPointerUp = () => {
-    isDraggingRef.current = false;
-  };
+  }, []);
 
   const renderItem = (item: (typeof items)[number], key: string) => {
     return (
@@ -227,15 +179,16 @@ export default function Range() {
       <div
         className="marquee"
         ref={marqueeRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onPointerLeave={onPointerUp}
         role="marquee"
         aria-label={t("Carrossel de destaques: Suporte Técnico Especializado, Garantia de Menor Preço Global, Compra 100% Segura, Direto da Fábrica, Atendimento em Todo o Brasil")}
       >
-        <div className="track" ref={trackRef}>
+        <div
+          className="track"
+          style={{
+            ["--range-desloc" as string]: `${groupWidth}px`,
+            ["--range-dur" as string]: `${groupWidth ? groupWidth / baseSpeedPxPerSec : 40}s`,
+          }}
+        >
           {Array.from({ length: groupCount }, (_, index) => (
             <div
               className="track__group"

@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { ListIcon, ShoppingCartIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { HeadsetIcon, ListIcon, ShoppingCartIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import Text from "../ui/Text";
 import NavDesktop from "./NavDesktop";
 import { trackCta } from "@/utils/cta";
@@ -134,9 +134,26 @@ const HeaderContainer = styled("header", {
 
         & .header__menu { display: none; }
         & .header__nav { display: flex; }
-        & .header__logo img { width: 210px; }
+        & .header__logo.header__logo img { width: 236px; }
         /* PC de tela estreita: logo um pouco menor para o menu caber */
-        @media (max-width: 1259px) { & .header__logo.header__logo img { width: 168px; } }
+        @media (max-width: 1259px) { & .header__logo.header__logo img { width: 184px; } }
+
+        /* Com "Fale Conosco" + "Loja online" à direita, o cabeçalho fica mais justo até 1440px */
+        @media (max-width: 1439px) {
+            gap: 16px;
+            & .header__nav .nav__link.nav__link { padding: 0 10px; }
+            & .header__acoes { gap: 10px; }
+            & .header__loja { font-size: 15px; gap: 8px; }
+            & .header__loja > svg { width: 20px; height: 20px; }
+        }
+        @media (max-width: 1359px) { & .header__logo.header__logo img { width: 184px; } }
+        /* Notebook estreito: os dois links ficam só com o ícone (o nome continua para leitor de tela) */
+        @media (max-width: 1259px) {
+            & .header__loja .header__loja-texto {
+                position: absolute; width: 1px; height: 1px; overflow: hidden;
+                clip: rect(0 0 0 0); white-space: nowrap;
+            }
+        }
     }
 
     & .header__logo {
@@ -280,12 +297,23 @@ export default function Header({ onMenuClick, isSidebarOpen = false }: HeaderPro
         <div className="header__acoes">
             <SeletorIdioma />
             <a
+                className="header__loja header__contato"
+                href={rota("/contato/")}
+                title={t("Fale Conosco")}
+                data-cta="header_fale_conosco"
+                onClick={() => trackCta("header_fale_conosco", rota("/contato/"), "header", "Fale Conosco")}
+            >
+                <span className="header__loja-texto">{t("Fale Conosco")}</span>
+                <HeadsetIcon aria-hidden="true" weight="regular" />
+            </a>
+            <a
                 className="header__loja"
                 href={LINKS_GRUPO.lojaOnline}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="header_loja_online"
                 aria-label={t("Abrir loja online em nova aba")}
+                title={t("Loja online")}
                 onClick={() => trackCta("header_loja_online", LINKS_GRUPO.lojaOnline, "header", "Loja online")}
             >
                 <span className="header__loja-texto" aria-hidden="true">{t("Loja online")}</span>

@@ -13,8 +13,8 @@ import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
   CalendarBlankIcon,
   CheckIcon,
   ClockIcon,
@@ -1547,17 +1547,19 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
             <div className="related__controls">
               <CarouselButton
                 type="button"
+                className="seta-carrossel"
                 aria-label={t("Artigo anterior")}
                 onClick={() => swiperRef.current?.slidePrev()}
               >
-                <ArrowLeftIcon aria-hidden="true" />
+                <CaretLeftIcon aria-hidden="true" />
               </CarouselButton>
               <CarouselButton
                 type="button"
+                className="seta-carrossel"
                 aria-label={t("Próximo artigo")}
                 onClick={() => swiperRef.current?.slideNext()}
               >
-                <ArrowRightIcon aria-hidden="true" />
+                <CaretRightIcon aria-hidden="true" />
               </CarouselButton>
             </div>
           </div>
@@ -1565,19 +1567,19 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
             <div className="mobile-controls">
               <button
                 type="button"
-                className="mobile-controls__btn"
+                className="mobile-controls__btn seta-carrossel"
                 aria-label={t("Artigo anterior")}
                 onClick={() => swiperRef.current?.slidePrev()}
               >
-                <ArrowLeftIcon aria-hidden="true" />
+                <CaretLeftIcon aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className="mobile-controls__btn"
+                className="mobile-controls__btn seta-carrossel"
                 aria-label={t("Próximo artigo")}
                 onClick={() => swiperRef.current?.slideNext()}
               >
-                <ArrowRightIcon aria-hidden="true" />
+                <CaretRightIcon aria-hidden="true" />
               </button>
             </div>
             <Swiper

@@ -9,7 +9,7 @@ import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import CardService from "../../_components/CardServices";
 import "swiper/css";
-import { ArrowArcRightIcon, ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowArcRightIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion } from "framer-motion";
 import { useSectionMotion } from "@/utils/motion";
 import Text from "@/components/ui/Text";
@@ -128,24 +128,24 @@ export default function ServicesSection() {
     <Carousel role="region" aria-label={t("Carrossel de serviços")}>
       <div className="controls" aria-label={t("Controles do carrossel")}>
         <div 
-          className="controls__prev"
+          className="controls__prev seta-carrossel"
           role="button"
           tabIndex={0}
           aria-label={t("Serviço anterior")}
           onClick={() => swiperRef.current?.slidePrev()}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slidePrev(); }}
         >
-          <ArrowLeftIcon aria-hidden="true" />
+          <CaretLeftIcon aria-hidden="true" />
         </div>
         <div 
-          className="controls__next"
+          className="controls__next seta-carrossel"
           role="button"
           tabIndex={0}
           aria-label={t("Próximo serviço")}
           onClick={() => swiperRef.current?.slideNext()}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') swiperRef.current?.slideNext(); }}
         >
-          <ArrowRightIcon aria-hidden="true" />
+          <CaretRightIcon aria-hidden="true" />
         </div>
       </div>
       <Swiper

@@ -7,13 +7,13 @@ import type { Swiper as SwiperClass } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import PontosSwiper from "@/components/ui/PontosSwiper";
 import "swiper/css";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRef } from "react";
 import Link from "next/link";
 import { useConteudo } from "@/components/ConteudoCms";
 
 const HeroContainer = styled.section`
-  /* Banner na largura do conteúdo (não ocupa a tela inteira), com cantos arredondados */
+  /* Banner de ponta a ponta da tela (a largura vem do .hero-ponta em page.tsx), sem cantos arredondados */
   width: 100%;
   position: relative;
 
@@ -28,50 +28,52 @@ const HeroContainer = styled.section`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* setas centralizadas na borda do banner */
-    left: -24px;
-    right: -24px;
+    /* setas por dentro do banner, afastadas da borda da tela */
+    left: 24px;
+    right: 24px;
     padding: 0;
 
     @media (max-width: 768px) {
-      left: -20px;
-      right: -20px;
+      left: 8px;
+      right: 8px;
     }
 
+    /* setas: círculo branco liso, seta fina preta, sombra suave */
     &__prev, &__next {
-      background-color: var(--color-bg);
-      border-radius: 99px;
-      border: 4px solid #F9F9F9;
-      width: 48px;
-      height: 48px;
+      background-color: #fff;
+      color: #191A1A;
+      border-radius: 50%;
+      border: 0;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       pointer-events: auto;
       flex-shrink: 0;
-      will-change: transform;
+      box-shadow: 0 2px 10px rgba(25, 26, 26, 0.14);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
 
       &:hover {
-        transform: scale(1.08);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: scale(1.06);
+        box-shadow: 0 4px 14px rgba(25, 26, 26, 0.2);
       }
 
-      &:active {
-        transform: scale(0.95);
-      }
+      &:active { transform: scale(0.94); }
+
+      &:focus-visible { outline: 2px solid #191A1A; outline-offset: 2px; }
 
       & > svg {
-        width: 24px;
-        height: 24px;
+        width: 20px;
+        height: 20px;
       }
-    }
 
-    &__prev, &__next {
-      transform: none;
-      &:hover { transform: scale(1.08); }
-      &:active { transform: scale(0.95); }
+      @media (max-width: 768px) {
+        width: 34px;
+        height: 34px;
+        & > svg { width: 16px; height: 16px; }
+      }
     }
   }
 
@@ -82,19 +84,43 @@ const HeroContainer = styled.section`
     padding: 0;
     z-index: 1;
     background: transparent!important;
-    border-radius: var(--radius-imagem, 20px);
+    border-radius: 0;
 
-    /* pontinhos sobre o banner, embaixo (no celular) */
+    /* pontinhos numa cápsula cinza sobre o banner, embaixo e no centro (computador e celular);
+       o ponto do banner atual fica no vermelho Fast */
     & > .carrossel-pontos {
+      display: flex;
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 14px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      bottom: 16px;
       z-index: 10;
       margin: 0;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(60, 60, 59, 0.72);
 
-      & > span { background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
-      & > span.ativo { background: #fff; }
+      /* bolinhas (no computador o estilo global dos pontos não vale, então o arredondado fica aqui) */
+      & > span {
+        display: block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #D9D9D9;
+        box-shadow: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      & > span.pequeno { transform: scale(0.6); }
+      & > span.ativo { background: #A91918; }
+
+      @media (max-width: 768px) {
+        bottom: 10px;
+        gap: 6px;
+        padding: 5px 8px;
+        & > span { width: 6px; height: 6px; }
+      }
     }
     overflow: hidden;
 
@@ -106,7 +132,7 @@ const HeroContainer = styled.section`
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      will-change: transform;
+      /* sem will-change: com 6 slides grandes, reservar camada para cada um pesava na rolagem */
 
       & .banner__link {
         width: 100%;
@@ -251,7 +277,7 @@ export default function HeroSection() {
           if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
         }}
       >
-        <ArrowLeftIcon />
+        <CaretLeftIcon aria-hidden="true" />
       </div>
       <div
         className="controls__next"
@@ -263,7 +289,7 @@ export default function HeroSection() {
           if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
         }}
       >
-        <ArrowRightIcon />
+        <CaretRightIcon aria-hidden="true" />
       </div>
     </div>
   </HeroContainer>

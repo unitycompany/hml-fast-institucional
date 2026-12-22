@@ -3,7 +3,7 @@ import Button from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import { useIdioma } from "@/i18n/useIdioma";
-import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import PontosSwiper from "@/components/ui/PontosSwiper";
@@ -178,11 +178,16 @@ const RoutesContainer = styled(motion.section)`
 
     /* No celular as setas ficam nas laterais do card, na altura do meio (padrão dos carrosséis do site);
        os pontinhos ficam embaixo. */
+    /* Setas centradas na borda do card ativo (o carrossel é mais largo que o card por causa da
+       espiada do próximo): inteiras na tela, brancas com sombra leve para se destacar do fundo cinza. */
+    /* Celular: setas minimalistas centradas na borda do card ativo (o carrossel é mais largo que o card
+       por causa da espiada do próximo; o card ocupa 1/1,1 da largura, daí os ~9,1% à direita).
+       Só aparece a seta para onde dá para ir; a de avançar "chama" de leve algumas vezes. */
     @media (max-width: 768px) {
       display: flex;
       top: calc(50% - 16px);
-      left: -22px;
-      right: -22px;
+      left: -17px;
+      right: calc(9.1% - 17px);
       width: auto;
       padding: 0;
       transform: translateY(-50%);
@@ -190,11 +195,46 @@ const RoutesContainer = styled(motion.section)`
 
       & .controls__prev,
       & .controls__next {
+        /* zera o deslocamento das setas do PC */
         position: static;
-        width: 44px;
-        height: 44px;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(25, 26, 26, 0.08);
+        background-color: rgba(255, 255, 255, 0.94);
+        color: #191A1A;
+        box-shadow: 0 1px 6px rgba(25, 26, 26, 0.12);
         pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, opacity 0.25s ease, visibility 0.25s;
+
+        & > svg {
+          width: 18px;
+          height: 18px;
+          transition: transform 0.2s ease;
+        }
+
+        &:active { transform: scale(0.9); }
+        &:focus-visible { outline: 2px solid #191A1A; outline-offset: 2px; }
+
+        /* sem para onde ir: some */
+        &.is-off { opacity: 0; visibility: hidden; pointer-events: none; }
       }
+
+      & .controls__prev:active > svg { transform: translateX(-2px); }
+      & .controls__next:active > svg { transform: translateX(2px); }
+
+      & .controls__next:not(.is-off) > svg { animation: rotasChama 2.2s ease-in-out 1.5s 3; }
+
+      @media (prefers-reduced-motion: reduce) {
+        & .controls__next > svg { animation: none !important; }
+        & .controls__prev, & .controls__next, & .controls__prev > svg, & .controls__next > svg { transition: none; }
+      }
+    }
+
+    @keyframes rotasChama {
+      0%, 60%, 100% { transform: translateX(0); }
+      75% { transform: translateX(3px); }
+      90% { transform: translateX(0); }
     }
 
     &__prev {
@@ -340,6 +380,12 @@ const RoutesContainer = styled(motion.section)`
           outline-offset: 3px;
         }
 
+        /* card mais estreito no celular (espiada maior): botão um pouco mais justo para o texto caber numa linha */
+        @media (max-width: 768px) {
+          gap: 8px;
+          padding: 0 18px;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           transition: none;
           & > svg { transition: none; }
@@ -354,6 +400,20 @@ export default function RoutesSection() {
   const sectionMotion = useSectionMotion();
 
   const swiperRef = useRef<SwiperClass | null>(null);
+  // setas do celular: somem no começo/fim. Muda só a classe direto no DOM (sem estado do React), para a
+  // troca automática dos cards (a cada 3 s) não re-renderizar a seção inteira durante a rolagem.
+  const setaPrevRef = useRef<HTMLDivElement | null>(null);
+  const setaNextRef = useRef<HTMLDivElement | null>(null);
+  const atualizarSetas = (sw: SwiperClass) => {
+    const marcar = (el: HTMLDivElement | null, off: boolean) => {
+      if (!el || el.classList.contains("is-off") === off) return;
+      el.classList.toggle("is-off", off);
+      el.tabIndex = off ? -1 : 0;
+      el.setAttribute("aria-disabled", String(off));
+    };
+    marcar(setaPrevRef.current, sw.isBeginning);
+    marcar(setaNextRef.current, sw.isEnd);
+  };
   const franchiseModalRef = useRef<HTMLDialogElement | null>(null);
 
   const openFranchiseModal = useCallback(() => {
@@ -464,28 +524,32 @@ export default function RoutesSection() {
     <div className="rotas__carrossel">
     <div className="controls" aria-label={t("Controles do carrossel")}>
         <div
-          className="controls__prev"
+          ref={setaPrevRef}
+          className="controls__prev is-off"
           role="button"
-          tabIndex={0}
+          tabIndex={-1}
+          aria-disabled={true}
           aria-label={t("Opção anterior")}
           onClick={() => swiperRef.current?.slidePrev()}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") swiperRef.current?.slidePrev();
           }}
         >
-          <ArrowLeftIcon aria-hidden="true" />
+          <CaretLeftIcon aria-hidden="true" weight="bold" />
         </div>
         <div
+          ref={setaNextRef}
           className="controls__next"
           role="button"
           tabIndex={0}
+          aria-disabled={false}
           aria-label={t("Próxima opção")}
           onClick={() => swiperRef.current?.slideNext()}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") swiperRef.current?.slideNext();
           }}
         >
-          <ArrowRightIcon aria-hidden="true" />
+          <CaretRightIcon aria-hidden="true" weight="bold" />
         </div>
       </div>
     <Swiper
@@ -500,16 +564,20 @@ export default function RoutesSection() {
         containerRoleDescriptionMessage: t('Carrossel de opções do ecossistema'),
       }}
       watchSlidesProgress={true}
+      onSlideChange={(swiper) => atualizarSetas(swiper)}
+      onBreakpoint={(swiper) => atualizarSetas(swiper)}
       onSwiper={(swiper) => {
         swiperRef.current = swiper;
+        atualizarSetas(swiper);
         // Pausa autoplay quando qualquer elemento dentro recebe foco
         swiper.el.addEventListener('focusin', () => {
           swiper.autoplay?.stop();
         });
       }}
       breakpoints={{
+        // espiada maior do próximo card (~45px visíveis num celular de 375px) para mostrar que dá para arrastar
         0: {
-          slidesPerView: 1.05,
+          slidesPerView: 1.1,
           spaceBetween: 8,
         },
         768: {

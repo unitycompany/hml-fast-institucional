@@ -26,6 +26,20 @@ Todo `dataLayer.push` passa por esse arquivo; não usar eventos reservados do GT
 | `phone_click` | clique em link `tel:` | `click_url`, `click_label`, `click_type`, `page_url` |
 | `consent_default` / `consent_update` | estado do consentimento (legado; o Consent Mode oficial já é enviado via `gtag('consent', …)`) | `consent` |
 
+## Dados enviados nos formulários (webhook)
+
+Todo formulário monta o envio em `src/utils/webhook.ts` (`buildFormPayload`); o da franquia monta o próprio
+(`FormularioFranquia.tsx`) com os mesmos campos extras. Nada disso vai para o dataLayer.
+
+| Grupo | Campos |
+|---|---|
+| Lead | `name`, `email`, `phone_raw`, `phone_e164` (+ `motivo`, `estado`, `cidade` no contato/WhatsApp) |
+| Origem (last-paid-click, `attribution.ts`) | `utm_source/medium/campaign/content/term/id`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid`, `ttclid`, `igshid`, `gad_source`, `gad_campaignid` |
+| Entrada | `attribution_landing_url`, `attribution_captured_at`, `attribution_referrer`, `session_landing_page`, `session_started_at`, `session_referrer` |
+| Cookies de anúncio (só existem após o aceite de cookies) | `fbp` (_fbp), `fbc` (_fbc; sem o cookie, montado do `fbclid` no formato `fb.1.<ms>.<fbclid>`), `ga_client_id` (do _ga), `gcl_aw`, `gcl_au` |
+| Aparelho | `device_category`, `browser`, `os`, `user_agent`, `browser_language`, `screen_resolution`, `viewport_size`, `timezone` |
+| Botão | `button_id`, `button_label`, `button_page`, `button_section` |
+
 ## De-para — ajustar no GTM antes de publicar (dezembro/2026)
 
 **Eventos**

@@ -204,42 +204,17 @@ const Section = styled.section`
         /* pontinhos um pouco mais perto dos cards */
         & .carrossel-mobile + .carrossel-pontos.carrossel-pontos { margin-top: 14px; }
 
-        /* "Ver todos os artigos" no celular: botão de contorno vermelho de largura total (padrão
-           "perfil de aço": canto chanfrado, caixa alta), sem o símbolo; no toque preenche de vermelho */
-        & .library-ver-todos--baixo .library-vt__simbolo { display: none; }
-        & .library-ver-todos--baixo .library-vt {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            min-height: 52px;
-            box-sizing: border-box;
-            padding: 0 20px;
-            background: #FFFFFF;
-            border: 1.5px solid #A91918;
-            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-            transition: background-color 180ms ease;
-        }
-        & .library-ver-todos--baixo .library-vt__texto.library-vt__texto {
-            font-family: var(--font-body);
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: #A91918;
-            transition: color 180ms ease;
-        }
-        & .library-ver-todos--baixo .library-vt__seta.library-vt__seta {
-            width: auto;
-            height: auto;
+        /* "Ver todos os artigos" no celular: mesmo visual do computador (símbolo Fast + texto preto),
+           sem caixa, centralizado embaixo dos cards */
+        & .library-ver-todos--baixo { justify-items: center; }
+        & .library-ver-todos--baixo .library-button.library-button {
+            min-height: 48px;
+            padding: 6px 0;
             background: none;
-            color: #A91918;
-            font-size: 18px;
-            clip-path: none;
+            border: 0;
         }
-        & .library-ver-todos--baixo .library-button:hover .library-vt { background: #A91918; }
-        & .library-ver-todos--baixo .library-button:hover .library-vt__texto.library-vt__texto,
-        & .library-ver-todos--baixo .library-button:hover .library-vt__seta.library-vt__seta { color: #FFFFFF; background: none; }
+        & .library-ver-todos--baixo .library-button:hover { background: none; color: inherit; }
+        & .library-ver-todos--baixo .library-vt__simbolo { width: 28px; height: 28px; }
     }
 
     & .library-article-title {
@@ -276,8 +251,7 @@ const Section = styled.section`
                     color 180ms ease;
     }
 
-    /* "Ver todos os artigos" em destaque: símbolo Fast vermelho + texto forte
-       + seta branca num quadrado vermelho chanfrado (a seta avança no hover) */
+    /* "Ver todos os artigos" em destaque: símbolo Fast vermelho + texto forte (sem seta) */
     & .library-vt {
         display: inline-flex;
         align-items: center;
@@ -299,22 +273,12 @@ const Section = styled.section`
         text-transform: none;
         white-space: nowrap;
     }
-    & .library-vt__seta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        flex: none;
-        background: #A91918;
-        color: #FFFFFF;
-        font-size: 18px;
-        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-        transition: background-color 180ms ease;
+    /* sem seta: o texto ganha sublinhado no hover/toque para mostrar que é link */
+    & .library-button:hover .library-vt__texto,
+    & .library-button:active .library-vt__texto {
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
-    & .library-vt__seta svg { transition: transform 180ms ease; }
-    & .library-button:hover .library-vt__seta { background: #7D1715; }
-    & .library-button:hover .library-vt__seta svg { transform: translateX(3px); }
 
     /* no celular, embaixo dos cards, centralizado e com respiro */
     & .library-ver-todos--baixo .library-vt__texto { font-size: 18px; }
@@ -493,7 +457,6 @@ export default function LibraryHighlight({
                     <span className="library-vt">
                         <img className="library-vt__simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={34} height={34} />
                         <span className="library-vt__texto">{es ? "Ver todos los artículos" : "Ver todos os artigos"}</span>
-                        <span className="library-vt__seta" aria-hidden="true"><ArrowRightIcon weight="bold" /></span>
                     </span>
                 </Link>
             </div>
@@ -589,7 +552,6 @@ export default function LibraryHighlight({
                     <span className="library-vt">
                         <img className="library-vt__simbolo" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={34} height={34} />
                         <span className="library-vt__texto">{es ? "Ver todos los artículos" : "Ver todos os artigos"}</span>
-                        <span className="library-vt__seta" aria-hidden="true"><ArrowRightIcon weight="bold" /></span>
                     </span>
                 </Link>
             </div>

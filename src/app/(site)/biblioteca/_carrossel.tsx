@@ -10,7 +10,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import PontosSwiper from "@/components/ui/PontosSwiper";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 
 const CELULAR = "(max-width: 768px)";
 
@@ -96,24 +96,24 @@ export function Carrossel({
                 <div className="botoes">
                     <button
                         type="button"
-                        className="controle"
+                        className="controle seta-carrossel"
                         aria-label={t("Anterior")}
                         disabled={atual === 0}
                         onClick={() => swiperRef.current?.slidePrev()}
                     >
-                        <ArrowLeftIcon aria-hidden="true" />
+                        <CaretLeftIcon aria-hidden="true" />
                     </button>
                     <span className="contagem" aria-live="polite">
                         {t("{atual} de {total}").replace("{atual}", String(atual + 1)).replace("{total}", String(itens.length))}
                     </span>
                     <button
                         type="button"
-                        className="controle"
+                        className="controle seta-carrossel"
                         aria-label={t("Próximo")}
                         disabled={atual >= itens.length - 1}
                         onClick={() => swiperRef.current?.slideNext()}
                     >
-                        <ArrowRightIcon aria-hidden="true" />
+                        <CaretRightIcon aria-hidden="true" />
                     </button>
                 </div>
             </div>
@@ -163,14 +163,14 @@ export function CarrosselAutomatico({
             </Swiper>
             <div className="controles">
                 <div className="botoes">
-                    <button type="button" className="controle" aria-label={t("Anterior")} onClick={() => swiperRef.current?.slidePrev()}>
-                        <ArrowLeftIcon aria-hidden="true" />
+                    <button type="button" className="controle seta-carrossel" aria-label={t("Anterior")} onClick={() => swiperRef.current?.slidePrev()}>
+                        <CaretLeftIcon aria-hidden="true" />
                     </button>
                     <span className="contagem" aria-live="polite">
                         {t("{atual} de {total}").replace("{atual}", String(atual + 1)).replace("{total}", String(itens.length))}
                     </span>
-                    <button type="button" className="controle" aria-label={t("Próximo")} onClick={() => swiperRef.current?.slideNext()}>
-                        <ArrowRightIcon aria-hidden="true" />
+                    <button type="button" className="controle seta-carrossel" aria-label={t("Próximo")} onClick={() => swiperRef.current?.slideNext()}>
+                        <CaretRightIcon aria-hidden="true" />
                     </button>
                 </div>
             </div>

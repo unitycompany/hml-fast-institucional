@@ -7,7 +7,7 @@
    Estilos em src/app/globals.css (bloco "CARROSSEL NO CELULAR"). */
 
 import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIdioma } from "@/i18n/useIdioma";
 
 export default function CarrosselMobile({
@@ -63,11 +63,11 @@ export default function CarrosselMobile({
         <div className={`carrossel-mobile-wrap${tambemNoPc ? " carrossel-sempre" : ""}`}>
             {total > 1 && (
                 <div className="carrossel-mobile__setas">
-                    <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--prev" aria-label={t("Item anterior")} onClick={() => mover(-1)}>
-                        <ArrowLeftIcon aria-hidden="true" />
+                    <button type="button" className="seta-carrossel carrossel-mobile__seta carrossel-mobile__seta--prev" aria-label={t("Item anterior")} onClick={() => mover(-1)}>
+                        <CaretLeftIcon aria-hidden="true" />
                     </button>
-                    <button type="button" className="carrossel-mobile__seta carrossel-mobile__seta--next" aria-label={t("Próximo item")} onClick={() => mover(1)}>
-                        <ArrowRightIcon aria-hidden="true" />
+                    <button type="button" className="seta-carrossel carrossel-mobile__seta carrossel-mobile__seta--next" aria-label={t("Próximo item")} onClick={() => mover(1)}>
+                        <CaretRightIcon aria-hidden="true" />
                     </button>
                 </div>
             )}
