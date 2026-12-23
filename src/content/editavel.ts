@@ -262,6 +262,10 @@ function secao(key: string, cms: CmsPagina | null, idioma: Idioma) {
 /** Link seguro: página do site ou endereço https. */
 const linkSeguro = (v: string, padrao = "") => (/^\/[^/]/.test(v) || v === "/" || /^https:\/\/\S+$/.test(v) ? v : padrao);
 
+/* PROVISÓRIO (23/12/2026): a home usa os 12 banners do código (BANNERS) e ignora a lista do CMS, que ainda tem só 6.
+   Depois de cadastrar os 12 no CMS, trocar para true: aí o CMS volta a mandar nos banners. */
+const BANNERS_DO_CMS: boolean = false;
+
 /** Banner do CMS que ainda usa uma arte do código e está sem arte de celular: usa a do código para o mesmo link. */
 const arteDeCelularPadrao = (imagemUrl: string, link: string) =>
   (imagemUrl.startsWith("/banners/") && BANNERS.find((b) => b.link === link)?.imagem_mobile.url) || "";
@@ -280,7 +284,7 @@ export function montarConteudo(cms: CmsPagina | null, idioma: Idioma): Conteudo 
   const lojaTextos = loja.saida as Conteudo["loja"];
   lojaTextos.link_loja = linkSeguro(lojaTextos.link_loja, "https://shop.fastsistemasconstrutivos.com.br");
   return {
-    banners: banners.length ? banners : montarBannersPadrao(),
+    banners: BANNERS_DO_CMS && banners.length ? banners : montarBannersPadrao(),
     sobre: sobre.saida as Conteudo["sobre"],
     parceiros: parceiros.saida as Record<string, string>,
     marcas: parceiros.lista("marcas").filter((m) => m.nome.trim() && m.logo?.url).map((m) => ({ nome: m.nome, descricao: m.descricao, logo: m.logo.url })),
