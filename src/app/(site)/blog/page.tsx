@@ -12,6 +12,7 @@ import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import { useSectionMotion } from "@/utils/motion";
 import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync, juntarPosts, novidades, NOVIDADES } from "./_data/posts";
 import { useArtigosDoCms } from "@/components/ConteudoCms";
+import { useArtigoApagado } from "@/components/artigosApagados";
 import type { BlogPost } from "./_data/posts";
 import { useIdioma } from "@/i18n/useIdioma";
 import { artigoEmEspanhol } from "./_data/posts.es";
@@ -493,9 +494,14 @@ export default function BlogPage() {
   // artigos publicados no CMS FAST entram junto com os do código
   const artigosCms = useArtigosDoCms();
   const isSearching = searchQuery.trim().length > 0;
-  const postsVisiveis = useMemo(() => juntarPosts(allPosts, artigosCms).map(traduzir), [allPosts, artigosCms, emEspanhol]); // eslint-disable-line react-hooks/exhaustive-deps
-  const categoriasVisiveis = useMemo(() => [...new Set([NOVIDADES, ...categories, ...artigosCms.map((p) => p.category)])], [categories, artigosCms]);
-  const destaque = traduzir(featuredPost);
+  const apagado = useArtigoApagado();
+  const postsVisiveis = useMemo(() => juntarPosts(allPosts, artigosCms).filter((p) => !apagado(p.slug)).map(traduzir), [allPosts, artigosCms, emEspanhol, apagado]); // eslint-disable-line react-hooks/exhaustive-deps
+  // categoria que ficou sem nenhum artigo no CMS também sai dos filtros
+  const categoriasVisiveis = useMemo(() => {
+    const comArtigo = new Set(juntarPosts(allPosts, artigosCms).filter((p) => !apagado(p.slug)).map((p) => p.category));
+    return [NOVIDADES, ...new Set([...categories, ...artigosCms.map((p) => p.category)].filter((c) => c !== NOVIDADES && comArtigo.has(c)))];
+  }, [allPosts, categories, artigosCms, apagado]);
+  const destaque = apagado(featuredPost.slug) && postsVisiveis.length ? postsVisiveis[0] : traduzir(featuredPost);
 
   const filteredPosts = useMemo(() => {
     // Ao pesquisar, inclui todos os posts (inclusive o featured)

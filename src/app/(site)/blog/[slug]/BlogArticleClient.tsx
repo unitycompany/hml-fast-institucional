@@ -27,9 +27,10 @@ import {
 
 import { LogoLinkedIn, LogoWhatsApp, LogoX } from "@/components/icons/LogosOficiais";
 import Text from "@/components/ui/Text";
-import Button from "@/components/ui/Button";
+import Button, { ButtonLink } from "@/components/ui/Button";
 import PublicImage from "@/components/ui/PublicImage";
 import { useSectionMotion } from "@/utils/motion";
+import { useArtigoApagado } from "@/components/artigosApagados";
 import { type BlogPost, type ContentBlock, formatDateBR, getRelatedPosts, getRelatedPostsAsync } from "../_data/posts";
 import { artigoEmEspanhol, formatDateES } from "../_data/posts.es";
 import { useIdioma } from "@/i18n/useIdioma";
@@ -1147,7 +1148,20 @@ interface BlogArticleClientProps {
   traducao?: Partial<BlogPost> | null;
 }
 
-export default function BlogArticleClient({ post: postOriginal, traducao }: BlogArticleClientProps) {
+export default function BlogArticleClient(props: BlogArticleClientProps) {
+  const { t, rota } = useIdioma(BLOG_ES);
+  const apagado = useArtigoApagado();
+  if (!apagado(props.post.slug)) return <Artigo {...props} apagado={apagado} />;
+  return (
+    <div style={{ padding: "calc(var(--fast-top) + 48px) 24px 96px", display: "flex", flexDirection: "column", alignItems: "center", gap: 16, textAlign: "center" }}>
+      <Text as="h1" className="fast-section-title">{t("Artigo não encontrado")}</Text>
+      <Text as="p">{t("O artigo que você procura não existe ou foi removido.")}</Text>
+      <ButtonLink href={rota("/blog")}>{t("Ver todos os artigos")}</ButtonLink>
+    </div>
+  );
+}
+
+function Artigo({ post: postOriginal, traducao, apagado }: BlogArticleClientProps & { apagado: (slug: string) => boolean }) {
   // Em /es o artigo vem da tradução (_data/posts.es.ts); sem tradução, fica em português.
   const { t, rota, idioma } = useIdioma(BLOG_ES);
   const emEspanhol = idioma === "es";
@@ -1169,7 +1183,8 @@ export default function BlogArticleClient({ post: postOriginal, traducao }: Blog
   })();
   const [copied, setCopied] = useState(false);
 
-  const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>(() => getRelatedPosts(post.slug, 6));
+  const [todosRelacionados, setRelatedPosts] = useState<BlogPost[]>(() => getRelatedPosts(post.slug, 6));
+  const relatedPosts = todosRelacionados.filter((p) => !apagado(p.slug));
 
   // Índice do artigo: os títulos h2 (mesmo id usado em renderBlock) e a seção que está na tela
   const indice = post.content.flatMap((b, i) =>

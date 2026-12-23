@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import styled from "@emotion/styled";
 import Link from "next/link";
 import { useIdioma } from "@/i18n/useIdioma";
@@ -11,6 +13,7 @@ import { trackCta } from "@/utils/cta";
 import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import PublicImage from "@/components/ui/PublicImage";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { useArtigoApagado } from "@/components/artigosApagados";
 
 const Section = styled.section`
     width: 100%;
@@ -401,7 +404,10 @@ export default function LibraryHighlight({
     const es = idioma === "es";
 
     // Em /es os artigos aparecem traduzidos (_data/posts.es.ts); o filtro por tema usa o texto em português.
-    const all = [...getAllPosts()].sort(
+    // esta seção está em quase todas as páginas: só pergunta ao CMS quando a pessoa chega perto dela
+    const secao = useRef<HTMLElement>(null);
+    const apagado = useArtigoApagado(useInView(secao, { once: true, margin: "600px" }));
+    const all = getAllPosts().filter((p) => !apagado(p.slug)).sort(
         (a, b) => Date.parse(b.publishedAt) -
                   Date.parse(a.publishedAt)
     );
@@ -422,7 +428,7 @@ export default function LibraryHighlight({
     const sectionId = pathname.replace(/[^a-z0-9]+/gi, "_");
 
     return (
-        <Section aria-label="Blog Fast">
+        <Section ref={secao} aria-label="Blog Fast">
 
             <div className="library-heading">
                 <div>

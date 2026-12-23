@@ -20,6 +20,11 @@ export function urlDoContadorCms() {
   return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/visit` : "";
 }
 
+/** Endereço público da lista de artigos: o navegador confere nela o que já saiu do CMS (artigosApagados.ts). */
+export function urlDosArtigosCms() {
+  return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/articles` : "";
+}
+
 export type CmsSite = {
   name: string;
   domain: string;

@@ -13,6 +13,7 @@ import PublicImage from "@/components/ui/PublicImage";
 import { useIdioma } from "@/i18n/useIdioma";
 import { trackCta } from "@/utils/cta";
 import { ARTIGOS_FAST } from "@/app/(site)/blog/_data/artigos-fast/lista";
+import { useArtigoApagado } from "@/components/artigosApagados";
 import { artigoEmEspanhol } from "@/app/(site)/blog/_data/posts.es";
 import { BIBLIOTECA_ES } from "./es";
 import { ASSUNTO_DA_NORMA, FOTO_DA_NORMA, GRUPOS_DE_NORMAS, NORMAS, PERGUNTAS, REFERENCIAS, TEMAS, type Tema } from "./_dados";
@@ -577,8 +578,10 @@ export default function BibliotecaPage() {
         if (!post) return slug;
         return emEspanhol ? artigoEmEspanhol(post).title : post.title;
     };
+    const apagado = useArtigoApagado();
     const artigosDoTema = (tema: Tema) =>
-        ARTIGOS_FAST.filter((p) => p.category === tema).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+        ARTIGOS_FAST.filter((p) => p.category === tema && !apagado(p.slug)).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    const temArtigo = (slug: string) => ARTIGOS_FAST.some((p) => p.slug === slug) && !apagado(slug);
     const linkDoArtigo = (slug: string) => rota(`/blog/${slug}`);
     const comNumero = (texto: string, n: number) => t(texto).replace("{n}", String(n));
 
@@ -847,14 +850,14 @@ export default function BibliotecaPage() {
                                     </summary>
                                     <div className="pergunta__resposta">
                                         <p>{t(q.resposta)}</p>
-                                        <Link
+                                        {temArtigo(q.artigo) && <Link
                                             href={linkDoArtigo(q.artigo)}
                                             className="botao botao--primario botao--pequeno"
                                             data-cta="biblioteca_pergunta_artigo"
                                             onClick={() => trackCta("biblioteca_pergunta_artigo", linkDoArtigo(q.artigo), "biblioteca_perguntas", q.pergunta)}
                                         >
                                             {t("Ler o artigo completo")}
-                                        </Link>
+                                        </Link>}
                                     </div>
                                 </details>
                             ))}

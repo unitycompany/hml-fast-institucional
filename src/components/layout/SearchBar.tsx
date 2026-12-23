@@ -10,6 +10,7 @@ import Text from "../ui/Text";
 import { indiceEmEspanhol, search, type SearchEntry } from "./searchIndex";
 import { getAllPosts, getAllPostsAsync } from "@/app/(site)/blog/_data/posts";
 import type { BlogPost } from "@/app/(site)/blog/_data/posts";
+import { useArtigoApagado } from "../artigosApagados";
 import { openWithUtm } from "../utm/UtmPersist";
 import { openContactConversionPopup } from "../forms/ContactConversionFormPopup";
 import { SITE_URL } from "@/app/seo";
@@ -665,9 +666,10 @@ export default function SearchBar({ onNavigate, autoFocusDesktop = true }: Searc
     getAllPostsAsync().then((posts) => { if (posts.length) setBlogPosts(posts); });
   }, []);
 
+  const apagado = useArtigoApagado(isFocused);
   const blogEntries = useMemo<SearchEntry[]>(() => {
     try {
-      return blogPosts.map((post) => ({
+      return blogPosts.filter((post) => !apagado(post.slug)).map((post) => ({
         title: post.title,
         description: post.excerpt,
         href: `/blog/${post.slug}`,
@@ -678,7 +680,7 @@ export default function SearchBar({ onNavigate, autoFocusDesktop = true }: Searc
     } catch {
       return [];
     }
-  }, [blogPosts, idioma]);
+  }, [blogPosts, idioma, apagado]);
 
   // ── Pesquisar ──
   const indiceEs = useMemo(() => (idioma === "es" ? indiceEmEspanhol(t, rota) : undefined), [idioma, t, rota]);

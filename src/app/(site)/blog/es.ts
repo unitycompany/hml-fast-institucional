@@ -23,6 +23,8 @@ export const BLOG_ES: Dicionario = {
   "Forros e Compra": "Cielorrasos y compras",
 
   // Página do artigo
+  "Artigo não encontrado": "Artículo no encontrado",
+  "O artigo que você procura não existe ou foi removido.": "El artículo que buscas no existe o fue eliminado.",
   "Trilha de navegação": "Ruta de navegación",
   "Início": "Inicio",
   "Biblioteca": "Biblioteca",
