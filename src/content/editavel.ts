@@ -262,10 +262,14 @@ function secao(key: string, cms: CmsPagina | null, idioma: Idioma) {
 /** Link seguro: página do site ou endereço https. */
 const linkSeguro = (v: string, padrao = "") => (/^\/[^/]/.test(v) || v === "/" || /^https:\/\/\S+$/.test(v) ? v : padrao);
 
+/** Banner do CMS que ainda usa uma arte do código e está sem arte de celular: usa a do código para o mesmo link. */
+const arteDeCelularPadrao = (imagemUrl: string, link: string) =>
+  (imagemUrl.startsWith("/banners/") && BANNERS.find((b) => b.link === link)?.imagem_mobile.url) || "";
+
 export function montarConteudo(cms: CmsPagina | null, idioma: Idioma): Conteudo {
   const banners = secao("banners", cms, idioma).lista("itens")
     .filter((b) => b.imagem?.url)
-    .map((b, i) => ({ id: i, image: b.imagem.url, imageMobile: b.imagem_mobile?.url ?? "", alt: b.alt || b.imagem.alt || "", redirectUrl: linkSeguro(b.link, "/") }));
+    .map((b, i) => ({ id: i, image: b.imagem.url, imageMobile: b.imagem_mobile?.url || arteDeCelularPadrao(b.imagem.url, b.link), alt: b.alt || b.imagem.alt || "", redirectUrl: linkSeguro(b.link, "/") }));
   const sobre = secao("sobre", cms, idioma);
   const parceiros = secao("parceiros", cms, idioma);
   const servicos = secao("servicos", cms, idioma).lista("itens")

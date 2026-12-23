@@ -38,6 +38,11 @@ const HeroContainer = styled.section`
       right: 8px;
     }
 
+    /* banner em pé: setas na altura da foto, para não cobrir o botão da arte */
+    @media (max-width: 560px) {
+      top: 62%;
+    }
+
     /* setas: círculo branco liso, seta fina preta, sombra suave */
     &__prev, &__next {
       background-color: #fff;
@@ -149,12 +154,14 @@ const HeroContainer = styled.section`
         overflow: hidden;
       }
 
-      /* Celular sem arte própria: mostra a arte deitada inteira (mesma proporção do computador).
-         Celular com arte própria (em pé, 1200×1800 — campo "Arte para celular" do CMS ou imagem_mobile
-         em src/content/editavel.ts): mesma proporção da arte, sem cortar logo nem texto. Só até 560px:
-         em tela maior a arte em pé passaria da altura da tela. A caixa reservada fica no page.tsx (.hero-ponta). */
+      /* Celular (até 560px), quando há arte em pé (1200×1800 — "Arte para celular" do CMS ou imagem_mobile em
+         src/content/editavel.ts): todos os banners na proporção 4:5, para não tomar a tela toda. O corte
+         tira quase só da foto embaixo; logo, texto e botão ficam inteiros.
+         Banner sem arte de celular: a deitada aparece inteira no meio, na mesma altura e com fundo, senão o
+         banner anterior aparecia por baixo. A caixa reservada fica no page.tsx (.hero-ponta). */
       @media (max-width: 560px) {
-        & .banner__frame:has(.banner__image--mobile) { aspect-ratio: 2 / 3; }
+        .hero-ponta:has(.banner__image--mobile) & .banner__frame { aspect-ratio: 4 / 5; background: #F4F4F4; }
+        .hero-ponta:has(.banner__image--mobile) & .banner__image:not(.banner__image--mobile) { object-fit: contain; }
       }
 
       & .banner__image {
@@ -176,6 +183,7 @@ const HeroContainer = styled.section`
 
         @media (max-width: 560px) {
           display: block !important;
+          object-position: 50% 6%;
         }
       }
     }

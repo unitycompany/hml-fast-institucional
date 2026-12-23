@@ -78,9 +78,9 @@ export default function Home() {
       <h1 className="sr-only">{t("Fast Sistemas Construtivos: construção a seco com Steel Frame, Drywall e Acústica")}</h1>
       <style>{`
         .hero-fallback { aspect-ratio: 2000 / 667; height: auto; }
-        /* celular com arte em pé (1200×1800): reserva a altura dela, senão o banner cobre a seção de baixo */
+        /* celular com arte em pé: reserva a altura do banner (4:5, igual ao HeroSection), senão o banner cobre a seção de baixo */
         @media (max-width: 560px) {
-          .hero-ponta:has(.banner__image--mobile), .hero-ponta:has(.banner__image--mobile) .hero-fallback { aspect-ratio: 2 / 3; }
+          .hero-ponta:has(.banner__image--mobile), .hero-ponta:has(.banner__image--mobile) .hero-fallback { aspect-ratio: 4 / 5; }
         }
 
         /* banner principal de ponta a ponta da tela (sai da margem do container; a sobra lateral da
