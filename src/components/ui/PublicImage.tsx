@@ -26,8 +26,8 @@ export default function PublicImage({
 }: Props & { decoding?: "async" | "sync" | "auto" }) {
   // Foto do CMS FAST (endereço completo): vai direto, sem o otimizador da publicação.
   if (/^https?:\/\//.test(src)) {
-    const { priority: _prioridade, placeholder: _espaco, ...resto } = props as Record<string, unknown>;
-    void _prioridade; void _espaco;
+    const { priority: _prioridade, placeholder: _espaco, unoptimized: _original, ...resto } = props as Record<string, unknown>;
+    void _prioridade; void _espaco; void _original;
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img

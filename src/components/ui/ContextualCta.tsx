@@ -387,9 +387,10 @@ export default function ContextualCta({
           return (
             <a
               key={action.key}
-              /* faixa "Grupo Fast": botões no vermelho escuro da marca */
+              /* faixa "Grupo Fast": só "Seja um franqueado" em vermelho escuro (principal);
+                 Fast Homes e Max Steel ficam brancos com contorno preto (secundário), como nas outras faixas */
               /* loja online: vermelho de destaque #D21217 com carrinho e seta (classe no globals.css) */
-              className={kind === "ecosystem" ? "fast-cta-action btn-grupo" : kind === "shop" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
+              className={kind === "ecosystem" ? (action.key === "franchise" ? "fast-cta-action btn-grupo" : "fast-cta-action") : kind === "shop" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
               href={url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}

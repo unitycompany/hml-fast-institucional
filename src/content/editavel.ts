@@ -42,20 +42,32 @@ const imagem = (url: string, alt = ""): Foto => ({ media_id: null, url, alt });
 
 /* ---------- padrões (o conteúdo do código) ---------- */
 
-/* Banners de 18/12/2026 (artes 2000×667, sem versão de celular: o celular mostra a arte inteira, menor). */
+/* Banners de 23/12/2026: arte de computador 2172×724 e de celular 1200×1800, na ordem das artes. */
 export const BANNERS = [
-  { imagem: imagem("/banners/banner-grupo-fast-desktop.webp"), imagem_mobile: imagem(""),
+  { imagem: imagem("/banners/banner-grupo-fast-desktop.webp"), imagem_mobile: imagem("/banners/banner-grupo-fast-mobile.webp"),
     alt: "O maior ecossistema de construção a seco do Brasil — Grupo Fast", link: "/sobre" },
-  { imagem: imagem("/banners/banner-loja-fast-desktop.webp"), imagem_mobile: imagem(""),
-    alt: "Sua obra começa na Loja FAST — acesse a loja online", link: "https://shop.fastsistemasconstrutivos.com.br" },
-  { imagem: imagem("/banners/banner-atacado-fast-desktop.webp"), imagem_mobile: imagem(""),
+  { imagem: imagem("/banners/banner-varejo-fast-desktop.webp"), imagem_mobile: imagem("/banners/banner-varejo-fast-mobile.webp"),
+    alt: "Tudo para sua obra a seco — acesse a loja online", link: "https://shop.fastsistemasconstrutivos.com.br" },
+  { imagem: imagem("/banners/banner-atacado-fast-desktop.webp"), imagem_mobile: imagem("/banners/banner-atacado-fast-mobile.webp"),
     alt: "Abasteça sua loja com o Atacado FAST", link: "/atacado" },
-  { imagem: imagem("/banners/banner-franquias-fast-desktop.webp"), imagem_mobile: imagem(""),
-    alt: "Franquias do Grupo Fast: Fast Loja e Steel Conecta", link: "/virar-franqueado-fast" },
-  { imagem: imagem("/banners/banner-fast-homes-desktop.webp"), imagem_mobile: imagem(""),
-    alt: "Fast Homes: casas e chalés pré-fabricados em steel frame", link: "/fast-homes-build" },
-  { imagem: imagem("/banners/banner-max-steel-desktop.webp"), imagem_mobile: imagem(""),
+  { imagem: imagem("/banners/banner-max-steel-desktop.webp"), imagem_mobile: imagem("/banners/banner-max-steel-mobile.webp"),
     alt: "Max Steel: perfis para drywall e steel frame direto da fábrica", link: "/max-steel" },
+  { imagem: imagem("/banners/banner-fast-homes-desktop.webp"), imagem_mobile: imagem("/banners/banner-fast-homes-mobile.webp"),
+    alt: "Fast Homes: casas e chalés em steel frame", link: "/fast-homes-build" },
+  { imagem: imagem("/banners/banner-fast-obras-desktop.webp"), imagem_mobile: imagem("/banners/banner-fast-obras-mobile.webp"),
+    alt: "Fast Obras: projeto e gestão de obras corporativas", link: "https://www.fastobras.com.br/" },
+  { imagem: imagem("/banners/banner-steel-conecta-desktop.webp"), imagem_mobile: imagem("/banners/banner-steel-conecta-mobile.webp"),
+    alt: "Steel Conecta: execução de obras em steel frame", link: "/steel-conecta" },
+  { imagem: imagem("/banners/banner-franquias-fast-desktop.webp"), imagem_mobile: imagem("/banners/banner-franquias-fast-mobile.webp"),
+    alt: "Franquias do Grupo Fast: Fast Loja e Steel Conecta", link: "/virar-franqueado-fast" },
+  { imagem: imagem("/banners/banner-ecoframe-desktop.webp"), imagem_mobile: imagem("/banners/banner-ecoframe-mobile.webp"),
+    alt: "EcoFrame: esquadrias de PVC e portas internas", link: "https://esquadrias.fastsistemasconstrutivos.com.br/" },
+  { imagem: imagem("/banners/banner-unity-company-desktop.webp"), imagem_mobile: imagem("/banners/banner-unity-company-mobile.webp"),
+    alt: "Unity Company: marketing e geração de demanda do Grupo Fast", link: "/sobre" },
+  { imagem: imagem("/banners/banner-logexpress-desktop.webp"), imagem_mobile: imagem("/banners/banner-logexpress-mobile.webp"),
+    alt: "LogExpress: logística e transporte de materiais", link: "/sobre" },
+  { imagem: imagem("/banners/banner-fast-import-desktop.webp"), imagem_mobile: imagem("/banners/banner-fast-import-mobile.webp"),
+    alt: "Fast Import: importação para construção a seco", link: "/sobre" },
 ];
 
 // Fotos dos produtos (fundo transparente), mostradas inteiras sobre fundo cinza-claro no card da Home.
@@ -103,9 +115,9 @@ export const CAMPOS: { version: 1; sections: Secao[] } = {
   sections: [
     {
       key: "banners", label: "Banners da home",
-      help: "Carrossel do topo da home, na ordem em que aparecem. Use artes de 1920×800 no computador e 828×1104 no celular.",
+      help: "Carrossel do topo da home, na ordem em que aparecem. Use artes de 2172×724 no computador e 1200×1800 no celular.",
       fields: [{
-        key: "itens", label: "Banners", type: "list", item_label: "Banner", item_title: "alt", max_items: 8,
+        key: "itens", label: "Banners", type: "list", item_label: "Banner", item_title: "alt", max_items: 12,
         fields: [
           { key: "imagem", label: "Arte para computador", type: "image" },
           { key: "imagem_mobile", label: "Arte para celular", type: "image", help: "Opcional: sem ela, o celular mostra a arte de computador." },

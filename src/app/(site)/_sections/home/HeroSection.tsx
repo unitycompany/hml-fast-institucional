@@ -150,10 +150,11 @@ const HeroContainer = styled.section`
       }
 
       /* Celular sem arte própria: mostra a arte deitada inteira (mesma proporção do computador).
-         Celular com arte própria (em pé, 750×1200 — campo "Arte para celular" do CMS ou imagem_mobile
-         em src/content/editavel.ts): banner alto, como nos banners antigos. */
-      @media (max-width: 768px) {
-        & .banner__frame:has(.banner__image--mobile) { aspect-ratio: auto; height: 62svh; }
+         Celular com arte própria (em pé, 1200×1800 — campo "Arte para celular" do CMS ou imagem_mobile
+         em src/content/editavel.ts): mesma proporção da arte, sem cortar logo nem texto. Só até 560px:
+         em tela maior a arte em pé passaria da altura da tela. A caixa reservada fica no page.tsx (.hero-ponta). */
+      @media (max-width: 560px) {
+        & .banner__frame:has(.banner__image--mobile) { aspect-ratio: 2 / 3; }
       }
 
       & .banner__image {
@@ -165,7 +166,7 @@ const HeroContainer = styled.section`
       }
 
       & .banner__image--desktop {
-        @media (max-width: 768px) {
+        @media (max-width: 560px) {
           display: none !important;
         }
       }
@@ -173,7 +174,7 @@ const HeroContainer = styled.section`
       & .banner__image--mobile {
         display: none !important;
 
-        @media (max-width: 768px) {
+        @media (max-width: 560px) {
           display: block !important;
         }
       }
@@ -237,26 +238,31 @@ export default function HeroSection() {
           <SwiperSlide key={banner.id} aria-label={`Banner ${index + 1}: ${t(banner.alt)}`}>
             <Link className="banner__link" href={rota(banner.redirectUrl)} aria-label={`${t("Ver mais:")} ${t(banner.alt)}`} {...(banner.redirectUrl.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
               <div className="banner__frame">
+                {/* unoptimized: a arte já sai pronta em WebP (qualidade 93). O otimizador comprimia de novo e
+                    borrava o texto. Com arte de celular, "lazy" evita baixar a que está escondida. */}
                 <PublicImage
+                  unoptimized
                   className={`banner__image ${banner.imageMobile ? "banner__image--desktop" : ""}`}
                   src={imagemDoIdioma(banner.image, idioma)}
                   alt={t(banner.alt)}
                   title={t(banner.alt)}
                   fill
-                  sizes="(max-width: 768px) 0vw, 100vw"
-                  loading={index === 0 ? "eager" : "lazy"}
-                  priority={index === 0}
+                  sizes={banner.imageMobile ? "(max-width: 560px) 0vw, 100vw" : "100vw"}
+                  loading={index === 0 && !banner.imageMobile ? "eager" : "lazy"}
+                  priority={index === 0 && !banner.imageMobile}
+                  fetchPriority={index === 0 ? "high" : undefined}
                 />
                 {banner.imageMobile && (
                   <PublicImage
+                    unoptimized
                     className="banner__image banner__image--mobile"
                     src={imagemDoIdioma(banner.imageMobile, idioma)}
                     alt={t(banner.alt)}
                     title={t(banner.alt)}
                     fill
-                    sizes="(max-width: 768px) 100vw, 0vw"
-                    loading={index === 0 ? "eager" : "lazy"}
-                    priority={index === 0}
+                    sizes="(max-width: 560px) 100vw, 0vw"
+                    loading="lazy"
+                    fetchPriority={index === 0 ? "high" : undefined}
                   />
                 )}
               </div>
