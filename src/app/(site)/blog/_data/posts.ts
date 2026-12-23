@@ -80,6 +80,18 @@ export function getCategories(): string[] {
   return [...new Set(BLOG_POSTS.map((p) => p.category))];
 }
 
+/** Filtro que junta os artigos novos de todas as categorias. */
+export const NOVIDADES = "Novidades";
+const DIAS_DE_NOVIDADE = 30;
+
+/** Artigos do filtro Novidades: publicados nos últimos 30 dias, mais os sem categoria no CMS (que chegam como
+    "Novidades"). Se não houver nenhum, os 6 mais recentes, para o filtro nunca abrir vazio. Espera a lista já ordenada. */
+export function novidades<T extends BlogPost>(posts: T[], hoje = new Date()): T[] {
+  const limite = hoje.getTime() - DIAS_DE_NOVIDADE * 24 * 60 * 60 * 1000;
+  const novos = posts.filter((p) => p.category === NOVIDADES || new Date(p.publishedAt + "T12:00:00").getTime() >= limite);
+  return novos.length ? novos : posts.slice(0, 6);
+}
+
 /** Retorna posts relacionados (mesma categoria primeiro, depois outros) */
 export function getRelatedPosts(currentSlug: string, limit = 6): BlogPost[] {
   const current = BLOG_POSTS.find((p) => p.slug === currentSlug);

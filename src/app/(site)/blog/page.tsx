@@ -10,7 +10,7 @@ import Text from "@/components/ui/Text";
 import PublicImage from "@/components/ui/PublicImage";
 import CarrosselMobile from "@/components/ui/CarrosselMobile";
 import { useSectionMotion } from "@/utils/motion";
-import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync, juntarPosts } from "./_data/posts";
+import { getAllPosts, getFeaturedPost, getCategories, formatDateBR, getAllPostsAsync, getFeaturedPostAsync, getCategoriesAsync, juntarPosts, novidades, NOVIDADES } from "./_data/posts";
 import { useArtigosDoCms } from "@/components/ConteudoCms";
 import type { BlogPost } from "./_data/posts";
 import { useIdioma } from "@/i18n/useIdioma";
@@ -494,13 +494,14 @@ export default function BlogPage() {
   const artigosCms = useArtigosDoCms();
   const isSearching = searchQuery.trim().length > 0;
   const postsVisiveis = useMemo(() => juntarPosts(allPosts, artigosCms).map(traduzir), [allPosts, artigosCms, emEspanhol]); // eslint-disable-line react-hooks/exhaustive-deps
-  const categoriasVisiveis = useMemo(() => [...new Set([...categories, ...artigosCms.map((p) => p.category)])], [categories, artigosCms]);
+  const categoriasVisiveis = useMemo(() => [...new Set([NOVIDADES, ...categories, ...artigosCms.map((p) => p.category)])], [categories, artigosCms]);
   const destaque = traduzir(featuredPost);
 
   const filteredPosts = useMemo(() => {
     // Ao pesquisar, inclui todos os posts (inclusive o featured)
     let posts = isSearching ? postsVisiveis : postsVisiveis.filter((p) => p.slug !== destaque.slug);
-    if (activeCategory) posts = posts.filter((p) => p.category === activeCategory);
+    if (activeCategory === NOVIDADES) posts = novidades(posts);
+    else if (activeCategory) posts = posts.filter((p) => p.category === activeCategory);
     if (isSearching) {
       const q = searchQuery.trim().toLowerCase();
       posts = posts.filter(

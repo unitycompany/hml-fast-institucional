@@ -15,6 +15,7 @@ export const BLOG_ES: Dicionario = {
   "Forros": "Cielorrasos",
   "Acústica": "Acústica",
   "Pisos": "Pisos",
+  "Novidades": "Novedades",
   // categorias dos artigos trazidos do blog da FAST Sistemas (11/12/2026)
   "Materiais e Obra": "Materiales y obra",
   "Sistema Drywall": "Sistema drywall",
