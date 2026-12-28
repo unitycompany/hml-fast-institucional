@@ -1001,7 +1001,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     color: #FFFFFF !important;
 }
 
-/* ── Faixa "Conheça as soluções do Grupo Fast": vermelho escuro da marca (#7D1715), texto branco ── */
+/* ── Botão principal de faixa (ex.: "Nossas lojas" no Sobre): vermelho escuro da marca (#7D1715), texto branco ── */
 .app-shell .btn-grupo.btn-grupo.btn-grupo {
     --btn-color: #7D1715 !important;
     --btn-on: #FFFFFF !important;

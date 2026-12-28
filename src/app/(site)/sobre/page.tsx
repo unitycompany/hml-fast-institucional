@@ -20,7 +20,6 @@ export default function SobrePage() {
     <HeroSection/>
     <Range />
     <EcosystemSection />
-<ContextualCta kind="ecosystem" slot="after-ecosystem" />
     <MvvSection/>
 <ContextualCta kind="stores" slot="after-values" />
     <WaySection />

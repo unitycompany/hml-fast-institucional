@@ -3,10 +3,10 @@
 import styled from "@emotion/styled";
 import { usePathname } from "next/navigation";
 import { useIdioma } from "@/i18n/useIdioma";
-import { LINKS_GRUPO, PAGINA_FRANQUEADO } from "@/components/layout/_data/menuPrincipal";
+import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 import { slugRastreio, trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
-import { ArrowRightIcon, ShoppingCartSimpleIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon, ShoppingCartSimpleIcon, MapPinIcon } from "@phosphor-icons/react/dist/ssr";
 
 type Copy = readonly [string, string];
 
@@ -123,39 +123,6 @@ const content: Record<string, Content> = {
     actions: [contact]
   },
 
-  ecosystem: {
-    title: [
-      "Conheça as soluções do Grupo Fast",
-      "Conoce las soluciones del Grupo Fast"
-    ],
-    description: [
-      "Da fabricação aos projetos de casas e oportunidades de franquia.",
-      "Desde la fabricación hasta proyectos de casas y franquicias."
-    ],
-    actions: [
-      {
-        key: "homes",
-        label: ["Conheça a Fast Homes", "Conoce Fast Homes"],
-        href: LINKS_GRUPO.fastHomes
-      },
-      {
-        key: "franchise",
-        label: ["Seja um franqueado", "Ser franquiciado"],
-        href: PAGINA_FRANQUEADO
-      },
-      LINKS_GRUPO.maxSteel
-        ? {
-            key: "factory",
-            label: ["Conheça a Max Steel", "Conoce Max Steel"],
-            href: LINKS_GRUPO.maxSteel
-          }
-        : {
-            key: "factory-contact",
-            label: ["Saiba mais sobre a fábrica", "Conoce nuestra fábrica"],
-            contact: true
-          }
-    ]
-  },
 
   franchise: {
     title: [
@@ -339,8 +306,8 @@ export default function ContextualCta({
     value[idioma === "es" ? 1 : 0];
 
   return (
-    /* "shop" (Tudo para sua obra em um só lugar): card vermelho com faixas diagonais (estilo no globals.css) */
-    <Band className={kind === "shop" ? "fast-cta-fullwidth fast-cta--loja" : "fast-cta-fullwidth"} aria-label={pick(data.title)}>
+    /* "shop" (Tudo para sua obra em um só lugar) e "stores" (Encontre a Fast perto de você): card vermelho com faixas diagonais (estilo no globals.css) */
+    <Band className={kind === "shop" || kind === "stores" ? "fast-cta-fullwidth fast-cta--loja" : "fast-cta-fullwidth"} aria-label={pick(data.title)}>
       <div className="fast-cta-copy">
         <p className="fast-cta-title">
           {pick(data.title)}
@@ -387,10 +354,8 @@ export default function ContextualCta({
           return (
             <a
               key={action.key}
-              /* faixa "Grupo Fast": só "Seja um franqueado" em vermelho escuro (principal);
-                 Fast Homes e Max Steel ficam brancos com contorno preto (secundário), como nas outras faixas */
               /* loja online: vermelho de destaque #D21217 com carrinho e seta (classe no globals.css) */
-              className={kind === "ecosystem" ? (action.key === "franchise" ? "fast-cta-action btn-grupo" : "fast-cta-action") : kind === "shop" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
+              className={kind === "shop" || kind === "stores" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
               href={url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
@@ -401,6 +366,7 @@ export default function ContextualCta({
               {label}
               {/* carrinho só nos botões que levam à loja online, depois do texto */}
               {action.key === "shop" && <ShoppingCartSimpleIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
+              {action.key === "stores" && <MapPinIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
               {/* seta só nos botões vermelhos da loja das outras faixas (no card da loja, só o carrinho) */}
               {kind !== "shop" && action.key === "shop" && <ArrowRightIcon className="fast-cta-seta" weight="bold" aria-hidden="true" />}
             </a>
