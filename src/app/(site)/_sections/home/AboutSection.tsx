@@ -82,11 +82,11 @@ const AboutSectionContainer = styled(motion.section)`
             height: auto;
             cursor: zoom-in;
 
-            /* no celular a foto fica um pouco menor (quadrada em vez de 3:4), centrada na fachada */
+            /* no celular, recorte 4:3 próprio, com as duas pessoas inteiras */
             @media (max-width: 768px) {
-                aspect-ratio: 1 / 1;
+                aspect-ratio: 4 / 3;
                 object-fit: cover;
-                object-position: center 55%;
+                object-position: center;
             }
         }
     }
@@ -167,7 +167,7 @@ export default function AboutSection() {
     const { t } = useIdioma();
     const sectionMotion = useSectionMotion();
     const c = useConteudo().sobre;
-    const fachadaAlt = t(c.foto.alt);
+    const fotoAlt = t(c.foto.alt);
 
     return <AboutSectionContainer id="about" aria-label={t("Sobre a Fast Sistemas Construtivos")} {...sectionMotion}>
     <header className="texts">
@@ -182,16 +182,15 @@ export default function AboutSection() {
         <source
             media="(max-width: 768px)"
             srcSet={c.foto_mobile.url}
-            width={828}
-            height={1104}
+            width={965}
+            height={724}
         />
         <img
             src={c.foto.url}
             width={2000}
-            height={663}
-            alt={fachadaAlt}
-            title={t("Loja Fast Sistemas Construtivos")}
-            onClick={({ currentTarget }) => openLightbox(currentTarget.currentSrc || currentTarget.src, fachadaAlt)}
+            height={667}
+            alt={fotoAlt}
+            onClick={({ currentTarget }) => openLightbox(currentTarget.currentSrc || currentTarget.src, fotoAlt)}
         />
     </picture>
     <Numeros aria-label={t("Estatísticas da empresa")}>

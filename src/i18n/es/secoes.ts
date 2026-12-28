@@ -33,8 +33,7 @@ export const SECOES_ES: Record<string, string> = {
   "Equipe da Fast Sistemas Construtivos trabalhando em uma obra de construção a seco":
     "Equipo de Fast Sistemas Construtivos trabajando en una obra de construcción en seco",
   "Equipe Fast em obra": "Equipo Fast en obra",
-  "Fachada de uma loja Fast Sistemas Construtivos com drywall, steel frame e acústica":
-    "Fachada de una tienda Fast Sistemas Construtivos con drywall, steel frame y acústica",
+  "Profissionais com capacete e projeto em mãos em uma obra de steel frame": "Profesionales con casco y plano en mano en una obra de steel frame",
   "Loja Fast Sistemas Construtivos": "Tienda Fast Sistemas Construtivos",
   "Ecossistema Fast: Max Steel, Fast Sistemas, Fast Franquias, Fast Distribuição e Atacado, LogExpress, Fast Obras, EcoFrame, Steel Conecta, Unity Company, Fast Homes, Fast Import e Loja Fast Paraguai":
     "Ecosistema Fast: Max Steel, Fast Sistemas, Fast Franquicias, Fast Distribución y Mayorista, LogExpress, Fast Obras, EcoFrame, Steel Conecta, Unity Company, Fast Homes, Fast Import y Tienda Fast Paraguay",
