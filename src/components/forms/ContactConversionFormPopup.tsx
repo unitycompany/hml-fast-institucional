@@ -110,6 +110,7 @@ const Container = styled.dialog`
     /* topo cinza com os símbolos da Fast translúcidos nas laterais (mesmo fundo do topo do /contato) */
     & .form__faixa {
         position: relative;
+        flex: none; /* com muitos campos o formulário rola; o topo não encolhe */
         overflow: hidden;
         padding: 22px 64px 24px 24px;
         color: #191A1A;
