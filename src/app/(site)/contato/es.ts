@@ -63,4 +63,5 @@ export const CONTATO_ES: Dicionario = {
   "Falar no WhatsApp": "Hablar por WhatsApp",
   "Dados enviados! Abrindo o WhatsApp…": "¡Datos enviados! Abriendo WhatsApp…",
   "Se não abrir, toque aqui.": "Si no se abre, toca aquí.",
+  "+55 (00) 00000-0000": "WhatsApp con código de país",
 };

@@ -10,8 +10,10 @@
 import { getAttribution, getAttributionContext } from "./attribution";
 import { trackLead, trackPhoneClick } from "./cta";
 
-const WEBHOOK_URL =
-  "https://n8n.unitycompany.com.br/webhook/fastsistemas/formularios-dos-sites";
+/** Destino do código. NEXT_PUBLIC_FORM_WEBHOOK (só em teste local) desvia todos os formulários do site. */
+export const destinoDoCodigo = (url: string) => process.env.NEXT_PUBLIC_FORM_WEBHOOK || url;
+
+const WEBHOOK_URL = destinoDoCodigo("https://n8n.unitycompany.com.br/webhook/fastsistemas/formularios-dos-sites");
 
 const SITE_DOMAIN = "fastsistemasconstrutivos.com.br";
 
@@ -93,7 +95,9 @@ function nowBrazil(): { iso: string; br: string } {
 }
 
 function phoneRaw(digits: string): string {
-  return digits.replace(/\D/g, "").replace(/^55/, "");
+  // o 55 só é o código do país quando sobra um telefone inteiro depois dele (existe o DDD 55, no RS)
+  const d = digits.replace(/\D/g, "");
+  return d.length > 11 ? d.replace(/^55/, "") : d;
 }
 
 function phoneE164(digits: string): string {
@@ -242,16 +246,38 @@ export function buildFormPayload(opts: BuildPayloadOptions): WebhookFormPayload 
 // Envio ao webhook
 // ────────────────────────────────────────────────────────
 
-export async function submitToWebhook(payload: WebhookFormPayload): Promise<void> {
-  const res = await fetch(WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify([payload]),
-  });
+const CMS_TIMEOUT_MS = 12_000;
 
-  if (!res.ok) {
-    throw new Error(`Webhook respondeu com status ${res.status}`);
+/**
+ * Entrega um formulário: primeiro ao CMS, que repassa ao webhook cadastrado lá; sem webhook, com erro
+ * ou sem resposta, ao destino do código. Só falha se os dois falharem.
+ */
+export async function entregar(urlCms: string, corpo: unknown, peloCodigo: () => Promise<void>): Promise<void> {
+  if (urlCms) {
+    const controle = new AbortController();
+    const relogio = window.setTimeout(() => controle.abort(), CMS_TIMEOUT_MS);
+    try {
+      const res = await fetch(urlCms, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), signal: controle.signal,
+      });
+      if (res.ok && (await res.json())?.ok === true) return;
+    } catch {
+      // CMS fora do ar ou lento: segue para o destino do código
+    } finally {
+      window.clearTimeout(relogio);
+    }
   }
+  await peloCodigo();
+}
+
+/** POST simples ao destino do código. */
+export async function postarNoCodigo(url: string, corpo: unknown): Promise<void> {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  if (!res.ok) throw new Error(`Webhook respondeu com status ${res.status}`);
+}
+
+export async function submitToWebhook(payload: WebhookFormPayload, urlCms = ""): Promise<void> {
+  await entregar(urlCms, [payload], () => postarNoCodigo(WEBHOOK_URL, [payload]));
 
   // Lead confirmado → dataLayer (GTM/GA4/Google Ads). Disparado aqui, num ponto só,
   // para cobrir todos os formulários — inclusive os que não redirecionam para /obrigado

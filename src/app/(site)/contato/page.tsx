@@ -2,13 +2,14 @@
 import Text from "@/components/ui/Text";
 import styled from "@emotion/styled";
 import Link from "next/link";
-import Input from "@/components/forms/Input";
+import { AvisoDoFormulario, CamposDoFormulario } from "@/components/forms/CampoDoFormulario";
+import { useFormulario } from "@/components/ConteudoCms";
+import { digitosDoTelefone, novoEnvio, respostaDe, respostaOk, respostasExtras } from "@/content/formularios";
 import Button from "@/components/ui/Button";
 import {
     CaretDownIcon,
     ChatCircleTextIcon,
     DotsThreeCircleIcon,
-    EnvelopeIcon,
     EnvelopeSimpleIcon,
     HandshakeIcon,
     HouseLineIcon,
@@ -16,13 +17,11 @@ import {
     MapTrifoldIcon,
     PackageIcon,
     PaperPlaneTiltIcon,
-    PhoneCallIcon,
     StorefrontIcon,
-    User,
     WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa6";
-import { ESTADOS_BR, MOTIVOS_CONTATO, mensagemWhatsApp } from "@/components/forms/motivosContato";
+import { MOTIVOS_CONTATO, mensagemWhatsApp } from "@/components/forms/motivosContato";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import STORE_UNITS, { type StoreUnit } from "../lojas/_data/storesDb";
@@ -33,25 +32,6 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { CONTATO_ES } from "./es";
 
 type SubmitState = "idle" | "loading" | "success" | "error";
-
-function formatBrPhoneWithFixedCountry(input: string) {
-    let digits = input.replace(/\D/g, "");
-    if (digits.startsWith("55")) digits = digits.slice(2);
-    digits = digits.slice(0, 11);
-
-    const ddd = digits.slice(0, 2);
-    const rest = digits.slice(2);
-
-    if (!ddd) return "+55";
-    if (!rest) return `+55 (${ddd})`;
-
-    const isMobile = rest.length > 8;
-    const first = isMobile ? rest.slice(0, 5) : rest.slice(0, 4);
-    const second = isMobile ? rest.slice(5, 9) : rest.slice(4, 8);
-    const formattedNumber = second ? `${first}-${second}` : first;
-
-    return `+55 (${ddd}) ${formattedNumber}`;
-}
 
 const ContactContainer = styled.div`
     display: flex;
@@ -1008,6 +988,15 @@ const ContactContainer = styled.div`
         &:focus-within { outline: none; border-color: #191A1A; }
         & > svg { width: 18px; height: 18px; color: #6B6B6B; }
     }
+
+    & .campo__area {
+        padding: 12px 14px;
+        border-color: #D9D9D9;
+        border-radius: 8px;
+        background: #FFFFFF;
+        font-size: 15px;
+    }
+    & .campo--largo { grid-column: 1 / -1; }
     & .ct__linha-local {
         grid-column: 1 / -1;
         display: grid;
@@ -1068,6 +1057,16 @@ const email = "atendimento@fastsistemasconstrutivos.com.br";
 const phone = "+55 (21) 99288-2282";
 const adress = "Avenida Roberto Silveira, 251 - Centro, Miguel Pereira - RJ, CEP 26900-000";
 
+// id e name de sempre dos campos do código
+const ATRIBUTOS = {
+    nome: { id: "contact-name", name: "name" },
+    email: { id: "contact-email", name: "email", autoComplete: "email" },
+    telefone: { id: "contact-whatsapp", name: "whatsapp", autoComplete: "tel" },
+    motivo: { id: "contact-motivo", name: "motivo" },
+    estado: { id: "contact-estado", name: "estado", autoComplete: "address-level1" },
+    cidade: { id: "contact-cidade", name: "cidade", autoComplete: "address-level2" },
+};
+
 export default function ContactPage() {
 
     const { t, rota, idioma } = useIdioma(CONTATO_ES);
@@ -1080,14 +1079,13 @@ export default function ContactPage() {
 
     const companyRef = useRef<HTMLDivElement | null>(null);
     const [isCompanyOpen, setIsCompanyOpen] = useState(false);
-    // motivo do contato (valor sempre em português, é o que vai para o CRM)
-    const [motivo, setMotivo] = useState<string>("");
-    const [formEstado, setFormEstado] = useState("");
-    const [formCidade, setFormCidade] = useState("");
-
-    const [formName, setFormName] = useState("");
-    const [formEmail, setFormEmail] = useState("");
-    const [formWhatsappDigits, setFormWhatsappDigits] = useState("");
+    // campos, textos e destino editáveis no CMS (content/formularios.ts); as respostas ficam em português
+    const form = useFormulario("contato", t);
+    const [valores, setValores] = useState<Record<string, string>>({});
+    const envio = useRef({ de: "", id: "" });
+    const [tentou, setTentou] = useState(false);
+    const campoMotivo = form.campos.find((c) => c.original && c.chave === "motivo" && c.tipo === "escolha");
+    const motivo = valores.motivo ?? "";
     const [agreed, setAgreed] = useState(false);
     const [submitState, setSubmitState] = useState<SubmitState>("idle");
     const [submitError, setSubmitError] = useState<string | null>(null);
@@ -1107,9 +1105,12 @@ export default function ContactPage() {
       return () => observer.disconnect();
     }, [trackView]);
 
-    // Motivos do contato: "valor" vai para o CRM (pt); "curto" é o rótulo das pílulas do topo.
+    // Botões do topo: as opções do campo "Motivo do contato", com o rótulo curto e o ícone das que são do código.
     const ICONES_MOTIVO = { varejo: StorefrontIcon, atacado: PackageIcon, casas: HouseLineIcon, franquia: HandshakeIcon, outro: DotsThreeCircleIcon };
-    const MOTIVOS = MOTIVOS_CONTATO.map((m) => ({ ...m, icone: ICONES_MOTIVO[m.id] }));
+    const MOTIVOS = (campoMotivo?.opcoes ?? []).map((o) => {
+        const m = MOTIVOS_CONTATO.find((x) => x.valor === o.valor);
+        return { valor: o.valor, label: o.label, curto: m && o.label === t(m.valor) ? t(m.curto) : o.label, icone: ICONES_MOTIVO[m?.id ?? "outro"] };
+    });
 
     const filteredStores = useMemo(() => {
         const rawQ = storeQuery.trim();
@@ -1182,20 +1183,7 @@ export default function ContactPage() {
         };
     }, []);
 
-    const isFormValid = useMemo(() => {
-        const looksLikeEmail = /.+@.+\..+/.test(formEmail.trim());
-        const tamanhoFone = formWhatsappDigits.trim().length;
-        const hasPhone = idioma === "es" ? tamanhoFone >= 8 && tamanhoFone <= 15 : tamanhoFone >= 10;
-        return (
-            formName.trim().length > 1 &&
-            looksLikeEmail &&
-            hasPhone &&
-            motivo.length > 0 &&
-            formEstado.trim().length > 1 &&
-            formCidade.trim().length > 1 &&
-            agreed
-        );
-    }, [agreed, motivo, formEmail, formName, formEstado, formCidade, formWhatsappDigits, idioma]);
+    const isFormValid = agreed && form.campos.every((c) => respostaOk(c, valores, idioma));
 
     const phoneDigits = phone.replace(/\D/g, "");
     const whatsappUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(idioma === "es" ? "¡Hola! Vengo de la página de contacto del sitio de Fast Sistemas Construtivos y me gustaría hablar sobre un proyecto. ¿Pueden ayudarme?" : "Olá! Vim pela página de contato do site da Fast Sistemas Construtivos e gostaria de falar sobre um projeto. Podem me ajudar?")}`;
@@ -1203,7 +1191,7 @@ export default function ContactPage() {
 
     const escolherMotivo = (valor: string) => {
         trackStart();
-        setMotivo(valor);
+        setValores((v) => ({ ...v, motivo: valor }));
         formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
@@ -1216,29 +1204,29 @@ export default function ContactPage() {
             <img className="ct__deco ct__deco--esq" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="ct__deco ct__deco--dir" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" />
-            <Text as="h1" className="ct__titulo" id="ct-titulo">{t("Como podemos ajudar?")}</Text>
-            <Text as="p" className="ct__sub">{t("Escolha o motivo do contato e fale com nosso time pelo WhatsApp.")}</Text>
-            <ul className="ct__assuntos">
-                {MOTIVOS.map(({ valor, curto, icone: Icone }) => (
+            <Text as="h1" className="ct__titulo" id="ct-titulo">{form.textos.pagina_titulo}</Text>
+            <Text as="p" className="ct__sub">{form.textos.pagina_texto}</Text>
+            {MOTIVOS.length ? <ul className="ct__assuntos">
+                {MOTIVOS.map(({ valor, label, curto, icone: Icone }) => (
                     <li key={valor}>
                         <button
                             type="button"
                             className="ct__assunto"
                             aria-pressed={motivo === valor}
-                            aria-label={t(valor)}
+                            aria-label={label}
                             onClick={() => escolherMotivo(valor)}
                         >
                             <Icone aria-hidden="true" />
-                            {t(curto)}
+                            {curto}
                         </button>
                     </li>
                 ))}
-            </ul>
+            </ul> : null}
         </section>
 
         <div className="ct__cards contact__container">
             <div className="ct__card">
-            <Text as="h2" className="ct__card-titulo">{t("Fale com um atendente")}</Text>
+            <Text as="h2" className="ct__card-titulo">{form.textos.titulo}</Text>
             <form
                 ref={formRef}
                 className="contact__container-form"
@@ -1257,26 +1245,34 @@ export default function ContactPage() {
                     setSubmitState("loading");
 
                     try {
+                        const de = (chave: string) => respostaDe(chave, form.campos, valores, idioma);
+                        const fone = digitosDoTelefone(de("telefone"), idioma);
+                        envio.current = novoEnvio(envio.current, valores);
                         const payload = buildFormPayload({
                             formTag: "CONTATO",
                             formName: "Contato - Página de Contato",
-                            name: formName.trim(),
-                            email: formEmail.trim(),
-                            phone: formWhatsappDigits,
+                            name: de("nome"),
+                            email: de("email"),
+                            phone: fone,
                             extra: {
-                                motivo,
-                                subject: motivo,
-                                estado: formEstado.trim(),
-                                cidade: formCidade.trim(),
-                                ...(idioma === "es" ? { phone_raw: formWhatsappDigits, phone_e164: `+${formWhatsappDigits}` } : {}),
+                                motivo: de("motivo"),
+                                subject: de("motivo"),
+                                estado: de("estado"),
+                                cidade: de("cidade"),
+                                ...(idioma === "es" ? { phone_raw: fone, phone_e164: fone && `+${fone}` } : {}),
+                                submission_id: envio.current.id,
+                                campos_extras: respostasExtras(form.campos, valores, idioma),
                             },
                         });
 
-                        await submitToWebhook(payload);
+                        await submitToWebhook(payload, form.urlCms);
                         trackSubmit();
 
                         // Depois do envio, segue direto para o WhatsApp do pré-vendas com os dados do lead.
-                        const texto = mensagemWhatsApp(idioma, { nome: formName, cidade: formCidade, estado: formEstado, motivo: idioma === "es" ? t(motivo) : motivo });
+                        const texto = mensagemWhatsApp(idioma, {
+                            nome: de("nome"), cidade: de("cidade"), estado: de("estado"),
+                            motivo: campoMotivo?.opcoes.find((o) => o.valor === motivo)?.label ?? de("motivo"),
+                        });
                         const destinoWhats = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(texto)}`;
                         setWhatsLead(destinoWhats);
                         setSubmitState("success");
@@ -1289,129 +1285,15 @@ export default function ContactPage() {
                 }}
             >
                 <div className="contactForm__grid ct__campos">
-                    <div className="ct__campo">
-                        <span className="ct__legenda" aria-hidden="true">{t("Nome completo")}</span>
-                        <Input
-                            className="contactForm__input"
-                            type="text"
-                            id="contact-name"
-                            name="name"
-                            placeholder={t("Digite seu nome")}
-                            icon={User}
-                            value={formName}
-                            onChange={(e) => { trackStart(); setFormName(e.currentTarget.value); }}
-                            aria-label={t("Nome completo")}
-                            required
-                        />
-                    </div>
-                    <div className="ct__campo">
-                        <span className="ct__legenda" aria-hidden="true">{t("E-mail")}</span>
-                        <Input
-                            className="contactForm__input"
-                            type="email"
-                            id="contact-email"
-                            name="email"
-                            placeholder={t("voce@exemplo.com")}
-                            icon={EnvelopeIcon}
-                            value={formEmail}
-                            onChange={(e) => { trackStart(); setFormEmail(e.currentTarget.value); }}
-                            autoComplete="email"
-                            aria-label={t("E-mail")}
-                            required
-                        />
-                    </div>
-                    <div className="ct__campo">
-                        <span className="ct__legenda" aria-hidden="true">WhatsApp</span>
-                        <Input
-                            className="contactForm__input"
-                            type="tel"
-                            id="contact-whatsapp"
-                            name="whatsapp"
-                            placeholder={idioma === "es" ? "WhatsApp con código de país" : "+55 (00) 00000-0000"}
-                            icon={PhoneCallIcon}
-                            inputMode="numeric"
-                            autoComplete="tel"
-                            aria-label="WhatsApp"
-                            value={idioma === "es" ? (formWhatsappDigits ? `+${formWhatsappDigits}` : "") : formatBrPhoneWithFixedCountry(formWhatsappDigits)}
-                            onChange={(e) => {
-                                const nextDigits = idioma === "es" ? e.currentTarget.value.replace(/\D/g, "").slice(0, 15) : e.currentTarget.value
-                                    .replace(/\D/g, "")
-                                    .replace(/^55/, "")
-                                    .slice(0, 11);
-                                trackStart();
-                                setFormWhatsappDigits(nextDigits);
-                            }}
-                            required
-                        />
-                    </div>
-                    <div className="ct__campo">
-                        <span className="ct__legenda" aria-hidden="true">{t("Motivo do contato")}</span>
-                        <label className="ct__select">
-                            <select
-                                id="contact-motivo"
-                                name="motivo"
-                                aria-label={t("Motivo do contato")}
-                                value={motivo}
-                                className={motivo ? "is-selected" : ""}
-                                onChange={(e) => { trackStart(); setMotivo(e.currentTarget.value); }}
-                                required
-                            >
-                                <option value="">{t("Selecione o motivo")}</option>
-                                {MOTIVOS_CONTATO.map((m) => <option key={m.id} value={m.valor}>{t(m.valor)}</option>)}
-                            </select>
-                            <CaretDownIcon className="ct__select-seta" aria-hidden="true" />
-                        </label>
-                    </div>
-                    <div className={`ct__linha-local ${idioma === "es" ? "ct__linha-local--meio" : ""}`}>
-                        <div className="ct__campo">
-                            <span className="ct__legenda" aria-hidden="true">{t("Estado")}</span>
-                            {idioma === "es" ? (
-                                <Input
-                                    className="contactForm__input"
-                                    type="text"
-                                    id="contact-estado"
-                                    name="estado"
-                                    placeholder={t("Sua região")}
-                                    autoComplete="address-level1"
-                                    aria-label={t("Estado")}
-                                    value={formEstado}
-                                    onChange={(e) => { trackStart(); setFormEstado(e.currentTarget.value); }}
-                                    required
-                                />
-                            ) : (
-                                <label className="ct__select">
-                                    <select
-                                        id="contact-estado"
-                                        name="estado"
-                                        aria-label={t("Estado")}
-                                        value={formEstado}
-                                        className={formEstado ? "is-selected" : ""}
-                                        onChange={(e) => { trackStart(); setFormEstado(e.currentTarget.value); }}
-                                        required
-                                    >
-                                        <option value="">UF</option>
-                                        {ESTADOS_BR.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
-                                    </select>
-                                    <CaretDownIcon className="ct__select-seta" aria-hidden="true" />
-                                </label>
-                            )}
-                        </div>
-                        <div className="ct__campo">
-                            <span className="ct__legenda" aria-hidden="true">{t("Cidade")}</span>
-                            <Input
-                                className="contactForm__input"
-                                type="text"
-                                id="contact-cidade"
-                                name="cidade"
-                                placeholder={t("Sua cidade")}
-                                autoComplete="address-level2"
-                                aria-label={t("Cidade")}
-                                value={formCidade}
-                                onChange={(e) => { trackStart(); setFormCidade(e.currentTarget.value); }}
-                                required
-                            />
-                        </div>
-                    </div>
+                    <CamposDoFormulario
+                        campos={form.campos}
+                        valores={valores}
+                        aoMudar={(chave, valor) => { trackStart(); setValores((v) => ({ ...v, [chave]: valor })); }}
+                        visual={{ campo: "ct__campo", legenda: "ct__legenda", input: "contactForm__input", select: "ct__select", seta: "ct__select-seta" }}
+                        atributos={ATRIBUTOS}
+                        prefixo="contact"
+                        linha={`ct__linha-local ${idioma === "es" ? "ct__linha-local--meio" : ""}`}
+                    />
                 </div>
 
                 <div className="contactForm__privacy">
@@ -1437,19 +1319,21 @@ export default function ContactPage() {
                     onClick={(e) => {
                         if (!isFormValid || submitState === "loading") {
                             e.preventDefault();
+                            setTentou(true);
                         }
                     }}
                 >
-                    {submitState === "loading" ? t("Enviando...") : t("Ir para o WhatsApp")}
+                    {submitState === "loading" ? t("Enviando...") : form.textos.botao}
                     <WhatsAppIcon className="fast-contact-icon" />
                 </Button>
 
+                {tentou ? <AvisoDoFormulario campos={form.campos} valores={valores} aceite={agreed} /> : null}
                 {submitState === "error" && submitError ? (
                     <div className="contactForm__feedback is-error">{submitError}</div>
                 ) : null}
                 {submitState === "success" ? (
                     <div className="contactForm__feedback is-success">
-                        {t("Dados enviados! Abrindo o WhatsApp…")}{" "}
+                        {form.textos.ok_texto}{" "}
                         {whatsLead ? <a href={whatsLead}>{t("Se não abrir, toque aqui.")}</a> : null}
                     </div>
                 ) : null}

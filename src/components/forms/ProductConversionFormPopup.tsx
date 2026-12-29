@@ -1,8 +1,10 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Text from "../ui/Text";
-import Input from "./Input";
-import { CheckIcon, EnvelopeIcon, PhoneCallIcon, User, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { AvisoDoFormulario, CamposDoFormulario } from "./CampoDoFormulario";
+import { useFormulario } from "@/components/ConteudoCms";
+import { digitosDoTelefone, novoEnvio, respostaDe, respostaOk, respostasExtras } from "@/content/formularios";
+import { CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import AnimatedCheckbox from "./AnimatedCheckbox";
 import Button from "../ui/Button";
 import styled from "@emotion/styled";
@@ -83,7 +85,9 @@ const Container = styled.dialog`
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        justify-content: center;
+        justify-content: safe center;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
         gap: 32px;
         width: min(420px, calc(100vw - 48px));
         max-width: 420px;
@@ -182,6 +186,8 @@ const Container = styled.dialog`
             justify-content: center;
             gap: 12px;
             flex-direction: column;
+
+            & .form__legenda { font: 600 12px/1.2 var(--font-body); color: #191A1A; }
 
             & .form__input {
                 width: 100%;
@@ -298,24 +304,12 @@ const Container = styled.dialog`
 
 type ContactSubmitState = "form" | "loading" | "success" | "error";
 
-function formatBrPhoneWithFixedCountry(input: string) {
-    let digits = input.replace(/\D/g, "");
-    if (digits.startsWith("55")) digits = digits.slice(2);
-    digits = digits.slice(0, 11);
-
-    const ddd = digits.slice(0, 2);
-    const rest = digits.slice(2);
-
-    if (!ddd) return "+55";
-    if (!rest) return `+55 (${ddd})`;
-
-    const isMobile = rest.length > 8;
-    const first = isMobile ? rest.slice(0, 5) : rest.slice(0, 4);
-    const second = isMobile ? rest.slice(5, 9) : rest.slice(4, 8);
-    const formattedNumber = second ? `${first}-${second}` : first;
-
-    return `+55 (${ddd}) ${formattedNumber}`;
-}
+// id e name de sempre dos campos do código
+const ATRIBUTOS = {
+    nome: { id: "name", name: "name" },
+    email: { id: "email", name: "email" },
+    telefone: { id: "tel", name: "tel", autoComplete: "tel" },
+};
 
 function truncateDescription(text: string, maxLength: number = 60): string {
     if (!text) return "";
@@ -329,22 +323,20 @@ export default function ProductConversionFormPopup() {
     const dialogRef = useRef<HTMLDialogElement | null>(null);
     const [submitState, setSubmitState] = useState<ContactSubmitState>("form");
     const [submitError, setSubmitError] = useState<string | null>(null);
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [telDigits, setTelDigits] = useState("");
+    // campos, textos e destino editáveis no CMS (content/formularios.ts)
+    const form = useFormulario("popup_produto", t);
+    const [valores, setValores] = useState<Record<string, string>>({});
+    const envio = useRef({ de: "", id: "" });
+    const [tentou, setTentou] = useState(false);
+    // com um campo novo ou renomeado, o texto dentro do campo não basta: aparecem os nomes
+    const comLegenda = form.campos.some((c) => !c.original || c.renomeado);
     const [agreed, setAgreed] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<ProductInfo | null>(null);
     const { trackView, trackStart, trackSubmit, reset: resetTracker } = useFormTracker("produto");
 
     const CONTACT_LOADING_MIN_MS = 2000;
 
-    const isValid = useMemo(() => {
-        const trimmedEmail = email.trim();
-        const looksLikeEmail = /.+@.+\..+/.test(trimmedEmail);
-        // Em /es: formato internacional, 8 a 15 dígitos.
-        const telefoneOk = idioma === "es" ? telDigits.length >= 8 : telDigits.trim().length >= 10;
-        return name.trim().length > 1 && looksLikeEmail && telefoneOk && agreed;
-    }, [name, email, telDigits, agreed, idioma]);
+    const isValid = agreed && form.campos.every((c) => respostaOk(c, valores, idioma));
 
     const lockBodyScroll = useCallback(() => {
         if (typeof document === "undefined") return;
@@ -376,6 +368,7 @@ export default function ProductConversionFormPopup() {
 
         setSubmitState("form");
         setSubmitError(null);
+        setTentou(false);
         resetTracker();
     }, [unlockBodyScroll, resetTracker]);
 
@@ -432,6 +425,7 @@ export default function ProductConversionFormPopup() {
             </motion.div>
             <form
                 id="contactForm"
+                data-lenis-prevent
                 onSubmit={async (e) => {
                     e.preventDefault();
 
@@ -448,14 +442,17 @@ export default function ProductConversionFormPopup() {
                     const startedAt = performance.now();
 
                     try {
+                        const de = (chave: string) => respostaDe(chave, form.campos, valores, idioma);
+                        const fone = digitosDoTelefone(de("telefone"), idioma);
+                        envio.current = novoEnvio(envio.current, [valores, selectedProduct?.productId]);
                         const payload = buildFormPayload({
                             formTag: "PRODUTO",
                             formName: selectedProduct
                                 ? `Produto - ${selectedProduct.productName}`
                                 : "Produto",
-                            name: name.trim(),
-                            email: email.trim(),
-                            phone: telDigits,
+                            name: de("nome"),
+                            email: de("email"),
+                            phone: fone,
                             extra: {
                                 product_id: selectedProduct?.productId ?? "",
                                 product_name: selectedProduct?.productName ?? "",
@@ -465,12 +462,14 @@ export default function ProductConversionFormPopup() {
                                 button_label: selectedProduct?.productName ?? "",
                                 button_page: window.location.pathname,
                                 button_section: "produto",
+                                submission_id: envio.current.id,
+                                campos_extras: respostasExtras(form.campos, valores, idioma),
                                 // Número internacional: o builder assume +55, então os mesmos campos vão com o número como foi digitado
-                                ...(idioma === "es" ? { phone_raw: telDigits, phone_e164: `+${telDigits}` } : {}),
+                                ...(idioma === "es" ? { phone_raw: fone, phone_e164: fone && `+${fone}` } : {}),
                             },
                         });
 
-                        await submitToWebhook(payload);
+                        await submitToWebhook(payload, form.urlCms);
                         trackSubmit();
 
                         const elapsed = performance.now() - startedAt;
@@ -503,7 +502,7 @@ export default function ProductConversionFormPopup() {
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
                         >
-                            <Text as="h1" className="form__title" id="product-form-title">{t("Tenho interesse")}</Text>
+                            <Text as="h1" className="form__title" id="product-form-title">{form.textos.titulo}</Text>
                             <p className="sr-only" id="product-form-description">
                                 {t("Preencha o formulário para demonstrar interesse no produto selecionado.")}
                             </p>
@@ -534,49 +533,13 @@ export default function ProductConversionFormPopup() {
                             )}
 
                             <div role="group" aria-label={t("Campos do formulário")}>
-                                <Input
-                                    className="form__input"
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    placeholder={t("Digite seu nome...")}
-                                    icon={User}
-                                    value={name}
-                                    onChange={(e) => { trackStart(); setName(e.currentTarget.value); }}
-                                    aria-label={t("Seu nome completo")}
-                                    aria-required="true"
-                                />
-                                <Input
-                                    className="form__input"
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    placeholder={t("Qual seu melhor e-mail?")}
-                                    icon={EnvelopeIcon}
-                                    value={email}
-                                    onChange={(e) => { trackStart(); setEmail(e.currentTarget.value); }}
-                                    aria-label={t("Seu melhor e-mail")}
-                                    aria-required="true"
-                                />
-                                <Input
-                                    className="form__input"
-                                    type="tel"
-                                    id="tel"
-                                    name="tel"
-                                    placeholder={t("(21) 98765-4321")}
-                                    icon={PhoneCallIcon}
-                                    inputMode={idioma === "es" ? "tel" : "numeric"}
-                                    autoComplete="tel"
-                                    value={idioma === "es" ? (telDigits ? `+${telDigits}` : "") : formatBrPhoneWithFixedCountry(telDigits)}
-                                    onChange={(e) => {
-                                        trackStart();
-                                        const nextDigits = idioma === "es"
-                                            ? e.currentTarget.value.replace(/\D/g, "").slice(0, 15)
-                                            : e.currentTarget.value.replace(/\D/g, "").replace(/^55/, "").slice(0, 11);
-                                        setTelDigits(nextDigits);
-                                    }}
-                                    aria-label={t("Seu número de WhatsApp com DDD")}
-                                    aria-required="true"
+                                <CamposDoFormulario
+                                    campos={form.campos}
+                                    valores={valores}
+                                    aoMudar={(chave, valor) => { trackStart(); setValores((v) => ({ ...v, [chave]: valor })); }}
+                                    visual={{ legenda: "form__legenda", input: "form__input", comLegenda }}
+                                    atributos={ATRIBUTOS}
+                                    prefixo="popup-produto"
                                 />
                             </div>
 
@@ -604,12 +567,14 @@ export default function ProductConversionFormPopup() {
                                     onClick={(e) => {
                                         if (!isValid) {
                                             e.preventDefault();
+                                            setTentou(true);
                                         }
                                     }}
                                 >
-                                    {t("Enviar interesse")}
+                                    {form.textos.botao}
                                 </Button>
                             </div>
+                            {tentou ? <AvisoDoFormulario campos={form.campos} valores={valores} aceite={agreed} /> : null}
                         </motion.div>
                     ) : null}
 

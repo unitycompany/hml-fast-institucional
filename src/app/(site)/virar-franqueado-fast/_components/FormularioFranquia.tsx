@@ -3,21 +3,23 @@
 /* Formulário de franquia — envia para o MESMO webhook e no MESMO formato da LP oficial
    (franquias.fastsistemasconstrutivos.com.br/empresario), para o lead chegar igual no CRM.
    Webhook e campos copiados do script FormularioLead da LP. Não alterar sem alinhar com
-   quem mantém o fluxo do n8n. */
+   quem mantém o fluxo do n8n.
+   Campos, textos e destino são editáveis no CMS FAST (content/formularios.ts): os campos criados lá vão
+   em `campos_extras`, e os do código continuam com os nomes de sempre. */
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { getAttribution, getAttributionContext } from "@/utils/attribution";
 import { useIdioma } from "@/i18n/useIdioma";
 import { trackLead } from "@/utils/cta";
-import { dadosDoNavegador, deviceInfo } from "@/utils/webhook";
+import { dadosDoNavegador, destinoDoCodigo, deviceInfo, entregar } from "@/utils/webhook";
+import { useFormulario } from "@/components/ConteudoCms";
+import { novoEnvio, resposta, respostaDe, respostasExtras, type CampoForm } from "@/content/formularios";
 import { FRANQUIA_ES } from "../es";
 
-const WEBHOOK_FRANQUIA = "https://n8n.unitycompany.com.br/webhook/formularios-franquia";
+const WEBHOOK_FRANQUIA = destinoDoCodigo("https://n8n.unitycompany.com.br/webhook/formularios-franquia");
 const TIMEOUT_MS = 12_000;
 
 const DDDS = new Set([11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99]);
-const ESTADOS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
-const CAPITAIS = ["A partir de R$ 300 mil", "De R$ 300 mil a R$ 500 mil", "Acima de R$ 500 mil"];
 
 const ERROS = {
   nome: "Digite seu nome e sobrenome.",
@@ -30,11 +32,15 @@ const ERROS = {
   estado: "Selecione o estado.",
   consentimento: "É necessário autorizar o contato para enviar.",
   envio: "Não conseguimos enviar agora. Verifique sua conexão e tente novamente em instantes.",
+  vazio: "Preencha este campo.",
   telefoneInternacional: "Digite o telefone com código do país e de área.",
 };
 
-type Campos = { nome: string; tel: string; email: string; capital: string; cidade: string; estado: string; consentimento: boolean };
-type Erros = Partial<Record<keyof Campos, string>>;
+type Erros = Record<string, string | undefined>;
+
+// id de sempre dos campos do código
+const ID: Record<string, string> = { telefone: "tel" };
+const AUTO: Record<string, string> = { nome: "name", email: "email", cidade: "address-level2" };
 
 function digitos(v: string) {
   const d = v.replace(/\D+/g, "");
@@ -105,30 +111,43 @@ export default function FormularioFranquia({
   const { rota, t, idioma } = useIdioma(FRANQUIA_ES);
   // Em espanhol o visitante pode ser de fora do Brasil: telefone internacional e opção "Outro país".
   const internacional = idioma === "es";
-  const [campos, setCampos] = useState<Campos>({ nome: "", tel: "", email: "", capital: "", cidade: "", estado: "", consentimento: false });
+  const form = useFormulario("franquia", t);
+  const [valores, setValores] = useState<Record<string, string>>({});
+  const [consentimento, setConsentimento] = useState(false);
   const [erros, setErros] = useState<Erros>({});
   const [estado, setEstado] = useState<"form" | "enviando" | "erro">("form");
+  const envio = useRef({ de: "", id: "" });
 
-  const set = <K extends keyof Campos>(k: K, v: Campos[K]) => {
-    setCampos((c) => ({ ...c, [k]: v }));
-    setErros((e) => ({ ...e, [k]: undefined }));
+  const set = (chave: string, valor: string) => {
+    setValores((v) => ({ ...v, [chave]: valor }));
+    setErros((e) => ({ ...e, [chave]: undefined }));
+  };
+
+  const problema = (c: CampoForm): string | undefined => {
+    const v = resposta(c, valores, idioma);
+    if (!v && !c.obrigatorio) return undefined;
+    if (c.tipo === "telefone") {
+      if (internacional) {
+        const d = v.replace(/\D+/g, "");
+        return d.length < 10 || d.length > 15 ? ERROS.telefoneInternacional : undefined;
+      }
+      const tel = validarTelefone(v);
+      return tel ? ERROS[tel] : undefined;
+    }
+    if (c.tipo === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? undefined : ERROS.email;
+    if (!c.original) return v ? undefined : ERROS.vazio;
+    if (c.chave === "nome") return v.split(/\s+/).filter((p) => p.length >= 2).length < 2 ? ERROS.nome : undefined;
+    if (c.chave === "cidade") return v.length < 2 ? ERROS.cidade : undefined;
+    return v ? undefined : ERROS[c.chave as "capital" | "estado"] ?? ERROS.vazio;
   };
 
   const validar = (): Erros => {
     const e: Erros = {};
-    if (campos.nome.trim().split(/\s+/).filter((p) => p.length >= 2).length < 2) e.nome = ERROS.nome;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(campos.email.trim())) e.email = ERROS.email;
-    if (internacional) {
-      const d = campos.tel.replace(/\D+/g, "");
-      if (d.length < 10 || d.length > 15) e.tel = ERROS.telefoneInternacional;
-    } else {
-      const tel = validarTelefone(campos.tel);
-      if (tel) e.tel = ERROS[tel];
+    for (const c of form.campos) {
+      const p = problema(c);
+      if (p) e[c.chave] = p;
     }
-    if (!campos.capital) e.capital = ERROS.capital;
-    if (campos.cidade.trim().length < 2) e.cidade = ERROS.cidade;
-    if (!campos.estado) e.estado = ERROS.estado;
-    if (!campos.consentimento) e.consentimento = ERROS.consentimento;
+    if (!consentimento) e.consentimento = ERROS.consentimento;
     return e;
   };
 
@@ -139,15 +158,19 @@ export default function FormularioFranquia({
     setErros(e);
     const primeiro = Object.keys(e)[0];
     if (primeiro) {
-      document.getElementById(`franquia-${primeiro}`)?.focus();
+      document.getElementById(idDo(primeiro))?.focus();
       return;
     }
 
     setEstado("enviando");
     const attr = getAttribution();
     const ctx = getAttributionContext();
-    const nome = campos.nome.trim();
-    const d = internacional ? campos.tel.replace(/\D+/g, "") : digitos(campos.tel);
+    const de = (chave: string) => respostaDe(chave, form.campos, valores, idioma);
+    const nome = de("nome");
+    const tel = de("telefone");
+    const capital = de("capital");
+    const d = internacional ? tel.replace(/\D+/g, "") : digitos(tel);
+    envio.current = novoEnvio(envio.current, valores);
     const pagina = window.location.href;
 
     // Mesmo formato da LP oficial (FormularioLead). Campos extras do institucional vêm no fim.
@@ -156,9 +179,9 @@ export default function FormularioFranquia({
       form_name: "Franquia",
       site: window.location.hostname,
       name: nome,
-      email: campos.email.trim(),
-      phone_raw: campos.tel.trim(),
-      phone_e164: internacional ? `+${d}` : d.length === 10 || d.length === 11 ? `+55${d}` : "",
+      email: de("email"),
+      phone_raw: tel,
+      phone_e164: internacional ? d && `+${d}` : d.length === 10 || d.length === 11 ? `+55${d}` : "",
       page_url: ctx.attribution_landing_url ?? pagina,
       submitted_at_iso: new Date().toISOString(),
       submitted_at_br: agoraBr(),
@@ -174,10 +197,10 @@ export default function FormularioFranquia({
       gad_source: attr.gad_source ?? "",
       gad_campaignid: attr.gad_campaignid ?? "",
       msclkid: attr.msclkid ?? "",
-      capital: campos.capital,
-      capital_investimento: campos.capital,
-      cidade: campos.cidade.trim(),
-      estado: campos.estado,
+      capital,
+      capital_investimento: capital,
+      cidade: de("cidade"),
+      estado: de("estado"),
       currentPageUrl: pagina,
       variante,
       publico,
@@ -188,10 +211,12 @@ export default function FormularioFranquia({
       igshid: attr.igshid ?? "",
       ...deviceInfo(),
       ...dadosDoNavegador(),
+      submission_id: envio.current.id,
+      campos_extras: respostasExtras(form.campos, valores, idioma),
     };
 
     try {
-      await enviar(payload);
+      await entregar(form.urlCms, [payload], () => enviar(payload));
       // generate_lead no formato padrão do site (cta.ts) + os campos da LP de franquias,
       // que o GTM já usa (sem dados pessoais).
       trackLead({
@@ -201,8 +226,8 @@ export default function FormularioFranquia({
         extra: {
           variante,
           publico,
-          capital_investimento: campos.capital,
-          estado: campos.estado,
+          capital_investimento: capital,
+          estado: de("estado"),
           utm_source: typeof payload.utm_source === "string" ? payload.utm_source : "",
         },
       });
@@ -215,70 +240,66 @@ export default function FormularioFranquia({
     }
   };
 
-  const campo = (id: keyof Campos) => ({
-    id: `franquia-${id}`,
-    "aria-invalid": erros[id] ? true : undefined,
-    "aria-describedby": erros[id] ? `franquia-${id}-erro` : undefined,
+  const idDo = (chave: string) => `franquia-${ID[chave] ?? chave}`;
+  const campo = (chave: string) => ({
+    id: idDo(chave),
+    "aria-invalid": erros[chave] ? true : undefined,
+    "aria-describedby": erros[chave] ? `${idDo(chave)}-erro` : undefined,
   });
-  const erro = (id: keyof Campos) =>
-    erros[id] ? <span className="form__erro" id={`franquia-${id}-erro`}>{t(erros[id]!)}</span> : null;
+  const erro = (chave: string) =>
+    erros[chave] ? <span className="form__erro" id={`${idDo(chave)}-erro`}>{t(erros[chave]!)}</span> : null;
+
+  const desenha = (c: CampoForm) => {
+    const valor = valores[c.chave] ?? "";
+    const rotulo = `${c.rotulo}${c.obrigatorio ? "" : ` (${t("opcional")})`}`;
+    const largo = ["texto_longo", "caixa"].includes(c.tipo) || (c.original && ["nome", "capital"].includes(c.chave));
+    if (c.tipo === "caixa") {
+      return (
+        <div key={c.chave} className="form__campo--largo">
+          <label className="form__consentimento">
+            <input {...campo(c.chave)} type="checkbox" checked={valor === "Sim"} onChange={(e) => set(c.chave, e.target.checked ? "Sim" : "")} />
+            <span>{rotulo}</span>
+          </label>
+          {erro(c.chave)}
+        </div>
+      );
+    }
+    const escrita = { ...campo(c.chave), value: valor, placeholder: c.exemplo || undefined, autoComplete: c.original ? AUTO[c.chave] : undefined };
+    return (
+      <label key={c.chave} className={`form__campo${largo ? " form__campo--largo" : ""}`}>
+        <span>{rotulo}</span>
+        {c.tipo === "escolha" ? (
+          <select {...campo(c.chave)} value={valor} onChange={(e) => set(c.chave, e.target.value)}>
+            <option value="">{c.exemplo || "—"}</option>
+            {/* o valor enviado ao CRM continua em português, igual ao da LP */}
+            {c.opcoes.map((o) => <option key={o.valor} value={o.valor}>{o.label}</option>)}
+          </select>
+        ) : c.tipo === "texto_longo" ? (
+          <textarea {...escrita} rows={3} onChange={(e) => set(c.chave, e.target.value)} />
+        ) : c.tipo === "telefone" ? (
+          <input {...escrita} type="tel" inputMode="tel" autoComplete={internacional ? "tel" : "tel-national"}
+            onChange={(e) => set(c.chave, internacional ? e.target.value : mascararTelefone(e.target.value))} />
+        ) : c.tipo === "numero" ? (
+          <input {...escrita} type="number" step="any" onChange={(e) => set(c.chave, e.target.value)} />
+        ) : (
+          <input {...escrita} type={c.tipo === "email" ? "email" : "text"} onChange={(e) => set(c.chave, e.target.value)} />
+        )}
+        {erro(c.chave)}
+      </label>
+    );
+  };
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
-      <label className="form__campo form__campo--largo">
-        <span>{t("Nome completo")}</span>
-        <input {...campo("nome")} type="text" autoComplete="name" value={campos.nome} onChange={(e) => set("nome", e.target.value)} />
-        {erro("nome")}
-      </label>
-      <label className="form__campo">
-        <span>{t("WhatsApp com DDD")}</span>
-        <input
-          {...campo("tel")}
-          type="tel"
-          autoComplete={internacional ? "tel" : "tel-national"}
-          inputMode="tel"
-          placeholder={internacional ? "+595 21 000 000" : "(11) 99999-9999"}
-          value={campos.tel}
-          onChange={(e) => set("tel", internacional ? e.target.value : mascararTelefone(e.target.value))}
-        />
-        {erro("tel")}
-      </label>
-      <label className="form__campo">
-        <span>{t("E-mail")}</span>
-        <input {...campo("email")} type="email" autoComplete="email" value={campos.email} onChange={(e) => set("email", e.target.value)} />
-        {erro("email")}
-      </label>
-      <label className="form__campo form__campo--largo">
-        <span>{t("Capital disponível para investir")}</span>
-        <select {...campo("capital")} value={campos.capital} onChange={(e) => set("capital", e.target.value)}>
-          <option value="">{t("Selecione uma faixa")}</option>
-          {/* o valor enviado ao CRM continua em português, igual ao da LP */}
-          {CAPITAIS.map((c) => <option key={c} value={c}>{t(c)}</option>)}
-        </select>
-        {erro("capital")}
-      </label>
-      <label className="form__campo">
-        <span>{t("Cidade de interesse")}</span>
-        <input {...campo("cidade")} type="text" autoComplete="address-level2" value={campos.cidade} onChange={(e) => set("cidade", e.target.value)} />
-        {erro("cidade")}
-      </label>
-      <label className="form__campo">
-        <span>{t("Estado")}</span>
-        <select {...campo("estado")} value={campos.estado} onChange={(e) => set("estado", e.target.value)}>
-          <option value="">{t("Selecione o estado")}</option>
-          {ESTADOS.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
-          {internacional ? <option value="Outro país">{t("Outro país")}</option> : null}
-        </select>
-        {erro("estado")}
-      </label>
+      {form.campos.map(desenha)}
       <label className="form__consentimento form__campo--largo">
-        <input {...campo("consentimento")} type="checkbox" checked={campos.consentimento} onChange={(e) => set("consentimento", e.target.checked)} />
+        <input {...campo("consentimento")} type="checkbox" checked={consentimento} onChange={(e) => { setConsentimento(e.target.checked); setErros((x) => ({ ...x, consentimento: undefined })); }} />
         <span>{t("Autorizo a Fast Sistemas Construtivos a entrar em contato por e-mail, telefone e WhatsApp sobre a oportunidade de franquia.")}</span>
       </label>
       {erro("consentimento")}
 
       <button type="submit" className="form__enviar form__campo--largo" disabled={estado === "enviando"}>
-        {estado === "enviando" ? t("Enviando…") : t("Quero receber a apresentação")}
+        {estado === "enviando" ? t("Enviando…") : form.textos.botao}
       </button>
       <p className="form__nota form__campo--largo" role="status">
         {estado === "erro" ? <span className="form__erro">{t(ERROS.envio)}</span> : null}

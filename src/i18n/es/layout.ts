@@ -262,4 +262,5 @@ export const LAYOUT_ES: Record<string, string> = {
   "Preencha todos os campos e aceite a política.": "Completa todos los campos y acepta la política.",
   "Preencha o formulário com seu nome, e-mail, WhatsApp, motivo do contato e cidade para falar com a gente.": "Completa el formulario con tu nombre, correo, WhatsApp, motivo del contacto y ciudad para hablar con nosotros.",
   "Sua região": "Tu región",
+  "Preencha corretamente:": "Completa correctamente:",
 };

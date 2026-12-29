@@ -15,6 +15,7 @@
  * no componente e clique em "Atualizar campos do site" no CMS.
  */
 import { brandAsset } from "@/utils/publicAssets";
+import { SECOES_FORMULARIOS } from "./formularios";
 
 /* ---------- formato do schema (o mesmo que o CMS valida) ---------- */
 
@@ -22,11 +23,12 @@ type Foto = { media_id: number | null; url: string; alt: string };
 type CampoBase = { key: string; label: string; help?: string; max?: number; translate?: boolean };
 type CampoSimples =
   | (CampoBase & { type: "text" | "textarea" | "hidden"; default: string })
-  | (CampoBase & { type: "image"; default: Foto });
+  | (CampoBase & { type: "image"; default: Foto })
+  | (CampoBase & { type: "select"; options: { value: string; label: string }[]; default: string });
 type SemPadrao<T> = T extends unknown ? Omit<T, "default"> & { default?: undefined } : never;
 type CampoItem = SemPadrao<CampoSimples>;
 type CampoLista = CampoBase & {
-  type: "list"; item_label: string; item_title: string; max_items: number;
+  type: "list"; /** lista de campos de um formulário (content/formularios.ts) */ form?: true; item_label: string; item_title: string; max_items: number;
   fields: CampoItem[]; default: Record<string, unknown>[];
 };
 type Campo = CampoSimples | CampoLista;
@@ -199,6 +201,7 @@ export const CAMPOS: { version: 1; sections: Secao[] } = {
         },
       ],
     },
+    ...SECOES_FORMULARIOS,
   ],
 };
 

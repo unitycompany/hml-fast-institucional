@@ -957,7 +957,7 @@ const Page = styled.div`
     font-size: 13px;
     font-weight: 500;
 
-    & input, & select {
+    & input, & select, & textarea {
       width: 100%;
       min-height: 46px;
       padding: 0 14px;
@@ -972,6 +972,7 @@ const Page = styled.div`
       &:focus { outline: none; border-color: var(--color-dark); }
       &[aria-invalid="true"] { border-color: #c71920; }
     }
+    & textarea { padding: 12px 14px; }
   }
 
   & .form__campo--largo { grid-column: 1 / -1; }

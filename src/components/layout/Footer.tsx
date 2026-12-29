@@ -7,7 +7,7 @@ import {
     FaYoutube,
     FaLinkedin
 } from "react-icons/fa6";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Text from "../ui/Text";
 import Input from "../forms/Input";
@@ -18,7 +18,10 @@ import Icon from "../icons/Icon";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckIcon, XCircleIcon } from "@phosphor-icons/react/dist/ssr";
-import { buildFormPayload } from "@/utils/webhook";
+import { buildFormPayload, destinoDoCodigo, entregar, postarNoCodigo } from "@/utils/webhook";
+import { AvisoDoFormulario, CamposDoFormulario } from "@/components/forms/CampoDoFormulario";
+import { useFormulario } from "@/components/ConteudoCms";
+import { novoEnvio, respostaOk, respostasExtras } from "@/content/formularios";
 import { trackNewsletterSignup } from "@/utils/cta";
 
 import { FOOTER_MENUS, FOOTER_POLITICAS, FOOTER_SOCIAL_LINKS, hrefTraduzido } from "./_data/footerLinks";
@@ -1346,10 +1349,16 @@ const NewsletterModal = styled.div`
     box-shadow: var(--shadow-md);
     z-index: 2001;
     padding: 24px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+
+    & .modal__campos { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    & .modal__legenda { font: 600 12px/1.2 var(--font-body); color: #191A1A; }
+    & .modal__input { width: 100%; }
 
     & .modal__step {
         width: 100%;
@@ -1480,6 +1489,12 @@ export default function Footer() {
     const pathname = usePathname();
     const { t, rota, idioma } = useIdioma();
     const hrefLangPt = idioma === "es" ? "pt-BR" : undefined;
+    // o e-mail fica na faixa; os campos criados no CMS aparecem na janela de confirmação
+    const newsletter = useFormulario("newsletter", t);
+    const [campoEmail, ...camposNovos] = newsletter.campos;
+    const [newsletterValores, setNewsletterValores] = useState<Record<string, string>>({});
+    const [newsletterTentou, setNewsletterTentou] = useState(false);
+    const newsletterEnvio = useRef({ de: "", id: "" });
     const [newsletterEmail, setNewsletterEmail] = useState("");
     const [isNewsletterConsentOpen, setIsNewsletterConsentOpen] = useState(false);
     const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
@@ -1519,6 +1534,7 @@ export default function Footer() {
         if (!isNewsletterConsentOpen) return;
         setNewsletterModalState("consent");
         setNewsletterError(null);
+        setNewsletterTentou(false);
     }, [isNewsletterConsentOpen]);
 
     useEffect(() => {
@@ -1528,24 +1544,20 @@ export default function Footer() {
     }, [newsletterSubmitted]);
 
     const submitNewsletter = async (email: string) => {
+        newsletterEnvio.current = novoEnvio(newsletterEnvio.current, [email.trim(), newsletterValores]);
         const payload = buildFormPayload({
             formTag: "NEWSLETTER",
             formName: "Newsletter",
             name: "",
             email: email.trim(),
             phone: "",
+            extra: { submission_id: newsletterEnvio.current.id, campos_extras: respostasExtras(camposNovos, newsletterValores, idioma) },
         });
 
-        const res = await fetch(
-            "https://n8n.unitycompany.com.br/webhook/piperun/newsletter",
-            {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify([payload]),
-            },
-        );
-
-        if (!res.ok) {
+        try {
+            await entregar(newsletter.urlCms, [payload], () =>
+                postarNoCodigo(destinoDoCodigo("https://n8n.unitycompany.com.br/webhook/piperun/newsletter"), [payload]));
+        } catch {
             throw new Error(t("Não foi possível registrar sua inscrição. Tente novamente em alguns instantes."));
         }
         trackNewsletterSignup();
@@ -1605,10 +1617,10 @@ export default function Footer() {
 
             <span className="nl-rotulo">
                 <img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={16} height={16} />
-                {t("Newsletter Fast")}
+                {newsletter.textos.selo}
             </span>
             <h2 className="nl-titulo" id="newsletter-heading">
-                {t("Receba as ofertas da Fast por e-mail")}
+                {newsletter.textos.titulo}
             </h2>
             <p className="sr-only" id="newsletter-description">
                 {t("Cadastre o seu e-mail e receba novidades e promoções exclusivas.")}
@@ -1627,14 +1639,14 @@ export default function Footer() {
                     <EnvelopeSimpleIcon aria-hidden="true" />
                     <input
                         type="email"
-                        placeholder={t("Digite seu e-mail")}
+                        placeholder={campoEmail.exemplo}
                         id="newsletter-email"
                         name="newsletter-email"
                         autoComplete="email"
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.currentTarget.value)}
                         required
-                        aria-label={t("Seu e-mail para newsletter")}
+                        aria-label={campoEmail.rotulo}
                     />
                 </label>
                 <button
@@ -1643,7 +1655,7 @@ export default function Footer() {
                     id="newsletter-submit"
                     aria-label={t("Enviar e-mail para cadastro na newsletter")}
                 >
-                    {t("Cadastrar e-mail")}
+                    {newsletter.textos.botao}
                     <PaperPlaneTiltIcon weight="bold" aria-hidden="true" />
                 </button>
             </form>
@@ -1770,8 +1782,21 @@ export default function Footer() {
                                 transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
                             >
                                 <Text as="h3" className="modal__title">
-                                    {t("Confirme e receba novidades da Fast")}
+                                    {newsletter.textos.confirma_titulo}
                                 </Text>
+                                {camposNovos.length ? (
+                                    <div className="modal__campos" role="group" aria-label={t("Campos do formulário")}>
+                                        <CamposDoFormulario
+                                            campos={camposNovos}
+                                            valores={newsletterValores}
+                                            aoMudar={(chave, valor) => setNewsletterValores((v) => ({ ...v, [chave]: valor }))}
+                                            visual={{ legenda: "modal__legenda", input: "modal__input" }}
+                                            atributos={{}}
+                                            prefixo="newsletter"
+                                        />
+                                        {newsletterTentou ? <AvisoDoFormulario campos={camposNovos} valores={newsletterValores} aceite /> : null}
+                                    </div>
+                                ) : null}
                                 <Text as="p" className="modal__text">
                                     {t("Ao prosseguir, você confirma que leu e concorda com a nossa")}{" "}
                                     <Link href="/politicas/privacidade" prefetch={false} hrefLang={hrefLangPt}>{t("Política de Privacidade")}</Link>{t(", os")}{" "}
@@ -1783,6 +1808,10 @@ export default function Footer() {
                                         type="button"
                                         variant="solid"
                                         onClick={async () => {
+                                            if (!camposNovos.every((c) => respostaOk(c, newsletterValores, idioma))) {
+                                                setNewsletterTentou(true);
+                                                return;
+                                            }
                                             setNewsletterError(null);
                                             setNewsletterModalState("loading");
                                             const startedAt = performance.now();
@@ -1798,6 +1827,8 @@ export default function Footer() {
                                                 window.setTimeout(() => {
                                                     setIsNewsletterConsentOpen(false);
                                                     setNewsletterEmail("");
+                                                    setNewsletterValores({});
+                                                    newsletterEnvio.current = { de: "", id: "" };
                                                 }, NEWSLETTER_SUCCESS_VISIBLE_MS);
                                             } catch (err) {
                                                 const message = err instanceof Error
@@ -1854,7 +1885,7 @@ export default function Footer() {
                                     <div className="feedback__icon" aria-hidden="true">
                                         <CheckIcon weight="bold" />
                                     </div>
-                                    <Text as="p" className="feedback__text">{t("Perfeito, enviado com sucesso!")}</Text>
+                                    <Text as="p" className="feedback__text">{newsletter.textos.ok_texto}</Text>
                                 </NewsletterFeedback>
                             </motion.div>
                         ) : null}

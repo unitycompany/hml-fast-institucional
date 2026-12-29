@@ -316,4 +316,6 @@ export const FRANQUIA_ES: Dicionario = {
   "Apoio da rede": "Apoyo de la red",
   "Compra direto da fábrica, marketing e central de suporte": "Compra directa de fábrica, marketing y central de soporte",
   "Leads gerados pela rede, engenharia, logística e material direto da fábrica": "Leads generados por la red, ingeniería, logística y material directo de fábrica",
+  "(11) 99999-9999": "+595 21 000 000",
+  "Preencha este campo.": "Completa este campo.",
 };

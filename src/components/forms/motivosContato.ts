@@ -28,10 +28,12 @@ export function mensagemWhatsApp(
     idioma: string,
     dados: { nome: string; cidade: string; estado: string; motivo: string },
 ): string {
+    // um campo tirado do formulário no CMS sai também da frase
     const local = [dados.cidade.trim(), dados.estado.trim()].filter(Boolean).join(" - ");
+    const nome = dados.nome.trim();
     return idioma === "es"
-        ? `¡Hola! Soy ${dados.nome.trim()}, de ${local}. Completé el formulario del sitio de Fast y quiero hablar sobre: ${dados.motivo}.`
-        : `Olá! Sou ${dados.nome.trim()}, de ${local}. Preenchi o formulário do site da Fast e quero falar sobre: ${dados.motivo}.`;
+        ? `¡Hola!${nome ? ` Soy ${nome}${local ? `, de ${local}` : ""}.` : ""} Completé el formulario del sitio de Fast${dados.motivo ? ` y quiero hablar sobre: ${dados.motivo}` : ""}.`
+        : `Olá!${nome ? ` Sou ${nome}${local ? `, de ${local}` : ""}.` : ""} Preenchi o formulário do site da Fast${dados.motivo ? ` e quero falar sobre: ${dados.motivo}` : ""}.`;
 }
 
 /** Dados do lead para acrescentar à mensagem que o botão já tinha (mantém o contexto da página). */
@@ -40,9 +42,8 @@ export function dadosDoLead(
     dados: { nome: string; cidade: string; estado: string; motivo: string },
 ): string {
     const local = [dados.cidade.trim(), dados.estado.trim()].filter(Boolean).join(" - ");
-    return idioma === "es"
-        ? `Nombre: ${dados.nome.trim()}\nCiudad: ${local}\nMotivo: ${dados.motivo}`
-        : `Nome: ${dados.nome.trim()}\nCidade: ${local}\nMotivo: ${dados.motivo}`;
+    const [n, c] = idioma === "es" ? ["Nombre", "Ciudad"] : ["Nome", "Cidade"];
+    return [[n, dados.nome.trim()], [c, local], ["Motivo", dados.motivo]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
 }
 
 /** Monta o link do WhatsApp: mantém o número e a mensagem original e acrescenta "extra" no fim. */

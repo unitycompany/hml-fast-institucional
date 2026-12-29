@@ -1,9 +1,11 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Text from "../ui/Text";
-import Input from "./Input";
-import { CaretDownIcon, CheckIcon, EnvelopeIcon, PhoneCallIcon, User, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { ESTADOS_BR, MOTIVOS_CONTATO, dadosDoLead, motivoPelaPagina, whatsComMensagem } from "./motivosContato";
+import { AvisoDoFormulario, CamposDoFormulario } from "./CampoDoFormulario";
+import { useFormulario } from "@/components/ConteudoCms";
+import { digitosDoTelefone, novoEnvio, respostaDe, respostaOk, respostasExtras } from "@/content/formularios";
+import { CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { dadosDoLead, motivoPelaPagina, whatsComMensagem } from "./motivosContato";
 import AnimatedCheckbox from "./AnimatedCheckbox";
 import Button from "../ui/Button";
 import styled from "@emotion/styled";
@@ -321,6 +323,14 @@ const Container = styled.dialog`
         }
     }
 
+
+    & .campo__area {
+        padding: 12px 14px;
+        border-color: #D9D9D9;
+        border-radius: 8px;
+        background: #FFFFFF;
+        font-size: 15px;
+    }
     /* motivo / estado / cidade (pré-vendas) */
     & .form__linha {
         display: grid;
@@ -370,25 +380,17 @@ const Container = styled.dialog`
 
 type ContactSubmitState = "form" | "loading" | "success" | "error";
 
-function formatBrPhoneWithFixedCountry(input: string) {
-    // Keeps +55 fixed and formats as: +55 (21) 98765-4321
-    let digits = input.replace(/\D/g, "");
-    if (digits.startsWith("55")) digits = digits.slice(2);
-    digits = digits.slice(0, 11);
-
-    const ddd = digits.slice(0, 2);
-    const rest = digits.slice(2);
-
-    if (!ddd) return "+55";
-    if (!rest) return `+55 (${ddd})`;
-
-    const isMobile = rest.length > 8;
-    const first = isMobile ? rest.slice(0, 5) : rest.slice(0, 4);
-    const second = isMobile ? rest.slice(5, 9) : rest.slice(4, 8);
-    const formattedNumber = second ? `${first}-${second}` : first;
-
-    return `+55 (${ddd}) ${formattedNumber}`;
-}
+// id e name de sempre dos campos do código
+const ATRIBUTOS = {
+    nome: { id: "name", name: "name" },
+    email: { id: "email", name: "email" },
+    telefone: { id: "tel", name: "tel", autoComplete: "tel" },
+    motivo: { id: "contato-motivo", name: "motivo" },
+    estado: { id: "contato-estado", name: "estado", autoComplete: "address-level1" },
+    cidade: { id: "contato-cidade", name: "cidade", autoComplete: "address-level2" },
+};
+// depois disto o navegador bloqueia uma aba nova que não veio direto de um clique
+const JANELA_PERMITIDA_MS = 4500;
 
 export default function ContactConversionFormPopup() {
     const { t, rota, idioma } = useIdioma();
@@ -396,27 +398,20 @@ export default function ContactConversionFormPopup() {
     const dialogRef = useRef<HTMLDialogElement | null>(null);
     const [submitState, setSubmitState] = useState<ContactSubmitState>("form");
     const [submitError, setSubmitError] = useState<string | null>(null);
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [telDigits, setTelDigits] = useState("");
+    // campos, textos e destino editáveis no CMS (content/formularios.ts); as respostas ficam em português
+    const form = useFormulario("popup_contato", t);
+    const [valores, setValores] = useState<Record<string, string>>({});
+    const envio = useRef({ de: "", id: "" });
+    const [tentou, setTentou] = useState(false);
     const [agreed, setAgreed] = useState(false);
-    const [motivo, setMotivo] = useState("");
-    const [estado, setEstado] = useState("");
-    const [cidade, setCidade] = useState("");
+    const campoMotivo = form.campos.find((c) => c.original && c.chave === "motivo" && c.tipo === "escolha");
     const [conversionSource, setConversionSource] = useState<ContactConversionSource | null>(null);
     const { trackView, trackStart, trackSubmit, reset: resetTracker } = useFormTracker("contato");
 
     const CONTACT_LOADING_MIN_MS = 2000;
     const CONTACT_SUCCESS_VISIBLE_MS = 2000;
 
-    const isValid = useMemo(() => {
-        const trimmedEmail = email.trim();
-        const looksLikeEmail = /.+@.+\..+/.test(trimmedEmail);
-        // DDD + number (10 or 11 digits; WhatsApp usually 11). Em /es: formato internacional, 8 a 15 dígitos.
-        const telefoneOk = idioma === "es" ? telDigits.length >= 8 : telDigits.trim().length >= 10;
-        return name.trim().length > 1 && looksLikeEmail && telefoneOk && motivo.length > 0
-            && estado.trim().length > 1 && cidade.trim().length > 1 && agreed;
-    }, [name, email, telDigits, motivo, estado, cidade, agreed, idioma]);
+    const isValid = agreed && form.campos.every((c) => respostaOk(c, valores, idioma));
 
     const lockBodyScroll = useCallback(() => {
         if (typeof document === "undefined") return;
@@ -447,6 +442,7 @@ export default function ContactConversionFormPopup() {
 
         setSubmitState("form");
         setSubmitError(null);
+        setTentou(false);
         resetTracker();
     }, [unlockBodyScroll, resetTracker]);
 
@@ -457,7 +453,7 @@ export default function ContactConversionFormPopup() {
             setConversionSource(source);
             // motivo pré-marcado: o que o botão mandou ou, se não mandou, o da página atual
             const sugerido = source?.motivo || motivoPelaPagina(source?.page || window.location.pathname);
-            if (sugerido) setMotivo(sugerido);
+            if (campoMotivo?.opcoes.some((o) => o.valor === sugerido)) setValores((v) => ({ ...v, motivo: sugerido }));
             open();
         };
         const handleDialogClose = () => unlockBodyScroll();
@@ -470,7 +466,7 @@ export default function ContactConversionFormPopup() {
             dialog?.removeEventListener("close", handleDialogClose);
             dialog?.removeEventListener("cancel", handleDialogClose);
         };
-    }, [open, unlockBodyScroll]);
+    }, [open, unlockBodyScroll, campoMotivo]);
 
     return (
         <Container
@@ -502,6 +498,7 @@ export default function ContactConversionFormPopup() {
             </div>
             <form
                 id="contactForm"
+                data-lenis-prevent
                 onSubmit={async (e) => {
                     e.preventDefault();
 
@@ -519,6 +516,9 @@ export default function ContactConversionFormPopup() {
 
                     try {
                         const isWhatsApp = !!conversionSource?.whatsappUrl;
+                        const de = (chave: string) => respostaDe(chave, form.campos, valores, idioma);
+                        const fone = digitosDoTelefone(de("telefone"), idioma);
+                        envio.current = novoEnvio(envio.current, valores);
                         const payload = buildFormPayload({
                             formTag: isWhatsApp ? "CLICK WHATSAPP" : "CONTATO",
                             formName: isWhatsApp
@@ -526,19 +526,21 @@ export default function ContactConversionFormPopup() {
                                 : conversionSource
                                     ? `Contato - ${conversionSource.section ?? conversionSource.buttonId}`
                                     : "Contato",
-                            name: name.trim(),
-                            email: email.trim(),
-                            phone: telDigits,
+                            name: de("nome"),
+                            email: de("email"),
+                            phone: fone,
                             extra: {
                                 button_id: conversionSource?.buttonId ?? "",
                                 button_label: conversionSource?.label ?? "",
                                 button_page: conversionSource?.page ?? "",
                                 button_section: conversionSource?.section ?? "",
-                                motivo,
-                                estado: estado.trim(),
-                                cidade: cidade.trim(),
+                                motivo: de("motivo"),
+                                estado: de("estado"),
+                                cidade: de("cidade"),
+                                submission_id: envio.current.id,
+                                campos_extras: respostasExtras(form.campos, valores, idioma),
                                 // Número internacional: o builder assume +55, então os mesmos campos vão com o número como foi digitado
-                                ...(idioma === "es" ? { phone_raw: telDigits, phone_e164: `+${telDigits}` } : {}),
+                                ...(idioma === "es" ? { phone_raw: fone, phone_e164: fone && `+${fone}` } : {}),
                                 ...(isWhatsApp ? {
                                     click_url: conversionSource!.whatsappUrl,
                                     click_label: conversionSource?.label || "WhatsApp",
@@ -547,7 +549,7 @@ export default function ContactConversionFormPopup() {
                             },
                         });
 
-                        await submitToWebhook(payload);
+                        await submitToWebhook(payload, form.urlCms);
                         trackSubmit();
 
                         const elapsed = performance.now() - startedAt;
@@ -558,7 +560,10 @@ export default function ContactConversionFormPopup() {
 
                         // o WhatsApp já abre com nome, cidade/estado e motivo na mensagem
                         const whatsappRedirect = conversionSource?.whatsappUrl
-                            ? whatsComMensagem(conversionSource.whatsappUrl, dadosDoLead(idioma, { nome: name, cidade, estado, motivo: idioma === "es" ? t(motivo) : motivo }), "acrescentar")
+                            ? whatsComMensagem(conversionSource.whatsappUrl, dadosDoLead(idioma, {
+                                nome: de("nome"), cidade: de("cidade"), estado: de("estado"),
+                                motivo: campoMotivo?.opcoes.find((o) => o.valor === valores.motivo)?.label ?? de("motivo"),
+                            }), "acrescentar")
                             : "";
 
                         if (!whatsappRedirect) {
@@ -577,16 +582,14 @@ export default function ContactConversionFormPopup() {
                         setSubmitState("success");
                         await new Promise((r) => setTimeout(r, CONTACT_SUCCESS_VISIBLE_MS));
 
-                        setName("");
-                        setEmail("");
-                        setTelDigits("");
-                        setMotivo("");
-                        setEstado("");
-                        setCidade("");
+                        setValores({});
+                        envio.current = { de: "", id: "" };
                         setAgreed(false);
                         close();
 
-                        window.open(whatsappRedirect, "_blank", "noopener,noreferrer");
+                        // entrega demorada: na mesma aba, para o WhatsApp abrir de qualquer jeito
+                        if (performance.now() - startedAt > JANELA_PERMITIDA_MS) window.location.assign(whatsappRedirect);
+                        else window.open(whatsappRedirect, "_blank", "noopener,noreferrer");
                     } catch (err) {
                         const message = err instanceof Error && idioma !== "es" ? err.message : t("Não foi possível enviar. Tente novamente.");
                         setSubmitError(message);
@@ -600,10 +603,10 @@ export default function ContactConversionFormPopup() {
                     <img className="form__faixa-deco form__faixa-deco--dir" src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" />
                     <span className="form__rotulo-faixa">
                         <img src="/icon-fast-sistemas-construtivos.svg" alt="" aria-hidden="true" width={16} height={16} />
-                        {t("Atendimento Fast")}
+                        {form.textos.selo}
                     </span>
                     <Text as="h1" className="form__title" id="contact-form-title">
-                        {t("Fale com a gente pelo WhatsApp")}
+                        {form.textos.titulo}
                     </Text>
                 </header>
 
@@ -623,127 +626,15 @@ export default function ContactConversionFormPopup() {
                             </p>
 
                             <div className="form__campos" role="group" aria-label={t("Campos do formulário")}>
-                                <div className="form__campo">
-                                <span className="form__legenda" aria-hidden="true">{t("Nome completo")}</span>
-                                <Input
-                                    className="form__input"
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    placeholder={t("Digite seu nome")}
-                                    icon={User}
-                                    value={name}
-                                    onChange={(e) => { trackStart(); setName(e.currentTarget.value); }}
-                                    aria-label={t("Seu nome completo")}
-                                    aria-required="true"
+                                <CamposDoFormulario
+                                    campos={form.campos}
+                                    valores={valores}
+                                    aoMudar={(chave, valor) => { trackStart(); setValores((v) => ({ ...v, [chave]: valor })); }}
+                                    visual={{ campo: "form__campo", legenda: "form__legenda", input: "form__input", select: "form__select", seta: "form__select-seta" }}
+                                    atributos={ATRIBUTOS}
+                                    prefixo="popup-contato"
+                                    linha={`form__linha ${idioma === "es" ? "form__linha--meio" : ""}`}
                                 />
-                                </div>
-                                <div className="form__campo">
-                                <span className="form__legenda" aria-hidden="true">{t("E-mail")}</span>
-                                <Input
-                                    className="form__input"
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    placeholder={t("voce@exemplo.com")}
-                                    icon={EnvelopeIcon}
-                                    value={email}
-                                    onChange={(e) => { trackStart(); setEmail(e.currentTarget.value); }}
-                                    aria-label={t("Seu melhor e-mail")}
-                                    aria-required="true"
-                                />
-                                </div>
-                                <div className="form__campo">
-                                <span className="form__legenda" aria-hidden="true">WhatsApp</span>
-                                <Input
-                                    className="form__input"
-                                    type="tel"
-                                    id="tel"
-                                    name="tel"
-                                    placeholder={t("(21) 98765-4321")}
-                                    icon={PhoneCallIcon}
-                                    inputMode={idioma === "es" ? "tel" : "numeric"}
-                                    autoComplete="tel"
-                                    value={idioma === "es" ? (telDigits ? `+${telDigits}` : "") : formatBrPhoneWithFixedCountry(telDigits)}
-                                    onChange={(e) => {
-                                        trackStart();
-                                        const nextDigits = idioma === "es"
-                                            ? e.currentTarget.value.replace(/\D/g, "").slice(0, 15)
-                                            : e.currentTarget.value.replace(/\D/g, "").replace(/^55/, "").slice(0, 11);
-                                        setTelDigits(nextDigits);
-                                    }}
-                                    aria-label={t("Seu número de WhatsApp com DDD")}
-                                    aria-required="true"
-                                />
-                                </div>
-                                <div className="form__campo">
-                                <span className="form__legenda" aria-hidden="true">{t("Motivo do contato")}</span>
-                                <label className="form__select">
-                                    <select
-                                        id="contato-motivo"
-                                        name="motivo"
-                                        aria-label={t("Motivo do contato")}
-                                        aria-required="true"
-                                        value={motivo}
-                                        className={motivo ? "is-selected" : ""}
-                                        onChange={(e) => { trackStart(); setMotivo(e.currentTarget.value); }}
-                                    >
-                                        <option value="">{t("Selecione o motivo")}</option>
-                                        {MOTIVOS_CONTATO.map((m) => <option key={m.id} value={m.valor}>{t(m.valor)}</option>)}
-                                    </select>
-                                    <CaretDownIcon className="form__select-seta" aria-hidden="true" />
-                                </label>
-                                </div>
-                                <div className={`form__linha ${idioma === "es" ? "form__linha--meio" : ""}`}>
-                                <div className="form__campo form__campo--estado">
-                                <span className="form__legenda" aria-hidden="true">{t("Estado")}</span>
-                                {idioma === "es" ? (
-                                    <Input
-                                        className="form__input"
-                                        type="text"
-                                        id="contato-estado"
-                                        name="estado"
-                                        placeholder={t("Sua região")}
-                                        autoComplete="address-level1"
-                                        value={estado}
-                                        onChange={(e) => { trackStart(); setEstado(e.currentTarget.value); }}
-                                        aria-label={t("Estado")}
-                                        aria-required="true"
-                                    />
-                                ) : (
-                                    <label className="form__select">
-                                        <select
-                                            id="contato-estado"
-                                            name="estado"
-                                            aria-label={t("Estado")}
-                                            aria-required="true"
-                                            value={estado}
-                                            className={estado ? "is-selected" : ""}
-                                            onChange={(e) => { trackStart(); setEstado(e.currentTarget.value); }}
-                                        >
-                                            <option value="">UF</option>
-                                            {ESTADOS_BR.map((uf) => <option key={uf} value={uf}>{uf}</option>)}
-                                        </select>
-                                        <CaretDownIcon className="form__select-seta" aria-hidden="true" />
-                                    </label>
-                                )}
-                                </div>
-                                <div className="form__campo">
-                                <span className="form__legenda" aria-hidden="true">{t("Cidade")}</span>
-                                <Input
-                                    className="form__input"
-                                    type="text"
-                                    id="contato-cidade"
-                                    name="cidade"
-                                    placeholder={t("Sua cidade")}
-                                    autoComplete="address-level2"
-                                    value={cidade}
-                                    onChange={(e) => { trackStart(); setCidade(e.currentTarget.value); }}
-                                    aria-label={t("Cidade")}
-                                    aria-required="true"
-                                />
-                                </div>
-                                </div>
                             </div>
 
                             <div className="form__privacy-policy">
@@ -771,13 +662,15 @@ export default function ContactConversionFormPopup() {
                                     onClick={(e) => {
                                         if (!isValid) {
                                             e.preventDefault();
+                                            setTentou(true);
                                         }
                                     }}
                                 >
-                                    {t("Ir para o WhatsApp")}
+                                    {form.textos.botao}
                                     <WhatsAppIcon className="fast-contact-icon" />
                                 </Button>
                             </div>
+                            {tentou ? <AvisoDoFormulario campos={form.campos} valores={valores} aceite={agreed} /> : null}
                         </motion.div>
                     ) : null}
 
@@ -809,7 +702,7 @@ export default function ContactConversionFormPopup() {
                             <div className="feedback__icon" aria-hidden="true">
                                 <CheckIcon weight="bold" />
                             </div>
-                            <Text as="p" className="feedback__text">{t("Enviado com sucesso!")}</Text>
+                            <Text as="p" className="feedback__text">{form.textos.ok_texto}</Text>
                         </motion.div>
                     ) : null}
 

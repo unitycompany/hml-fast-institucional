@@ -25,6 +25,11 @@ export function urlDosArtigosCms() {
   return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/articles` : "";
 }
 
+/** Onde o navegador entrega os formulários ao CMS, que repassa ao webhook cadastrado lá (utils/webhook.ts). */
+export function urlDosFormulariosCms() {
+  return API && DOMINIO ? `${API}/public/sites/${DOMINIO}/forms` : "";
+}
+
 export type CmsSite = {
   name: string;
   domain: string;
