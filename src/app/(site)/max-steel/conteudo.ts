@@ -101,10 +101,10 @@ export const MAX_STEEL: ConteudoEmpresa = {
       titulo: "Como os perfis Max Steel são feitos",
       intro: "Qualidade não se promete, se fabrica. A Max Steel controla cada etapa, da bobina de aço ao perfil que chega à obra.",
       itens: [
-        { icon: ShieldCheckIcon, titulo: "Aço nacional", texto: "Aço da CSN e da ArcelorMittal. Todo lote chega com o certificado da usina e o ensaio técnico." },
-        { icon: GearSixIcon, titulo: "Fabricação", texto: "Máquina F325iT FRAMECAD para Steel Frame e maquinário Metalso para Drywall, com cortes precisos." },
-        { icon: RulerIcon, titulo: "Cálculo estrutural", texto: "Para Steel Frame, basta enviar o projeto de arquitetura: a Max Steel faz o cálculo estrutural." },
-        { icon: TruckIcon, titulo: "Chegada à obra", texto: "Os perfis chegam junto com os materiais da Fast Sistemas Construtivos, com a logística do grupo." },
+        { icon: ShieldCheckIcon, titulo: "Aço nacional", texto: "Aço da CSN e da ArcelorMittal. Todo lote chega com o certificado da usina e o ensaio técnico.", imagem: { src: "/max-steel/etapa-aco.webp", alt: "Bobinas de aço e perfis metálicos na fábrica" } },
+        { icon: GearSixIcon, titulo: "Fabricação", texto: "Máquina F325iT FRAMECAD para Steel Frame e maquinário Metalso para Drywall, com cortes precisos.", imagem: { src: "/max-steel/etapa-fabricacao.webp", alt: "Máquina de fabricação de perfis de aço" } },
+        { icon: RulerIcon, titulo: "Cálculo estrutural", texto: "Para Steel Frame, basta enviar o projeto de arquitetura: a Max Steel faz o cálculo estrutural.", imagem: { src: "/max-steel/etapa-calculo.webp", alt: "Equipe com o projeto em uma obra de Steel Frame" } },
+        { icon: TruckIcon, titulo: "Chegada à obra", texto: "Os perfis chegam junto com os materiais da Fast Sistemas Construtivos, com a logística do grupo.", imagem: { src: "/max-steel/etapa-entrega.webp", alt: "Perfis de aço sendo carregados no caminhão" } },
       ],
     },
     {

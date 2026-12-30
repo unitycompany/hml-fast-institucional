@@ -74,7 +74,8 @@ export type Secao =
       rotulo: string;
       titulo: string;
       intro?: string;
-      itens: { icon: Icone; logo?: Logo; titulo: string; texto: string }[];
+      /** imagem: foto no topo do card, com o ícone numa etiqueta sobre ela (só na versão clara) */
+      itens: { icon: Icone; logo?: Logo; titulo: string; texto: string; imagem?: Imagem }[];
     }
   /** Texto + imagem lado a lado, com lista e botão opcionais */
   | {

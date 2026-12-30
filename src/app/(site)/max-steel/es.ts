@@ -83,4 +83,8 @@ export const MAX_STEEL_ES: Dicionario = {
     "Pide un presupuesto en el sitio de Max Steel o encuentra perfiles para Drywall y Steel Frame en una tienda Fast.",
   "Solicitar orçamento": "Solicitar presupuesto",
   "Encontrar uma loja": "Encontrar una tienda",
+  "Bobinas de aço e perfis metálicos na fábrica": "Bobinas de acero y perfiles metálicos en la fábrica",
+  "Máquina de fabricação de perfis de aço": "Máquina de fabricación de perfiles de acero",
+  "Equipe com o projeto em uma obra de Steel Frame": "Equipo con el proyecto en una obra de Steel Frame",
+  "Perfis de aço sendo carregados no caminhão": "Perfiles de acero cargándose en el camión",
 };

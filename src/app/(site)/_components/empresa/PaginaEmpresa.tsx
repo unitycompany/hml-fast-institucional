@@ -151,6 +151,8 @@ const Pagina = styled.div`
   /* Topo com foto de produto recortada (imagem.ajuste "contain"): faixa cinza de ponta a ponta,
      com o produto solto sobre ela, sem caixa. */
   & .em__hero--faixa {
+    /* segundo botão (contorno) em vermelho escuro, sem preto */
+    --btn-secundario: #7D1715;
     padding-block: calc(var(--fast-top) + 16px) clamp(32px, 3vw, 48px);
     background: #f0f0f0;
     box-shadow: 0 0 0 100vmax #f0f0f0;
@@ -412,6 +414,39 @@ const Pagina = styled.div`
 
     & .em__etapas svg { width: 36px; height: 36px; color: var(--color-accent); }
     & .em__etapa-numero { font-size: 14px; color: var(--color-muted); }
+
+    /* card com foto: a foto vai de borda a borda e o ícone fica numa etiqueta branca chanfrada */
+    & .em__etapas li[data-foto="true"] { padding-top: 0; }
+
+    & .em__etapa-foto {
+      position: relative;
+      margin: 0 -24px 6px;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #e2e2e2;
+
+      & > div { position: absolute; inset: 0; }
+      & img { object-fit: cover; }
+    }
+
+    & .em__etapa-icone {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px 18px 8px 24px;
+      background: #ffffff;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+
+      /* no celular vai para o alto: embaixo a seta do carrossel cobriria o ícone */
+      @media (max-width: 768px) {
+        top: 0;
+        bottom: auto;
+        padding: 10px 18px 10px 20px;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+      }
+    }
   }
 
   /* ── Destaque (texto + imagem) ── */
@@ -662,10 +697,16 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
           <div className="em__largura">
             <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
             <CarrosselMobile as="ol" className="em__etapas">
-              {secao.itens.map(({ icon, logo, titulo, texto }, i) => (
-                <li key={titulo}>
+              {secao.itens.map(({ icon: Icone, logo, titulo, texto, imagem }, i) => (
+                <li key={titulo} data-foto={imagem ? "true" : undefined}>
+                  {imagem && (
+                    <div className="em__etapa-foto">
+                      <Foto ctx={ctx} imagem={imagem} classe="em__etapa-imagem" sizes="(max-width: 768px) 100vw, 300px" />
+                      <span className="em__etapa-icone"><Icone aria-hidden="true" /></span>
+                    </div>
+                  )}
                   {!secao.semNumeros && <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>}
-                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} escuro={!secao.clara} />
+                  {imagem ? <h3>{t(titulo)}</h3> : <MarcaItem ctx={ctx} logo={logo} icon={Icone} titulo={titulo} escuro={!secao.clara} />}
                   <p>{t(texto)}</p>
                 </li>
               ))}
