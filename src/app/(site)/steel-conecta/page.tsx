@@ -637,25 +637,8 @@ const Pagina = styled.div`
     }
   }
 
-  /* ── Chamada final (faixa cinza-claro de ponta a ponta) ── */
-  & .sc__cta {
-    margin-top: var(--fast-section-space);
-    padding: clamp(48px, 6vw, 72px) 0;
-    background: var(--color-gray-surface, #f2f3f5);
-    box-shadow: 0 0 0 100vmax var(--color-gray-surface, #f2f3f5);
-    clip-path: inset(0 -100vmax);
-  }
-
-  & .sc__cta-grade {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 24px;
-
-    @media (max-width: 760px) {
-      grid-template-columns: 1fr;
-    }
-  }
+  /* ── Chamada final: faixa vermelha do site (.fast-cta--loja no globals.css) ── */
+  & .sc__cta.sc__cta { margin: var(--fast-section-space) 0 0 !important; }
 
   & .sc__profissional {
     display: flex;
@@ -677,9 +660,10 @@ export default function SteelConectaPage() {
   const contato = rota(CONTATO);
   const franquia = rota(PAGINA_FRANQUEADO);
 
-  const botaoContato = (id: string, local: string) => (
+  const botaoContato = (id: string, local: string, classe?: string) => (
     <ButtonLink
       variant="contact"
+      className={classe}
       href={contato}
       data-cta={id}
       onClick={() => trackCta(id, contato, local, t("Falar sobre minha obra"))}
@@ -829,15 +813,15 @@ export default function SteelConectaPage() {
         </CarrosselMobile>
       </section>
 
-      <section className="sc__cta" aria-labelledby="sc-cta">
-        <div className="sc__largura sc__cta-grade">
-          <div>
-            <h2 className="sc__titulo fast-section-title" id="sc-cta">{t("Vai construir ou reformar?")}</h2>
-            <p className="sc__intro fast-lead">
-              {t("Conte sobre a sua obra. A equipe Fast entra em contato para entender o projeto e conectar você a um profissional Steel Conecta.")}
-            </p>
-          </div>
-          {botaoContato("steel_conecta_cta_contato", "steel_conecta_cta")}
+      <section className="sc__cta fast-cta-fullwidth fast-cta--loja" aria-labelledby="sc-cta">
+        <div className="fast-cta-copy">
+          <h2 className="fast-cta-title" id="sc-cta">{t("Vai construir ou reformar?")}</h2>
+          <p className="fast-cta-description">
+            {t("Conte sobre a sua obra. A equipe Fast entra em contato para entender o projeto e conectar você a um profissional Steel Conecta.")}
+          </p>
+        </div>
+        <div className="fast-cta-actions">
+          {botaoContato("steel_conecta_cta_contato", "steel_conecta_cta", "fast-cta-action")}
         </div>
       </section>
 

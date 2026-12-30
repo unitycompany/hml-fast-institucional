@@ -66,6 +66,8 @@ export type Secao =
   /** Faixa grafite com etapas numeradas */
   | {
       tipo: "etapas";
+      /** Faixa cinza-clara com cards brancos, no lugar da grafite */
+      clara?: boolean;
       id?: string;
       /** Sem a numeração 01, 02… (quando os itens não são uma sequência, ex.: empresas) */
       semNumeros?: boolean;

@@ -6,7 +6,7 @@ import { useIdioma } from "@/i18n/useIdioma";
 import { LINKS_GRUPO } from "@/components/layout/_data/menuPrincipal";
 import { slugRastreio, trackCta } from "@/utils/cta";
 import { openContactConversionPopup } from "@/components/forms/ContactConversionFormPopup";
-import { ArrowRightIcon, ShoppingCartSimpleIcon, MapPinIcon } from "@phosphor-icons/react/dist/ssr";
+import { ShoppingCartSimpleIcon, MapPinIcon } from "@phosphor-icons/react/dist/ssr";
 
 type Copy = readonly [string, string];
 
@@ -302,12 +302,13 @@ export default function ContextualCta({
 
   if (!data) return null;
 
+
   const pick = (value: Copy) =>
     value[idioma === "es" ? 1 : 0];
 
   return (
-    /* "shop" (Tudo para sua obra em um só lugar) e "stores" (Encontre a Fast perto de você): card vermelho com faixas diagonais (estilo no globals.css) */
-    <Band className={kind === "shop" || kind === "stores" ? "fast-cta-fullwidth fast-cta--loja" : "fast-cta-fullwidth"} aria-label={pick(data.title)}>
+    /* faixa vermelha com diagonais: estilo no globals.css (.fast-cta--loja) */
+    <Band className={`fast-cta-fullwidth fast-cta--loja${kind === "calculator" ? " fast-cta--no-cartao" : ""}`} aria-label={pick(data.title)}>
       <div className="fast-cta-copy">
         <p className="fast-cta-title">
           {pick(data.title)}
@@ -354,8 +355,7 @@ export default function ContextualCta({
           return (
             <a
               key={action.key}
-              /* loja online: vermelho de destaque #D21217 com carrinho e seta (classe no globals.css) */
-              className={kind === "shop" || kind === "stores" ? "fast-cta-action btn-loja-claro" : action.key === "shop" ? "fast-cta-action btn-loja-vermelho" : "fast-cta-action"}
+              className="fast-cta-action btn-loja-claro"
               href={url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
@@ -367,8 +367,6 @@ export default function ContextualCta({
               {/* carrinho só nos botões que levam à loja online, depois do texto */}
               {action.key === "shop" && <ShoppingCartSimpleIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
               {action.key === "stores" && <MapPinIcon className="fast-cta-carrinho" weight="bold" aria-hidden="true" />}
-              {/* seta só nos botões vermelhos da loja das outras faixas (no card da loja, só o carrinho) */}
-              {kind !== "shop" && action.key === "shop" && <ArrowRightIcon className="fast-cta-seta" weight="bold" aria-hidden="true" />}
             </a>
           );
         })}

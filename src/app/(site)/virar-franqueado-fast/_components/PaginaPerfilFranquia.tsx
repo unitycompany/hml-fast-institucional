@@ -877,22 +877,6 @@ const Page = styled.div`
   }
 
   /* ── Chamada ── */
-  & .chamada {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px 40px;
-    padding: 48px 0;
-
-    & .titulo { max-width: 640px; font-size: clamp(24px, 2.4vw, 30px); }
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 36px 0;
-    }
-  }
-
   /* ── FAQ ── */
   & .faq {
     width: 100%;
@@ -1283,11 +1267,15 @@ export default function PaginaPerfilFranquia({ perfil }: { perfil: PerfilFranqui
       </section>
 
       {/* Chamada */}
-      <section className="secao secao--cinza chamada" aria-labelledby="chamada">
-        <h2 className="titulo fast-section-title" id="chamada">{t("Não perca o seu tempo, venha ser um Franqueado Fast também!")}</h2>
-        <a className="botao" href="#formulario-franquia" onClick={irParaFormulario(`franquia_${perfil.slug}_chamada`, "Quero ser franqueado")}>
-          {t("Quero ser franqueado")}
-        </a>
+      <section className="fast-cta-fullwidth fast-cta--loja" aria-labelledby="chamada">
+        <div className="fast-cta-copy">
+          <h2 className="fast-cta-title" id="chamada">{t("Não perca o seu tempo, venha ser um Franqueado Fast também!")}</h2>
+        </div>
+        <div className="fast-cta-actions">
+          <a className="fast-cta-action btn-loja-claro" href="#formulario-franquia" onClick={irParaFormulario(`franquia_${perfil.slug}_chamada`, "Quero ser franqueado")}>
+            {t("Quero ser franqueado")}
+          </a>
+        </div>
       </section>
 
       {/* FAQ */}

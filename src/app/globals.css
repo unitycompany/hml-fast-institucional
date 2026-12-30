@@ -1229,11 +1229,12 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     gap: 12px;
 }
 
-/* ── CARD DA LOJA ("Tudo para sua obra em um só lugar", kind="shop" no ContextualCta) ──
+/* ── FAIXA VERMELHA DE CHAMADA (todas as faixas de CTA do site: ContextualCta, páginas das empresas, Steel Conecta e franquia) ──
    Fundo vermelho escuro da marca com faixas diagonais nos cantos, texto branco centralizado e
    botão claro (texto vermelho, carrinho antes e seta depois). Card na largura do conteúdo.
-   Exceção pedida pelo usuário ao padrão de faixa cinza-clara e ao formato dos botões. */
+   Botões: btn-loja-claro (todos, mesmo quando há dois) e btn-contato (verde, contato). */
 .app-shell .fast-cta-fullwidth.fast-cta--loja {
+    display: flex;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
@@ -1258,6 +1259,13 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
         #7D1715;
 }
 
+/* resultado da Calculadora: a faixa fica dentro do cartão, com as diagonais na largura dele */
+.app-shell .fast-cta-fullwidth.fast-cta--loja.fast-cta--no-cartao::before {
+    inset: 0;
+    width: auto;
+    transform: none;
+}
+
 /* artigo do blog com laterais: o card fica só na coluna do texto */
 @media (min-width: 1200px) {
     .app-shell .artigo-corpo .fast-cta-fullwidth.fast-cta--loja::before {
@@ -1268,32 +1276,58 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
 }
 
 .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-copy {
+    display: grid;
     flex: 0 1 auto;
-    max-width: 640px;
+    max-width: 800px;
     justify-items: center;
     gap: 12px;
 }
 
 .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-title {
+    margin: 0;
+    text-wrap: balance;
     color: #FFFFFF;
     font-size: clamp(26px, 3vw, 38px);
     line-height: 1.2;
 }
 
 .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-description {
+    margin: 0;
+    max-width: 640px;
     color: rgba(255, 255, 255, 0.9);
     font-family: var(--font-body);
     font-size: 17px;
 }
 
 .app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+}
+
+/* mesmo formato do botão claro para o verde de contato */
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-action.btn-contato {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 32px !important;
+    border-radius: 8px !important;
+    clip-path: none !important;
+}
+
+.app-shell .fast-cta-fullwidth.fast-cta--loja .fast-cta-action.btn-contato:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 3px;
 }
 
 /* botão claro: vence o cinza/vermelho da loja (classes repetidas) */
 .app-shell .fast-cta-action.btn-loja-claro.btn-loja-claro.btn-loja-claro {
     --btn-color: #F4F4F4 !important;
     --btn-on: #A91918 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: #F4F4F4 !important;
     color: #A91918 !important;
     border: 1px solid #F4F4F4 !important;
@@ -1677,7 +1711,7 @@ html[data-a11y-theme="high-contrast"] footer .franchising__icon svg {
     }
 }
 
-.app-shell :is(.em__faixa .em__rotulo, .sc__faixa .sc__rotulo) {
+.app-shell :is(.em__faixa:not(.em__faixa--clara) .em__rotulo, .sc__faixa .sc__rotulo) {
     color: rgba(255, 255, 255, 0.85) !important;
 }
 

@@ -28,7 +28,7 @@ export const MAX_STEEL: ConteudoEmpresa = {
     "Certificado da usina e ensaio técnico de cada lote",
     "Cálculo estrutural para Steel Frame a partir do seu projeto",
   ],
-  imagem: { src: "/products/perfil-de-steel-frame.webp", alt: "Perfil metálico para Steel Frame" },
+  imagem: { src: "/products/perfil-de-steel-frame-recorte.webp", alt: "Perfil metálico para Steel Frame", ajuste: "contain" },
   selo: { titulo: "Fábrica em Japeri/RJ", texto: "Indústria do Grupo Fast" },
   acoes: [
     { label: "Acessar site da Max Steel", href: LINKS_GRUPO.maxSteel, id: "max_steel_hero_site" },
@@ -96,6 +96,7 @@ export const MAX_STEEL: ConteudoEmpresa = {
     },
     {
       tipo: "etapas",
+      clara: true,
       rotulo: "Do aço à obra",
       titulo: "Como os perfis Max Steel são feitos",
       intro: "Qualidade não se promete, se fabrica. A Max Steel controla cada etapa, da bobina de aço ao perfil que chega à obra.",

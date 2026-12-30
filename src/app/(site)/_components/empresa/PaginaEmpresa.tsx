@@ -16,7 +16,7 @@ import { trackCta } from "@/utils/cta";
 import type { Acao, ConteudoEmpresa, Icone as TipoIcone, Imagem, Logo, Secao } from "./tipos";
 
 /* Página completa de uma empresa do Grupo Fast. Mesma linguagem visual da página Steel Conecta
-   (topo com garantias, números, cards, faixa grafite, chamada final cinza e perguntas frequentes). */
+   (topo com garantias, números, cards, faixa grafite, chamada final vermelha e perguntas frequentes). */
 
 const LOGO_FAST = { src: "/logo-fast-sistemas-construtivos-2026.webp", largura: 920, altura: 240 };
 
@@ -148,10 +148,36 @@ const Pagina = styled.div`
     & strong { display: block; font-family: var(--font-display); font-size: 16px; }
   }
 
-  /* ── Números ── */
+  /* Topo com foto de produto recortada (imagem.ajuste "contain"): faixa cinza de ponta a ponta,
+     com o produto solto sobre ela, sem caixa. */
+  & .em__hero--faixa {
+    padding-block: calc(var(--fast-top) + 16px) clamp(32px, 3vw, 48px);
+    background: #f0f0f0;
+    box-shadow: 0 0 0 100vmax #f0f0f0;
+    clip-path: inset(0 -100vmax);
+
+    & .em__hero-imagem.em__hero-imagem {
+      aspect-ratio: 1 / 1;
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+
+      & > img { object-fit: contain; border-radius: 0; }
+
+      /* no celular o selo fica abaixo do produto, sem cobrir */
+      @media (max-width: 860px) {
+        aspect-ratio: auto;
+        height: calc(62vw + 80px);
+
+        & > img { padding-bottom: 80px; }
+      }
+    }
+  }
+
+  /* ── Números ── (mesmo padrão dos números da Home, AboutSection) */
   & .em__numeros {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 32px 24px;
     margin: clamp(48px, 6vw, 80px) auto 0;
     padding: 0;
@@ -161,8 +187,25 @@ const Pagina = styled.div`
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
       padding-left: 20px;
       border-left: 1px solid var(--color-border);
+    }
+
+    @media (max-width: 1023px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* celular: quadradinhos 2 × 2, com linha entre as colunas e entre as linhas */
+    @media (max-width: 768px) {
+      gap: 0;
+
+      & li {
+        gap: 2px;
+        padding: 10px 12px;
+        border-left: 0;
+
+        &:nth-of-type(odd) { border-right: 1px solid var(--color-border); }
+        &:nth-of-type(-n + 2) { border-bottom: 1px solid var(--color-border); }
+      }
     }
   }
 
@@ -175,6 +218,11 @@ const Pagina = styled.div`
   }
 
   & .em__numero-rotulo { font-family: var(--font-body); font-size: 14px; line-height: 1.45; color: var(--color-muted); }
+
+  @media (max-width: 768px) {
+    & .em__numero-valor { font-size: 28px; font-weight: 400; letter-spacing: -1.2px; }
+    & .em__numero-rotulo { font-family: var(--font-display); font-size: 13px; line-height: 1.2; letter-spacing: -0.5px; }
+  }
 
   & .em__fonte { margin-top: 16px; font-family: var(--font-body); font-size: 13px; color: var(--color-muted); }
 
@@ -345,6 +393,27 @@ const Pagina = styled.div`
     color: rgba(255, 255, 255, 0.6);
   }
 
+  /* Etapas no padrão claro (secao.clara): faixa cinza de ponta a ponta, cards brancos com canto
+     chanfrado e ícone vermelho. */
+  & .em__faixa--clara {
+    background: #f0f0f0;
+    color: var(--color-dark);
+    box-shadow: 0 0 0 100vmax #f0f0f0;
+
+    & .em__titulo, & h3 { color: var(--color-dark); }
+    & .em__intro, & .em__etapas p { color: var(--color-muted); }
+
+    & .em__etapas li {
+      padding: 28px 24px;
+      border: 0;
+      background: #ffffff;
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+    }
+
+    & .em__etapas svg { width: 36px; height: 36px; color: var(--color-accent); }
+    & .em__etapa-numero { font-size: 14px; color: var(--color-muted); }
+  }
+
   /* ── Destaque (texto + imagem) ── */
   & .em__destaque {
     display: grid;
@@ -392,23 +461,8 @@ const Pagina = styled.div`
     }
   }
 
-  /* ── Chamada final (faixa cinza-claro de ponta a ponta) ── */
-  & .em__cta {
-    margin-top: var(--fast-section-space);
-    padding: clamp(48px, 6vw, 72px) 0;
-    background: var(--color-gray-surface, #f2f3f5);
-    box-shadow: 0 0 0 100vmax var(--color-gray-surface, #f2f3f5);
-    clip-path: inset(0 -100vmax);
-  }
-
-  & .em__cta-grade {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 24px;
-
-    @media (max-width: 760px) { grid-template-columns: 1fr; }
-  }
+  /* ── Chamada final: faixa vermelha do site (.fast-cta--loja no globals.css) ── */
+  & .em__cta.em__cta { margin: var(--fast-section-space) 0 0 !important; }
 
   /* ── Assinatura ── */
   & .em__assinatura {
@@ -460,11 +514,12 @@ function propsLink(ctx: Ctx, href: string, id: string, local: string, label: str
   };
 }
 
-function Botao({ ctx, acao, local, variante }: { ctx: Ctx; acao: Acao; local: string; variante?: "solid" | "outline" }) {
+function Botao({ ctx, acao, local, variante, classe }: { ctx: Ctx; acao: Acao; local: string; variante?: "solid" | "outline"; classe?: string }) {
   const label = ctx.t(acao.label);
   return (
     <ButtonLink
       variant={acao.href.startsWith("/contato") ? "contact" : acao.variante ?? variante ?? "solid"}
+      className={classe}
       {...propsLink(ctx, acao.href, acao.id, local, label)}
     >
       {label}
@@ -603,14 +658,14 @@ function SecaoEmpresa({ ctx, secao, indice }: { ctx: Ctx; secao: Secao; indice: 
 
     case "etapas":
       corpo = (
-        <section className="em__faixa" id={secao.id} aria-labelledby={idTitulo}>
+        <section className={`em__faixa${secao.clara ? " em__faixa--clara" : ""}`} id={secao.id} aria-labelledby={idTitulo}>
           <div className="em__largura">
             <Cabecalho ctx={ctx} rotulo={secao.rotulo} titulo={secao.titulo} intro={secao.intro} idTitulo={idTitulo} />
             <CarrosselMobile as="ol" className="em__etapas">
               {secao.itens.map(({ icon, logo, titulo, texto }, i) => (
                 <li key={titulo}>
                   {!secao.semNumeros && <span className="em__etapa-numero">{String(i + 1).padStart(2, "0")}</span>}
-                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} escuro />
+                  <MarcaItem ctx={ctx} logo={logo} icon={icon} titulo={titulo} escuro={!secao.clara} />
                   <p>{t(texto)}</p>
                 </li>
               ))}
@@ -656,7 +711,7 @@ export default function PaginaEmpresa({ conteudo: c, dicionario }: { conteudo: C
 
   return (
     <Pagina>
-      <section className="em__largura em__hero" aria-labelledby={`${c.area}-titulo`}>
+      <section className={`em__largura em__hero${c.imagem.ajuste === "contain" ? " em__hero--faixa" : ""}`} aria-labelledby={`${c.area}-titulo`}>
         <div className="em__hero-texto">
           <div className="em__marca">
             {logo("em__marca-logo")}
@@ -704,17 +759,21 @@ export default function PaginaEmpresa({ conteudo: c, dicionario }: { conteudo: C
 
       {c.secoes.map((secao, i) => <SecaoEmpresa key={secao.titulo} ctx={ctx} secao={secao} indice={i} />)}
 
-      <section className="em__cta" aria-labelledby={`${c.area}-cta`}>
-        <div className="em__largura em__cta-grade">
-          <div>
-            <h2 className="em__titulo fast-section-title" id={`${c.area}-cta`}>{t(c.cta.titulo)}</h2>
-            <p className="em__intro fast-lead">{t(c.cta.texto)}</p>
-          </div>
-          <div className="em__acoes">
-            {c.cta.acoes.map((a, i) => (
-              <Botao key={a.id} ctx={ctx} acao={a} local={`${c.area}_cta`} variante={i === 0 ? "solid" : "outline"} />
-            ))}
-          </div>
+      <section className="em__cta fast-cta-fullwidth fast-cta--loja" aria-labelledby={`${c.area}-cta`}>
+        <div className="fast-cta-copy">
+          <h2 className="fast-cta-title" id={`${c.area}-cta`}>{t(c.cta.titulo)}</h2>
+          <p className="fast-cta-description">{t(c.cta.texto)}</p>
+        </div>
+        <div className="fast-cta-actions">
+          {c.cta.acoes.map((a) => (
+            <Botao
+              key={a.id}
+              ctx={ctx}
+              acao={a}
+              local={`${c.area}_cta`}
+              classe={`fast-cta-action${a.href.startsWith("/contato") ? "" : " btn-loja-claro"}`}
+            />
+          ))}
         </div>
       </section>
 

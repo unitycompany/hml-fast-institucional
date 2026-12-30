@@ -51,7 +51,8 @@ e as capas em `public/blog/cms/`. Não editar esses arquivos à mão: a próxima
   borda, ao lado do seletor de idioma (só no desktop; no celular fica no menu lateral) — em `Header.tsx`.
   Botão novo: usar `<Button variant="solid|outline">` ou incluir a classe na lista do bloco de botões do
   `globals.css` — não criar estilo de botão próprio (nada de pílula arredondada). Exceção: WhatsApp.
-- Faixas de CTA: fundo cinza-claro de ponta a ponta, sem borda vermelha lateral e sem cantos arredondados externos.
+- Faixas de CTA: vermelho escuro de ponta a ponta com as diagonais, texto branco centralizado — classes `fast-cta-fullwidth fast-cta--loja`
+  (`globals.css`). Botões da faixa: `btn-loja-claro` (todos, mesmo quando há dois), `btn-contato` (verde, contato). Usar `<ContextualCta>` quando der.
 - Carrosséis no celular: setas redondas nas laterais do card (na altura do meio) e pontinhos embaixo.
   Cards → `<CarrosselMobile>`; Swiper → `<PontosSwiper />` dentro do `<Swiper>`.
 - Títulos de artigos do Blog em cards/listas: azul #1A0DAB (como no Google), clicáveis (link para o artigo),
