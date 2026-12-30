@@ -294,13 +294,14 @@ export default function EcosystemSection() {
                     />
                     <ExportedImage
                             className="eco--celular"
-                            src="/others/ecossistema-fast-mobile.webp"
-                            width={828}
-                            height={1242}
+                            src="/others/ecossistema-fast-estados-celular.webp"
+                            unoptimized
+                            width={1026}
+                            height={1750}
                             alt={t("Ecossistema Fast: Max Steel, Fast Sistemas, Fast Franquias, Fast Distribuição e Atacado, LogExpress, Fast Obras, EcoFrame, Steel Conecta, Unity Company, Fast Homes, Fast Import e Loja Fast Paraguai")}
                             title={t("Ecossistema Fast")}
                             loading="lazy"
-                            onClick={() => openLightbox('/others/ecossistema-fast-mobile.webp', t('Ecossistema Fast: Max Steel, Fast Sistemas, Fast Franquias, Fast Distribuição e Atacado, LogExpress, Fast Obras, EcoFrame, Steel Conecta, Unity Company, Fast Homes, Fast Import e Loja Fast Paraguai'))}
+                            onClick={() => openLightbox('/others/ecossistema-fast-estados-celular.webp', t('Ecossistema Fast: Max Steel, Fast Sistemas, Fast Franquias, Fast Distribuição e Atacado, LogExpress, Fast Obras, EcoFrame, Steel Conecta, Unity Company, Fast Homes, Fast Import e Loja Fast Paraguai'))}
                             style={{ cursor: "zoom-in" }}
                     />
             </picture>
