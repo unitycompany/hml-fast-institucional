@@ -28,7 +28,7 @@ type CampoSimples =
 type SemPadrao<T> = T extends unknown ? Omit<T, "default"> & { default?: undefined } : never;
 type CampoItem = SemPadrao<CampoSimples>;
 type CampoLista = CampoBase & {
-  type: "list"; /** lista de campos de um formulário (content/formularios.ts) */ form?: true; item_label: string; item_title: string; max_items: number;
+  type: "list"; /** lista de campos de um formulário (content/formularios.ts) */ form?: true; /** ordem das seções da página: só muda de lugar */ order?: true; item_label: string; item_title: string; max_items: number;
   fields: CampoItem[]; default: Record<string, unknown>[];
 };
 type Campo = CampoSimples | CampoLista;
@@ -110,11 +110,35 @@ const CLIENTES = [
 
 const LINK_HELP = "Página do site (ex.: /drywall/) ou endereço completo começando com https://.";
 
+// Ordem das partes da home (app/page.tsx). O banner do topo e o rodapé não mudam de lugar.
+const ORDEM = [
+  { secao: "faixa", nome: "Faixa que corre (suporte, menor preço, direto da fábrica)" },
+  { secao: "caminhos", nome: "Por onde você quer começar?" },
+  { secao: "sobre", nome: "Sobre a Fast (história e números)" },
+  { secao: "ecossistema", nome: "Mapa do ecossistema Fast" },
+  { secao: "servicos", nome: "Sistemas construtivos a seco (serviços)" },
+  { secao: "loja", nome: "Tudo que você precisa a um clique (chamada da loja)" },
+  { secao: "parceiros", nome: "A força das melhores marcas (parcerias)" },
+  { secao: "faixa_loja", nome: "Tudo para sua obra em um só lugar (faixa vermelha)" },
+  { secao: "clientes", nome: "Quem exige prazo e qualidade (clientes)" },
+  { secao: "blog", nome: "Conhecimento que transforma a construção (blog)" },
+] as const;
+export type NomeSecao = (typeof ORDEM)[number]["secao"];
+
 /* ---------- campos que o CMS mostra ---------- */
 
 export const CAMPOS: { version: 1; sections: Secao[] } = {
   version: 1,
   sections: [
+    {
+      key: "ordem", label: "Ordem das seções", help: "A ordem em que as partes da página inicial aparecem. Vale também para a versão em espanhol.",
+      fields: [{
+        key: "secoes", label: "Seções da página inicial", type: "list", order: true, item_label: "Seção", item_title: "nome", max_items: ORDEM.length,
+        help: "Arraste ou use as setas. O banner do topo é sempre o primeiro e o rodapé, o último.",
+        fields: [{ key: "secao", label: "Nome interno", type: "hidden" }, { key: "nome", label: "Seção", type: "text" }],
+        default: [...ORDEM],
+      }],
+    },
     {
       key: "banners", label: "Banners da home",
       help: "Carrossel do topo da home, na ordem em que aparecem. Use artes de 2172×724 no computador e 1200×1800 no celular.",
@@ -214,6 +238,7 @@ export type BannerPronto = { id: number; image: string; imageMobile: string; alt
 export type ServicoPronto = { id: string; title: string; description: string; image: string; href: string };
 export type MarcaPronta = { nome: string; descricao: string; logo: string };
 export type Conteudo = {
+  ordem: NomeSecao[];
   banners: BannerPronto[];
   sobre: Record<string, string> & { foto: FotoPronta; foto_mobile: FotoPronta };
   parceiros: Record<string, string>;
@@ -269,6 +294,17 @@ const linkSeguro = (v: string, padrao = "") => (/^\/[^/]/.test(v) || v === "/" |
 const arteDeCelularPadrao = (imagemUrl: string, link: string) =>
   (imagemUrl.startsWith("/banners/") && BANNERS.find((b) => b.link === link)?.imagem_mobile.url) || "";
 
+/** A ordem salva no CMS. Seção que falta nela (criada no código depois) entra logo após a anterior do código. */
+function ordemDasSecoes(cms: CmsPagina | null): NomeSecao[] {
+  const codigo = ORDEM.map((s) => s.secao);
+  const salva = secao("ordem", cms, "pt").lista("secoes").map((s) => s.secao as string as NomeSecao);
+  const ordem = [...new Set(salva)].filter((s) => codigo.includes(s));
+  codigo.forEach((s, i) => {
+    if (!ordem.includes(s)) ordem.splice(i ? ordem.indexOf(codigo[i - 1]) + 1 : 0, 0, s);
+  });
+  return ordem;
+}
+
 export function montarConteudo(cms: CmsPagina | null, idioma: Idioma): Conteudo {
   const banners = secao("banners", cms, idioma).lista("itens")
     .filter((b) => b.imagem?.url)
@@ -283,6 +319,7 @@ export function montarConteudo(cms: CmsPagina | null, idioma: Idioma): Conteudo 
   const lojaTextos = loja.saida as Conteudo["loja"];
   lojaTextos.link_loja = linkSeguro(lojaTextos.link_loja, "https://shop.fastsistemasconstrutivos.com.br");
   return {
+    ordem: ordemDasSecoes(cms),
     banners: banners.length ? banners : montarBannersPadrao(),
     sobre: sobre.saida as Conteudo["sobre"],
     parceiros: parceiros.saida as Record<string, string>,

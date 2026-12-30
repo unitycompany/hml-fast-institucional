@@ -2,11 +2,14 @@
 import LibraryHighlight from "@/components/ui/LibraryHighlight";
 import ContextualCta from "@/components/ui/ContextualCta";
 import dynamic from "next/dynamic";
+import { Fragment, type ReactNode } from "react";
 import styled from "@emotion/styled";
 import LazySection from "@/components/ui/LazySection";
 import { LazyPartnershipsSection } from "@/components/ui/LazySections";
 import { useIdioma } from "@/i18n/useIdioma";
 import { HOME_ES } from "./es-home";
+import { useConteudo } from "@/components/ConteudoCms";
+import type { NomeSecao } from "@/content/editavel";
 
 // Static hero fallback – rendered in the initial HTML for instant LCP.
 // HeroSection (Swiper) loads on top once its JS chunk arrives.
@@ -70,8 +73,26 @@ const ProductSalesCtaSection = dynamic(() => import("./(site)/_sections/home/Pro
   loading: () => <div style={{ minHeight: "400px" }} />,
 });
 
+/** As partes da home abaixo do banner. A ordem vem do CMS (padrão: a de src/content/editavel.ts, que conta uma história:
+    por onde começar → quem é a Fast → o grupo por trás → o que faz → chamada da loja → marcas → quem confia → conteúdo).
+    LazySection: só monta ao se aproximar da tela. */
+const SECOES: Record<NomeSecao, ReactNode> = {
+  faixa: <Range />,
+  caminhos: <RoutesSection />,
+  sobre: <LazySection minHeight="500px"><AboutSection /></LazySection>,
+  ecossistema: <LazySection minHeight="600px"><EcosystemSection /></LazySection>,
+  servicos: <LazySection minHeight="500px"><ServicesSection /></LazySection>,
+  loja: <LazySection minHeight="400px"><ProductSalesCtaSection /></LazySection>,
+  parceiros: <LazySection minHeight="300px"><LazyPartnershipsSection /></LazySection>,
+  // slot mantido para os relatórios do GTM
+  faixa_loja: <ContextualCta kind="shop" slot="after-routes" />,
+  clientes: <LazySection minHeight="200px"><ClientsSection /></LazySection>,
+  blog: <LibraryHighlight />,
+};
+
 export default function Home() {
   const { t } = useIdioma(HOME_ES);
+  const { ordem } = useConteudo();
   return (
     <Container>
       {/* o banner principal é imagem (arte com texto): o H1 da home fica só para leitores de tela e buscadores */}
@@ -153,50 +174,10 @@ export default function Home() {
           <HeroSection />
         </div>
       </div>
-      <Range />
-
-      {/* Logo após os banners: por onde começar com o grupo (loja, Fast Homes, franquia) */}
-      <RoutesSection />
-
-      {/* Seções abaixo do fold: só montam ao se aproximarem do viewport.
-          Ordem conta uma história: quem é a Fast → o grupo por trás → o que faz → chamada da loja →
-          com quais marcas → quem confia → conteúdo. */}
-
-      {/* 1. Quem é a Fast (história e números) */}
-      <LazySection minHeight="500px">
-        <AboutSection />
-      </LazySection>
-
-      {/* 2. O grupo por trás (logo após os números) */}
-      <LazySection minHeight="600px">
-        <EcosystemSection />
-      </LazySection>
-
-      {/* 3. O que a Fast faz (Drywall, Steel Frame, Acústica, Forros) */}
-      <LazySection minHeight="500px">
-        <ServicesSection />
-      </LazySection>
-
-      {/* 4. Chamada da loja no meio da página, logo depois dos produtos (CTA nunca no fim) */}
-      <LazySection minHeight="400px">
-        <ProductSalesCtaSection />
-      </LazySection>
-
-      {/* 5. Com quais marcas */}
-      <LazySection minHeight="300px">
-        <LazyPartnershipsSection />
-      </LazySection>
-
-      {/* Faixa vermelha da loja (onde comprar), no mesmo lugar de antes; slot mantido para os relatórios do GTM */}
-      <ContextualCta kind="shop" slot="after-routes" />
-
-      {/* 6. Quem já confia */}
-      <LazySection minHeight="200px">
-        <ClientsSection />
-      </LazySection>
-
-      {/* 7. Conteúdo (blog fecha a página) */}
-      <LibraryHighlight />
+      {ordem.map((secao, i) => secao === "loja" ? (
+        // o cartão da loja não tem espaço próprio: longe dos vizinhos de sempre, ele encostaria na parte ao lado
+        <div key={secao} style={{ marginTop: ordem[i - 1] === "servicos" ? 0 : 32, marginBottom: ordem[i + 1] === "parceiros" ? 0 : 32 }}>{SECOES[secao]}</div>
+      ) : <Fragment key={secao}>{SECOES[secao]}</Fragment>)}
     </Container>
   );
 }
